@@ -2,27 +2,27 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { PropsBairro } from '@/lib/tipos';
 
-const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+interface Props { bairros: { nome: string; slug: string; zona?: string }[]; cidade: string; }
 
-interface Props { bairros: PropsBairro[]; cidade: string; atual?: string; }
-
-export default function ListaBairros({ bairros, cidade, atual }: Props) {
-  const [busca, setBusca] = useState('');
-  const q = normalizar(busca.trim());
+export default function ListaBairros({ bairros, cidade }: Props) {
+  const [zona, setZona] = useState('');
+  const zonas = [...new Set(bairros.flatMap((b) => b.zona ?? []))].sort();
 
   return (
     <nav aria-label="Bairros">
-      <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)}
-        placeholder="Buscar bairro…" aria-label="Buscar bairro" />
+      {zonas.length > 0 && (
+        <div className="filtros">
+          {['', ...zonas].map((z) => (
+            <button key={z} aria-pressed={z === zona} onClick={() => setZona(z)}>{z || 'Todos'}</button>
+          ))}
+        </div>
+      )}
       <ul className="lista">
         {bairros.map((b) => (
-          // todos os links ficam no HTML (bom para o Google); a busca só esconde
-          <li key={b.slug} hidden={!normalizar(b.nome).includes(q)}>
-            <Link href={`/${cidade}/${b.slug}`} aria-current={b.slug === atual ? 'page' : undefined}>
-              {b.nome}
-            </Link>
+          // todos os links ficam no HTML (bom para o Google); o filtro só esconde
+          <li key={b.slug} hidden={zona !== '' && b.zona !== zona}>
+            <Link href={`/${cidade}/${b.slug}`}>{b.nome}</Link>
           </li>
         ))}
       </ul>

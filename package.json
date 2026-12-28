@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run validar && next build",
     "start": "next start",
-    "checar": "tsc --noEmit"
+    "checar": "tsc --noEmit",
+    "validar": "node scripts/validar-dados.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^5.24.2",

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "exemplo-tambau",
+    "nome": "Exemplo de praia",
+    "bairro": "tambau",
+    "categoria": "Praia",
+    "tags": [
+      "praia",
+      "pôr do sol"
+    ],
+    "lat": -7.11475,
+    "lon": -34.82738,
+    "horario": "Exemplo: todos os dias, 8h às 18h",
+    "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-cabo-branco",
+    "nome": "Exemplo de praça",
+    "bairro": "cabo-branco",
+    "categoria": "Praça",
+    "tags": [
+      "praça",
+      "caminhada"
+    ],
+    "lat": -7.1347,
+    "lon": -34.82163,
+    "horario": "Exemplo: todos os dias, 8h às 18h",
+    "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
+    "exemplo": true
+  },
+  {
+    "id": "exemplo-centro",
+    "nome": "Exemplo de igreja",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "história",
+      "igreja"
+    ],
+    "lat": -7.1203,
+    "lon": -34.87937,
+    "horario": "Exemplo: todos os dias, 8h às 18h",
+    "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
+    "exemplo": true
+  }
+]
