@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guia dos Bairros</title>
+</head>
+<body>
+  <header>
+    <h1>Guia dos Bairros</h1>
+    <div class="busca">
+      <input id="q" type="search" placeholder="Digite um estado, cidade ou bairro…" autocomplete="off" aria-label="Buscar lugar">
+      <div id="res"></div>
+    </div>
+    <div class="sels">
+      <select id="sUf" aria-label="Estado"></select>
+      <select id="sMun" aria-label="Cidade"></select>
+      <select id="sBai" aria-label="Bairro"></select>
+    </div>
+  </header>
+  <main>
+    <div class="mapa">
+      <svg id="map" role="img" aria-label="Mapa"></svg>
+      <div class="ctl">
+        <button id="zin" aria-label="Aproximar">+</button>
+        <button id="zout" aria-label="Afastar">−</button>
+        <button id="zfit" aria-label="Enquadrar">⤢</button>
+      </div>
+      <div id="tip">Carregando mapa…</div>
+    </div>
+    <aside><nav id="crumbs"></nav><div id="info"></div></aside>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+aside {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  max-height: max(340px, min(68vh, 660px)); overflow: auto;
+}
+nav button { border: 0; padding: 2px 4px; color: var(--ac); text-decoration: underline; }
+aside h2 { margin: 8px 0 2px; font-size: 21px; }
+aside p { color: var(--mut); margin: 4px 0 10px; }
+aside p.descricao { color: var(--tx); white-space: pre-line; }
+.lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.lista button { padding: 4px 9px; font-size: 14px; }
+.lista button.sel { background: var(--sel); color: #111; }
+aside a { display: block; color: var(--ac); margin: 8px 0; }

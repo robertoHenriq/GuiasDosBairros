@@ -1,0 +1,19 @@
+main {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px;
+  max-width: 1200px; margin: auto; padding: 8px 16px 24px;
+}
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
+.mapa {
+  position: relative; background: var(--sea); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; height: min(68vh, 660px); min-height: 340px;
+}
+svg { width: 100%; height: 100%; touch-action: none; display: block; }
+path { fill: var(--land); stroke: var(--card); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
+path:hover { fill: var(--hov); }
+path.sel { fill: var(--sel); }
+.ctl { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.ctl button { width: 38px; height: 38px; padding: 0; }
+#tip {
+  position: absolute; left: 8px; bottom: 8px; padding: 5px 10px; pointer-events: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}

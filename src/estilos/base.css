@@ -1,0 +1,20 @@
+/* Cores e elementos gerais. Para mudar o visual, comece por aqui. */
+:root {
+  --bg: #f3f6f4; --card: #fff; --tx: #14231c; --mut: #5d6f66; --line: #d5ded9;
+  --land: #bfe0cd; --hov: #7fc5a0; --sel: #f2a33a; --sea: #e6f0f4; --ac: #146c48;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1613; --card: #18221d; --tx: #e7efea; --mut: #9aaca2; --line: #2c3b33;
+    --land: #2c5943; --hov: #3f8362; --sel: #d98a1f; --sea: #131f24; --ac: #6fd3a5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.45 system-ui, sans-serif; }
+select, input, button {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; min-width: 0;
+}
+button { cursor: pointer; }
+button:disabled, select:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }

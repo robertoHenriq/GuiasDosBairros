@@ -1,0 +1,12 @@
+header { padding: 18px 16px 8px; max-width: 1200px; margin: auto; }
+h1 { margin: 0 0 10px; font-size: 26px; color: var(--ac); }
+.busca { position: relative; }
+.busca input { width: 100%; }
+#res {
+  position: absolute; z-index: 5; left: 0; right: 0; top: 100%; max-height: 300px; overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px #0003;
+}
+#res:empty { display: none; }
+#res button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; }
+#res button:hover { background: var(--land); }
+.sels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
