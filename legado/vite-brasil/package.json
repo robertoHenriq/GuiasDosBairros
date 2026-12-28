@@ -1,0 +1,23 @@
+{
+  "name": "guia-dos-bairros",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "checar": "tsc",
+    "dados": "tsx scripts/gerar-dados.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "mapshaper": "^0.8.37",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
