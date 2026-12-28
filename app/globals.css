@@ -63,3 +63,8 @@ textarea, button { font: inherit; color: inherit; background: var(--cartao); bor
 button { cursor: pointer; }
 .formulario .versao { grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--borda); padding-top: 8px; margin: 0; }
 .versao small { display: block; }
+select { font: inherit; color: inherit; background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 10px; }
+details { border-top: 1px solid var(--borda); padding: 8px 0; }
+summary { cursor: pointer; padding: 4px 0; }
+.formulario label.linha { display: flex; gap: 8px; align-items: center; }
+.formulario label.linha input { width: auto; }

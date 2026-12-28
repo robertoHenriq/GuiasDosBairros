@@ -78,7 +78,8 @@ export default async function PaginaBairro({ params }: Props) {
       {!pontos.length && <p>Nenhum ponto cadastrado ainda.</p>}
       {pontos.map((p) => (
         <section key={p.id} id={p.id} className="ponto">
-          <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}</h3>
+          <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}
+            {p.oficial && <span className="selo oficial">✓ Oficial</span>}</h3>
           <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
           <p>{p.descricao}</p>
           {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Rota ↗</a>}
