@@ -1,0 +1,10 @@
+#!/bin/sh
+# Teste das permissões em um PostgreSQL local temporário (não use como root).
+set -e
+cd "$(dirname "$0")/.."
+D=$(mktemp -d)
+initdb -D "$D/pg" -A trust >/dev/null
+pg_ctl -D "$D/pg" -o "-k $D -p 5499 -c listen_addresses=" -l "$D/log" -w start >/dev/null
+trap 'pg_ctl -D "$D/pg" stop >/dev/null' EXIT
+psql -q -h "$D" -p 5499 -d postgres -v ON_ERROR_STOP=1 \
+  -f testes/simular-supabase.sql -f migrations/001_inicial.sql -f seed.sql -f testes/permissoes.sql

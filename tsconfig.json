@@ -28,7 +28,7 @@
     "allowJs": true,
     "esModuleInterop": true
   },
-  "include": [
+  "include": ["proxy.ts", 
     "next-env.d.ts",
     "app",
     "components",
