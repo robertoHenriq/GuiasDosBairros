@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ListaBairros from '@/components/ListaBairros';
-import MapaBairros from '@/components/MapaBairros';
-import { lerConteudo, lerGeometrias, listarBairros } from '@/lib/bairros';
+import { lerConteudo, lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
 
 type Props = { params: Promise<{ cidade: string; bairro: string }> };
@@ -22,42 +21,68 @@ async function carregar(params: Props['params']) {
   if (!cidade) return null;
   const bairros = await listarBairros(cidade.slug);
   const bairro = bairros.find((b) => b.slug === p.bairro);
-  return bairro ? { cidade, bairros, bairro } : null;
+  return bairro ? { cidade, bairro } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await carregar(params);
   return d ? {
     title: `${d.bairro.nome}, ${d.cidade.nome}`,
-    description: `Localização e informações do bairro ${d.bairro.nome}, em ${d.cidade.nome} (${d.cidade.uf}).`,
+    description: `Pontos turísticos, localização e informações do bairro ${d.bairro.nome}, em ${d.cidade.nome} (${d.cidade.uf}).`,
   } : {};
 }
 
 export default async function PaginaBairro({ params }: Props) {
   const d = await carregar(params);
   if (!d) notFound();
-  const { cidade, bairros, bairro } = d;
-  const [geo, conteudo] = await Promise.all([
-    lerGeometrias(cidade.slug), lerConteudo(cidade.slug, bairro.slug),
+  const { cidade, bairro } = d;
+  const [conteudo, todos] = await Promise.all([
+    lerConteudo(cidade.slug, bairro.slug), lerPontos(cidade.slug),
   ]);
-  const mapas = 'https://www.google.com/maps/search/?api=1&query='
-    + encodeURIComponent(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`);
+  const pontos = todos.filter((p) => p.bairro === bairro.slug);
+  const rota = (destino: string) =>
+    'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino);
+  const foto = (arquivo: string) => `/fotos/${cidade.slug}/${arquivo}`;
 
   return (
-    <main style={{ '--principal': cidade.corPrincipal } as React.CSSProperties}>
-      <header>
-        <Link href={`/${cidade.slug}`}>← {cidade.nome}</Link>
-        <h1>{bairro.nome}</h1>
-      </header>
-      <div className="grade">
-        <MapaBairros geo={geo} cidade={cidade.slug} selecionado={bairro.slug} />
-        <aside>
-          <p>{conteudo.descricao ?? 'A história deste bairro ainda está sendo preparada.'}</p>
-          {conteudo.curiosidades && <ul>{conteudo.curiosidades.map((c) => <li key={c}>{c}</li>)}</ul>}
-          <p><a href={mapas} target="_blank" rel="noopener">Como chegar ↗</a></p>
-          <ListaBairros bairros={bairros} cidade={cidade.slug} atual={bairro.slug} />
-        </aside>
-      </div>
-    </main>
+    <article className="surgir" key={bairro.slug}>
+      <Link href={`/${cidade.slug}`}>← Todos os bairros</Link>
+      <h1>{bairro.nome}</h1>
+      {conteudo.bandeira && (
+        <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
+      )}
+      <p>{conteudo.descricao ?? 'O texto deste bairro ainda está sendo preparado.'}</p>
+      <p><a href={rota(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`)} target="_blank" rel="noopener">Como chegar ↗</a></p>
+
+      {conteudo.historia && <><h2>História</h2><p className="longo">{conteudo.historia}</p></>}
+      {conteudo.curiosidades && (
+        <><h2>Curiosidades</h2><ul>{conteudo.curiosidades.map((c) => <li key={c}>{c}</li>)}</ul></>
+      )}
+      {conteudo.resumo && (
+        <><h2>Resumo</h2>
+          <dl>{conteudo.resumo.map((r) => <div key={r.rotulo}><dt>{r.rotulo}</dt><dd>{r.valor}</dd></div>)}</dl></>
+      )}
+      {conteudo.fotos && (
+        <><h2>Fotos</h2>
+          {conteudo.fotos.map((f) => (
+            <figure key={f.arquivo}>
+              <Image src={foto(f.arquivo)} alt={f.legenda} width={800} height={600}
+                sizes="(min-width: 800px) 33vw, 100vw" />
+              <figcaption>{f.legenda} · {f.credito}</figcaption>
+            </figure>
+          ))}</>
+      )}
+
+      <h2>Pontos turísticos e culturais</h2>
+      {!pontos.length && <p>Nenhum ponto cadastrado ainda.</p>}
+      {pontos.map((p) => (
+        <section key={p.id} id={p.id} className="ponto">
+          <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}</h3>
+          <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
+          <p>{p.descricao}</p>
+          {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Rota ↗</a>}
+        </section>
+      ))}
+    </article>
   );
 }

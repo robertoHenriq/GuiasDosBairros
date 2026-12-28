@@ -11,4 +11,22 @@ export interface ColecaoBairros {
   }[];
 }
 
-export interface ConteudoBairro { descricao?: string; curiosidades?: string[]; }
+export interface ConteudoBairro {
+  descricao?: string;
+  historia?: string;
+  curiosidades?: string[];
+  resumo?: { rotulo: string; valor: string }[]; // dados demográficos e culturais
+  zona?: string;     // ex.: "Praia"; ativa o filtro por zona
+  bandeira?: string; // arquivo em public/fotos/<cidade>/
+  fotos?: Foto[];
+}
+
+export interface Foto { arquivo: string; legenda: string; credito: string; }
+
+export interface Ponto {
+  id: string; nome: string; bairro: string; categoria: string; tags: string[];
+  lat: number; lon: number; horario?: string; descricao: string;
+  exemplo?: boolean; // dado fictício, para mostrar o formato
+}
+
+export interface ItemBusca { titulo: string; detalhe: string; href: string; texto: string; }
