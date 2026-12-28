@@ -1,0 +1,31 @@
+:root {
+  --fundo: #f3f6f4; --cartao: #fff; --texto: #14231c; --borda: #d5ded9; --principal: #146c48;
+  --terra: #bfe0cd; --terra-sobre: #7fc5a0; --destaque: #f2a33a; --mar: #e6f0f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f1613; --cartao: #18221d; --texto: #e7efea; --borda: #2c3b33;
+    --terra: #2c5943; --terra-sobre: #3f8362; --destaque: #d98a1f; --mar: #131f24;
+  }
+  main a { filter: brightness(1.8); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1200px; margin: auto; padding: 16px; }
+h1 { margin: 4px 0; color: var(--principal); }
+a { color: var(--principal); }
+/* celular primeiro: mapa em cima, conteúdo embaixo */
+.grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mapa { height: 55vh; min-height: 320px; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+.maplibregl-popup-content { color: #14231c; }
+aside { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px; }
+input { width: 100%; font: inherit; color: inherit; background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; padding: 10px; }
+.lista { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.lista a { display: block; padding: 6px 10px; border: 1px solid var(--borda); border-radius: 8px; text-decoration: none; }
+.lista a[aria-current] { background: var(--destaque); color: #111; filter: none; }
+@media (min-width: 800px) {
+  .grade { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .mapa { height: 72vh; }
+  aside { max-height: 72vh; overflow: auto; }
+}
