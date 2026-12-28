@@ -55,3 +55,11 @@ figure img { width: 100%; height: auto; border-radius: 8px; }
 .esqueleto.linha { height: 16px; border-radius: 6px; margin-bottom: 10px; }
 .esqueleto.titulo { height: 30px; width: 60%; }
 @keyframes pulsar { 50% { opacity: .5; } }
+.selo.oficial { background: var(--principal); color: var(--cartao); }
+.formulario { max-width: 720px; }
+.formulario form { display: grid; gap: 12px; margin-bottom: 12px; }
+.formulario label { display: grid; gap: 4px; }
+textarea, button { font: inherit; color: inherit; background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 10px; }
+button { cursor: pointer; }
+.formulario .versao { grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--borda); padding-top: 8px; margin: 0; }
+.versao small { display: block; }

@@ -5,6 +5,9 @@ import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
 
+// relê o banco no máximo a cada 60 segundos
+export const revalidate = 60;
+
 export default async function LayoutCidade({ children, params }: {
   children: React.ReactNode; params: Promise<{ cidade: string }>;
 }) {

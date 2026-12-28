@@ -14,6 +14,7 @@ export interface ColecaoBairros {
 export interface ConteudoBairro {
   descricao?: string;
   historia?: string;
+  oficial?: boolean; // editado pela prefeitura (RF14)
   curiosidades?: string[];
   resumo?: { rotulo: string; valor: string }[]; // dados demográficos e culturais
   zona?: string;     // ex.: "Praia"; ativa o filtro por zona

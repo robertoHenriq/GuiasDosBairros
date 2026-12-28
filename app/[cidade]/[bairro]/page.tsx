@@ -48,6 +48,7 @@ export default async function PaginaBairro({ params }: Props) {
     <article className="surgir" key={bairro.slug}>
       <Link href={`/${cidade.slug}`}>← Todos os bairros</Link>
       <h1>{bairro.nome}</h1>
+      {conteudo.oficial && <p><span className="selo oficial">✓ Conteúdo Oficial</span></p>}
       {conteudo.bandeira && (
         <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
       )}

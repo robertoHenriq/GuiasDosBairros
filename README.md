@@ -35,6 +35,10 @@ Outros campos de `conteudo.json`: `historia`, `resumo` (lista de `rotulo`/`valor
 (ativa o filtro por zona), `bandeira` e `fotos` (`arquivo`, `legenda`, `credito`), com os
 arquivos em `public/fotos/joao-pessoa/`.
 
+## Painel de conteúdo
+
+Veja `docs/SUPABASE.md`. Teste das permissões (PostgreSQL local): `sh supabase/testes/rodar.sh`.
+
 ## Atenção: licença dos contornos
 
 Vêm de https://github.com/paulovitorweb/geodata-jp, que não tem arquivo de licença.
