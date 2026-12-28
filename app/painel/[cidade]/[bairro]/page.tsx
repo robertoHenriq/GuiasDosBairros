@@ -4,7 +4,8 @@ import { notFound, redirect } from 'next/navigation';
 import { lerConteudo, listarBairros } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
 import { exigirLogin } from '@/lib/supabase/editor';
-import { restaurar, salvar } from '../../acoes';
+import FormPonto from '@/components/FormPonto';
+import { excluirPonto, restaurar, salvar, salvarPonto } from '../../acoes';
 
 export const metadata: Metadata = { title: 'Editar bairro', robots: { index: false } };
 
@@ -21,10 +22,11 @@ export default async function Editar({ params, searchParams }: Props) {
   const bairro = (await listarBairros(cidade)).find((b) => b.slug === slug);
   if (!bairro) notFound();
 
-  const [atual, { data: versoes }, { estado }] = await Promise.all([
+  const [atual, { data: versoes }, pontos, { estado }] = await Promise.all([
     lerConteudo(cidade, slug),
     supabase.from('historico_conteudo').select('id, editado_em, editado_por, dados')
       .eq('cidade', cidade).eq('slug', slug).order('id', { ascending: false }).limit(20),
+    supabase.from('pontos').select('*').eq('cidade', cidade).eq('bairro', slug).order('nome'),
     searchParams,
   ]);
 
@@ -42,7 +44,27 @@ export default async function Editar({ params, searchParams }: Props) {
         <button>Salvar e publicar</button>
       </form>
 
-      <h2>Versões salvas</h2>
+      <h2>Pontos turísticos e culturais</h2>
+      {pontos.error && <p role="alert">Não li os pontos. Execute supabase/migrations/002_pontos.sql.</p>}
+      {pontos.data?.map((p) => (
+        <details key={p.id}>
+          <summary>{p.nome} <small>({p.categoria})</small></summary>
+          <FormPonto acao={salvarPonto.bind(null, cidade, slug, p.id)} botao="Salvar ponto" inicial={{
+            nome: p.nome, categoria: p.categoria, tags: p.tags.join(', '), coordenadas: `${p.lat}, ${p.lon}`,
+            horario: p.horario ?? '', descricao: p.descricao,
+          }} />
+          <form action={excluirPonto.bind(null, cidade, slug, p.id)}>
+            <label className="linha"><input type="checkbox" required /> Confirmo a exclusão de {p.nome}</label>
+            <button>Excluir</button>
+          </form>
+        </details>
+      ))}
+      <details>
+        <summary>+ Adicionar ponto</summary>
+        <FormPonto acao={salvarPonto.bind(null, cidade, slug, null)} botao="Adicionar" key={pontos.data?.length} />
+      </details>
+
+      <h2>Versões salvas do texto</h2>
       {!versoes?.length && <p>Nenhuma ainda.</p>}
       {versoes?.map((v) => (
         <form key={v.id} action={restaurar.bind(null, cidade, slug, v.id)} className="versao">

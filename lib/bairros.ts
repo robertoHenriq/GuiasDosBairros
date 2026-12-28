@@ -35,7 +35,28 @@ const lerTodoConteudo = cache(async (cidade: string) => {
   }
   return tudo;
 });
-export const lerPontos = (cidade: string) => ler<Ponto[]>(cidade, 'pontos.json');
+/**
+ * Com o Supabase ligado, os pontos vêm do painel e os exemplos fictícios somem.
+ * Sem ele (ou se a consulta falhar), vale o arquivo pontos.json.
+ */
+export const lerPontos = cache(async (cidade: string): Promise<Ponto[]> => {
+  const arquivo = await ler<Ponto[]>(cidade, 'pontos.json');
+  if (!SUPABASE_ATIVO) return arquivo;
+
+  const { data, error } = await clientePublico()
+    .from('pontos')
+    .select('id, bairro, nome, categoria, tags, lat, lon, horario, descricao, oficial')
+    .eq('cidade', cidade)
+    .order('nome');
+  if (error) {
+    console.warn('Não li os pontos do Supabase:', error.message);
+    return arquivo;
+  }
+  return [
+    ...arquivo.filter((p) => !p.exemplo),
+    ...data.map((p) => ({ ...p, id: `ponto-${p.id}`, horario: p.horario ?? undefined })),
+  ];
+});
 
 export async function listarBairros(cidade: string) {
   const [geo, conteudo] = await Promise.all([lerGeometrias(cidade), lerTodoConteudo(cidade)]);

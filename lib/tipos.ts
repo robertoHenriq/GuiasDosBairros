@@ -28,6 +28,7 @@ export interface Ponto {
   id: string; nome: string; bairro: string; categoria: string; tags: string[];
   lat: number; lon: number; horario?: string; descricao: string;
   exemplo?: boolean; // dado fictício, para mostrar o formato
+  oficial?: boolean;
 }
 
 export interface ItemBusca { titulo: string; detalhe: string; href: string; texto: string; }

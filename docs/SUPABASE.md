@@ -1,7 +1,8 @@
 # Configurar o Supabase
 
 1. No painel do projeto, abra **SQL Editor**. Cole e execute `supabase/migrations/001_inicial.sql`.
-2. Faça o mesmo com `supabase/seed.sql` (cadastra os 64 bairros).
+2. Faça o mesmo com `supabase/seed.sql` (cadastra os 64 bairros) e com
+   `supabase/migrations/002_pontos.sql` (pontos turísticos).
 3. Em **Authentication**, desative o cadastro público de novos usuários e crie o seu usuário
    (e-mail e senha) na lista de usuários.
 4. No **SQL Editor**, torne-se administrador (troque o e-mail). O comando funciona mesmo que
@@ -24,3 +25,4 @@
 - O que for salvo no painel aparece por cima do `conteudo.json`.
 - Edição feita por `gestor` recebe o selo "Conteúdo Oficial".
 - Cada gravação fica no histórico, que o público não vê.
+- Com o Supabase ligado, os pontos de exemplo do `pontos.json` deixam de aparecer.
