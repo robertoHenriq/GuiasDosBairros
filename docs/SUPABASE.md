@@ -26,3 +26,9 @@
 - Edição feita por `gestor` recebe o selo "Conteúdo Oficial".
 - Cada gravação fica no histórico, que o público não vê.
 - Com o Supabase ligado, os pontos de exemplo do `pontos.json` deixam de aparecer.
+- No painel de cada bairro, use o mapa do formulário do ponto para clicar ou arrastar o marcador;
+  as coordenadas também podem ser digitadas. O formulário valida os limites numéricos de latitude
+  e longitude, mas não rejeita o ponto por causa dos polígonos de bairros ainda imprecisos.
+- O painel cadastra pontos apenas nos bairros já existentes. Para incluir um novo bairro, ainda é
+  necessário atualizar `dados/cidades/<cidade>/bairros.geojson` e `supabase/seed.sql`; não há um
+  formulário para desenhar ou cadastrar limites de bairros.

@@ -3,11 +3,12 @@ export interface Cidade {
   slug: string;
   nome: string;
   uf: string;
+  codigoIbge: string;
   corPrincipal: string; // personalização por cidade (RNF11)
 }
 
 export const CIDADES: Cidade[] = [
-  { slug: 'joao-pessoa', nome: 'João Pessoa', uf: 'PB', corPrincipal: '#1B5FBF' },
+  { slug: 'joao-pessoa', nome: 'João Pessoa', uf: 'PB', codigoIbge: '2507507', corPrincipal: '#1B5FBF' },
 ];
 
 export const CIDADE_PADRAO = CIDADES[0];

@@ -1,8 +1,9 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import type { EstadoPonto, ValoresPonto } from '@/app/painel/acoes';
 import { CATEGORIAS } from '@/lib/categorias';
+import SeletorLocalizacao from './SeletorLocalizacao';
 
 interface Props {
   acao: (anterior: EstadoPonto, form: FormData) => Promise<EstadoPonto>;
@@ -13,6 +14,8 @@ interface Props {
 export default function FormPonto({ acao, botao, inicial }: Props) {
   const [estado, enviar, enviando] = useActionState(acao, {});
   const v = estado.valores ?? (estado.ok ? undefined : inicial);
+  const [coordenadas, setCoordenadas] = useState(v?.coordenadas ?? '');
+  const [mostrarMapa, setMostrarMapa] = useState(false);
 
   return (
     // a key recria os campos com o que voltou do servidor
@@ -27,8 +30,18 @@ export default function FormPonto({ acao, botao, inicial }: Props) {
         </select>
       </label>
       <label>Coordenadas (no Google Maps, clique com o botão direito no local e copie os números)
-        <input name="coordenadas" required placeholder="-7.11510, -34.82310" defaultValue={v?.coordenadas} />
+        <input
+          name="coordenadas"
+          required
+          placeholder="-7.11510, -34.82310"
+          value={coordenadas}
+          onChange={(evento) => setCoordenadas(evento.target.value)}
+        />
       </label>
+      <button type="button" onClick={() => setMostrarMapa((mostrar) => !mostrar)}>
+        {mostrarMapa ? 'Fechar mapa' : 'Escolher no mapa'}
+      </button>
+      {mostrarMapa && <SeletorLocalizacao valor={coordenadas} aoAlterar={setCoordenadas} />}
       <label>Palavras-chave, separadas por vírgula<input name="tags" defaultValue={v?.tags} /></label>
       <label>Horário de funcionamento<input name="horario" maxLength={200} defaultValue={v?.horario} /></label>
       <label>Descrição<textarea name="descricao" rows={3} maxLength={2000} defaultValue={v?.descricao} /></label>

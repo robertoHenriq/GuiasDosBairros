@@ -2,10 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { lerGeometrias } from '@/lib/bairros';
 import { CATEGORIAS } from '@/lib/categorias';
 import { buscarCidade } from '@/lib/cidades';
-import { contem } from '@/lib/geo';
 import { exigirLogin } from '@/lib/supabase/editor';
 import { clienteServidor } from '@/lib/supabase/servidor';
 
@@ -65,9 +63,8 @@ export async function salvarPonto(
   const m = valores.coordenadas.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
   if (!m) return falha('Coordenadas inválidas. Exemplo de formato: -7.11510, -34.82310');
   const [lat, lon] = [Number(m[1]), Number(m[2])];
-  const area = (await lerGeometrias(cidade)).features.find((f) => f.properties.slug === slug);
-  if (!area || !contem(area.geometry, lon, lat)) {
-    return falha('Essas coordenadas ficam fora do bairro. Confira o local ou abra o bairro certo.');
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+    return falha('Coordenadas fora dos limites geográficos. Confira o local.');
   }
 
   const dados = {

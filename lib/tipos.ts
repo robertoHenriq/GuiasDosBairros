@@ -5,9 +5,20 @@ export interface ColecaoBairros {
   features: {
     type: 'Feature';
     properties: PropsBairro;
-    geometry:
-      | { type: 'Polygon'; coordinates: [number, number][][] }
-      | { type: 'MultiPolygon'; coordinates: [number, number][][][] };
+    geometry: GeometriaArea;
+  }[];
+}
+
+export type GeometriaArea =
+  | { type: 'Polygon'; coordinates: [number, number][][] }
+  | { type: 'MultiPolygon'; coordinates: [number, number][][][] };
+
+export interface ColecaoMapa {
+  type: 'FeatureCollection';
+  features: {
+    type: 'Feature';
+    properties: { id: string; nome: string; uf?: string };
+    geometry: GeometriaArea;
   }[];
 }
 

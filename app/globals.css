@@ -19,6 +19,12 @@ a { color: var(--principal); }
 .grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .mapa-caixa { position: relative; height: 45vh; min-height: 280px; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
 .mapa { width: 100%; height: 100%; }
+.mapa-navegacao { position: absolute; z-index: 3; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); border: 1px solid var(--borda); border-radius: 10px; background: var(--cartao); padding: 5px; box-shadow: 0 2px 8px #0002; }
+.mapa-navegacao button, .mapa-navegacao span { border: 0; border-radius: 7px; padding: 5px 8px; font-size: 12px; font-weight: 700; }
+.mapa-navegacao button { background: var(--fundo); color: var(--principal); }
+.mapa-navegacao span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mapa-instrucao, .mapa-erro { position: absolute; z-index: 3; bottom: 8px; left: 8px; max-width: calc(100% - 16px); margin: 0; border-radius: 8px; background: var(--cartao); padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 8px #0002; }
+.mapa-erro { bottom: 42px; color: #a32121; }
 .sobre-mapa { position: absolute; inset: 0; }
 .maplibregl-popup-content { color: #14231c; }
 aside { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px; }
@@ -138,6 +144,8 @@ figure img { width: 100%; height: auto; border-radius: 8px; }
 .formulario { max-width: 720px; }
 .formulario form { display: grid; gap: 12px; margin-bottom: 12px; }
 .formulario label { display: grid; gap: 4px; }
+.seletor-localizacao p { margin: 0 0 6px; color: #66756d; font-size: 13px; }
+.mapa-ponto { width: 100%; height: 280px; border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; }
 textarea, button { font: inherit; color: inherit; background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 10px; }
 button { cursor: pointer; }
 .formulario .versao { grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--borda); padding-top: 8px; margin: 0; }

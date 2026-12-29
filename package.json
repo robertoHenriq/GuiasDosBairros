@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "npm run validar && next build",
+    "build:pages": "node scripts/build-github-pages.mjs",
     "start": "next start",
     "checar": "tsc --noEmit",
     "validar": "node scripts/validar-dados.mjs",

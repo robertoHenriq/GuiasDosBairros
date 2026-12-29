@@ -4,6 +4,7 @@ import Busca from '@/components/Busca';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
+import { lerEstadosMapa } from '@/lib/mapa';
 
 // relê o banco no máximo a cada 60 segundos
 export const revalidate = 60;
@@ -13,8 +14,8 @@ export default async function LayoutCidade({ children, params }: {
 }) {
   const cidade = buscarCidade((await params).cidade);
   if (!cidade) notFound();
-  const [geo, pontos, itens] = await Promise.all([
-    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug),
+  const [geo, pontos, itens, estados] = await Promise.all([
+    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(),
   ]);
 
   return (
@@ -32,7 +33,15 @@ export default async function LayoutCidade({ children, params }: {
         <Busca itens={itens} />
       </header>
       <div className="grade">
-        <MapaBairros geo={geo} cidade={cidade.slug} pontos={pontos} />
+        <MapaBairros
+          geo={geo}
+          estados={estados}
+          cidade={cidade.slug}
+          cidadeNome={cidade.nome}
+          cidadeCodigo={cidade.codigoIbge}
+          cidadeUf={cidade.uf}
+          pontos={pontos}
+        />
         <aside>{children}</aside>
       </div>
     </main>

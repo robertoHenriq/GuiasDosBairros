@@ -1,28 +1,51 @@
 'use client';
 
-import { LngLatBounds, Map as MapaGL, Marker, NavigationControl, Popup, type MapGeoJSONFeature } from 'maplibre-gl';
+import {
+  LngLatBounds, Map as MapaGL, Marker, NavigationControl, Popup,
+  type GeoJSONSource,
+  type MapGeoJSONFeature,
+} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import type { ColecaoBairros, Ponto } from '@/lib/tipos';
+import type { ColecaoBairros, ColecaoMapa, GeometriaArea, Ponto } from '@/lib/tipos';
 
-interface Props { geo: ColecaoBairros; cidade: string; pontos: Ponto[]; }
+interface Props {
+  geo: ColecaoBairros;
+  estados: ColecaoMapa;
+  cidade: string;
+  cidadeNome: string;
+  cidadeCodigo: string;
+  cidadeUf: string;
+  pontos: Ponto[];
+}
+type Nivel = 'brasil' | 'estado' | 'cidade' | 'bairros';
 
-function limites(features: ColecaoBairros['features']) {
-  const b = new LngLatBounds();
-  for (const { geometry: g } of features) {
-    const poligonos = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-    poligonos.forEach((p) => p[0].forEach((c) => b.extend(c)));
+function limites(features: readonly { geometry: GeometriaArea }[]) {
+  const bounds = new LngLatBounds();
+  for (const { geometry } of features) {
+    const poligonos = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    poligonos.forEach((poligono) => poligono[0].forEach((coordenada) => bounds.extend(coordenada)));
   }
-  return b;
+  return bounds;
 }
 
-/** Fica no layout da cidade: não é recriado ao trocar de bairro, só desliza até ele. */
-export default function MapaBairros({ geo, cidade, pontos }: Props) {
+/** Navega do Brasil aos estados, municípios e, quando disponíveis, aos bairros. */
+export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCodigo, cidadeUf, pontos }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
+  const mapaRef = useRef<MapaGL | null>(null);
+  const municipiosRef = useRef<ColecaoMapa | null>(null);
+  const estadoRef = useRef<ColecaoMapa['features'][number] | null>(null);
+  const nivelRef = useRef<Nivel>('brasil');
+  const pedidoRef = useRef(0);
   const [mapa, setMapa] = useState<MapaGL | null>(null);
+  const [navegacao, setNavegacao] = useState<{ nivel: Nivel; uf: string; estado: string; cidade: string }>({
+    nivel: 'brasil', uf: '', estado: '', cidade: '',
+  });
+  const [erroMapa, setErroMapa] = useState('');
   const router = useRouter();
   const selecionado = useSelectedLayoutSegment() ?? '';
+  const nomeEstado = estados.features.find((f) => f.properties.id === cidadeUf)?.properties.nome ?? cidadeUf;
 
   useEffect(() => {
     const css = getComputedStyle(document.documentElement);
@@ -31,69 +54,275 @@ export default function MapaBairros({ geo, cidade, pontos }: Props) {
       container: caixa.current!,
       style: {
         version: 8,
-        sources: { bairros: { type: 'geojson', data: geo, promoteId: 'slug' } },
+        sources: {
+          ruas: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenStreetMap contributors',
+          },
+          administrativo: { type: 'geojson', data: estados, promoteId: 'id' },
+          bairros: { type: 'geojson', data: geo, promoteId: 'slug' },
+        },
         layers: [
           { id: 'mar', type: 'background', paint: { 'background-color': cor('--mar') } },
-          { id: 'areas', type: 'fill', source: 'bairros', paint: { 'fill-color': cor('--terra') } },
-          { id: 'bordas', type: 'line', source: 'bairros', paint: { 'line-color': cor('--cartao'), 'line-width': 1.2 } },
+          { id: 'ruas', type: 'raster', source: 'ruas' },
+          {
+            id: 'areas', type: 'fill', source: 'bairros',
+            layout: { visibility: 'none' },
+            paint: { 'fill-color': cor('--terra'), 'fill-opacity': 0.6 },
+          },
+          { id: 'bordas', type: 'line', source: 'bairros', layout: { visibility: 'none' },
+            paint: { 'line-color': cor('--cartao'), 'line-width': 1.2 } },
+          { id: 'admin-fill', type: 'fill', source: 'administrativo',
+            paint: { 'fill-color': cor('--terra'), 'fill-opacity': 0.55 } },
+          { id: 'admin-line', type: 'line', source: 'administrativo',
+            paint: { 'line-color': cor('--cartao'), 'line-width': 1.2 } },
         ],
       },
-      bounds: limites(geo.features),
-      fitBoundsOptions: { padding: 20 },
+      bounds: limites(estados.features),
+      fitBoundsOptions: { padding: 24 },
       dragRotate: false,
     });
     m.addControl(new NavigationControl({ showCompass: false }));
 
     const dica = new Popup({ closeButton: false, closeOnClick: false });
     let sobre: string | undefined;
-    const limpar = () => {
-      if (sobre) m.setFeatureState({ source: 'bairros', id: sobre }, { sobre: false });
+    const limpar = (source: 'administrativo' | 'bairros' = 'administrativo') => {
+      if (sobre) m.setFeatureState({ source, id: sobre }, { sobre: false });
       sobre = undefined;
       dica.remove();
       m.getCanvas().style.cursor = '';
     };
-    const propriedades = (f: MapGeoJSONFeature) => f.properties as { slug: string; nome: string };
+    const propriedades = (f: MapGeoJSONFeature) => f.properties as { id: string; nome: string; slug: string };
+
+    m.on('mousemove', 'admin-fill', (e) => {
+      const feature = e.features?.[0];
+      if (!feature) return;
+      const { id, nome } = propriedades(feature);
+      if (id !== sobre) limpar();
+      sobre = id;
+      m.setFeatureState({ source: 'administrativo', id }, { sobre: true });
+      m.getCanvas().style.cursor = 'pointer';
+      dica.setLngLat(e.lngLat).setText(nome).addTo(m);
+    });
+    m.on('mouseleave', 'admin-fill', () => limpar());
+    m.on('click', 'admin-fill', (e) => {
+      const feature = e.features?.[0];
+      if (!feature) return;
+      const { id, nome } = propriedades(feature);
+
+      if (nivelRef.current === 'brasil') {
+        const estado = estados.features.find((f) => f.properties.id === id);
+        if (!estado) return;
+        const pedido = ++pedidoRef.current;
+        estadoRef.current = estado;
+        nivelRef.current = 'estado';
+        setErroMapa('');
+        setNavegacao({ nivel: 'estado', uf: id, estado: nome, cidade: '' });
+        void fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/mapa/${encodeURIComponent(id)}.json`)
+          .then(async (resposta) => {
+            if (!resposta.ok) throw new Error(`${resposta.status} ao carregar municípios de ${id}`);
+            return await resposta.json() as ColecaoMapa;
+          })
+          .then((municipios) => {
+            if (pedido !== pedidoRef.current || nivelRef.current !== 'estado') return;
+            municipiosRef.current = municipios;
+            (m.getSource('administrativo') as GeoJSONSource).setData(municipios);
+            m.fitBounds(limites(municipios.features), { padding: 36, duration: 600 });
+          })
+          .catch((erro: unknown) => {
+            if (pedido !== pedidoRef.current) return;
+            console.error('Não foi possível carregar os municípios do estado:', erro);
+            nivelRef.current = 'brasil';
+            estadoRef.current = null;
+            setNavegacao({ nivel: 'brasil', uf: '', estado: '', cidade: '' });
+            setErroMapa('Não foi possível carregar as cidades deste estado. Tente novamente.');
+          });
+        return;
+      }
+
+      if (nivelRef.current === 'estado') {
+        const municipio = municipiosRef.current?.features.find((f) => f.properties.id === id);
+        if (!municipio) return;
+        nivelRef.current = 'cidade';
+        m.setPaintProperty('admin-fill', 'fill-color', [
+          'case',
+          ['==', ['get', 'id'], id], cor('--destaque'),
+          ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
+          cor('--terra'),
+        ]);
+        m.fitBounds(limites([municipio]), { padding: 56, duration: 600 });
+        if (id === cidadeCodigo) {
+          limpar();
+          nivelRef.current = 'bairros';
+          m.setLayoutProperty('admin-fill', 'visibility', 'none');
+          m.setLayoutProperty('admin-line', 'visibility', 'none');
+          m.setLayoutProperty('areas', 'visibility', 'visible');
+          m.setLayoutProperty('bordas', 'visibility', 'visible');
+          m.setPaintProperty('areas', 'fill-color', [
+            'case',
+            ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
+            cor('--terra'),
+          ]);
+          setNavegacao((atual) => ({ ...atual, nivel: 'bairros', cidade: cidadeNome }));
+        } else {
+          setNavegacao((atual) => ({ ...atual, nivel: 'cidade', cidade: nome }));
+        }
+      }
+    });
 
     m.on('mousemove', 'areas', (e) => {
-      const { slug, nome } = propriedades(e.features![0]);
-      if (slug !== sobre) limpar();
+      const feature = e.features?.[0];
+      if (!feature) return;
+      const { slug, nome } = propriedades(feature);
+      if (slug !== sobre) limpar('bairros');
       sobre = slug;
       m.setFeatureState({ source: 'bairros', id: slug }, { sobre: true });
       m.getCanvas().style.cursor = 'pointer';
       dica.setLngLat(e.lngLat).setText(nome).addTo(m);
     });
-    m.on('mouseleave', 'areas', limpar);
-    m.on('click', 'areas', (e) => router.push(`/${cidade}/${propriedades(e.features![0]).slug}`));
-    m.once('load', () => setMapa(m));
+    m.on('mouseleave', 'areas', () => limpar('bairros'));
+    m.on('click', 'areas', (e) => {
+      const feature = e.features?.[0];
+      if (feature) router.push(`/${cidade}/${propriedades(feature).slug}`);
+    });
+    m.once('load', () => {
+      mapaRef.current = m;
+      setMapa(m);
+    });
 
-    return () => { setMapa(null); m.remove(); };
-  }, [geo, cidade, router]);
+    return () => {
+      ++pedidoRef.current;
+      mapaRef.current = null;
+      setMapa(null);
+      m.remove();
+    };
+  }, [geo, estados, cidade, router]);
 
   useEffect(() => {
     if (!mapa) return;
     const css = getComputedStyle(document.documentElement);
     const cor = (nome: string) => css.getPropertyValue(nome).trim();
-    mapa.setPaintProperty('areas', 'fill-color', ['case',
-      ['==', ['get', 'slug'], selecionado], cor('--destaque'),
-      ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
-      cor('--terra')]);
+    const visibilidade = (camada: string, mostrar: boolean) =>
+      mapa.setLayoutProperty(camada, 'visibility', mostrar ? 'visible' : 'none');
 
-    const alvo = geo.features.filter((f) => f.properties.slug === selecionado);
-    const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    mapa.fitBounds(limites(alvo.length ? alvo : geo.features),
-      { padding: alvo.length ? 60 : 20, duration: semMovimento ? 0 : 600 });
+    if (selecionado) {
+      nivelRef.current = 'bairros';
+      setNavegacao({ nivel: 'bairros', uf: cidadeUf, estado: nomeEstado, cidade: cidadeNome });
+      visibilidade('admin-fill', false);
+      visibilidade('admin-line', false);
+      visibilidade('areas', true);
+      visibilidade('bordas', true);
+      mapa.setPaintProperty('areas', 'fill-color', ['case',
+        ['==', ['get', 'slug'], selecionado], cor('--destaque'),
+        ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
+        cor('--terra')]);
+      const alvo = geo.features.filter((f) => f.properties.slug === selecionado);
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mapa.fitBounds(limites(alvo.length ? alvo : geo.features),
+        { padding: alvo.length ? 60 : 20, duration: semMovimento ? 0 : 600 });
+      return;
+    }
 
+    if (nivelRef.current === 'bairros') {
+      nivelRef.current = 'brasil';
+      (mapa.getSource('administrativo') as GeoJSONSource).setData(estados);
+      visibilidade('areas', false);
+      visibilidade('bordas', false);
+      visibilidade('admin-fill', true);
+      visibilidade('admin-line', true);
+      mapa.setPaintProperty('admin-fill', 'fill-color', cor('--terra'));
+      mapa.fitBounds(limites(estados.features), { padding: 24, duration: 0 });
+      setNavegacao({ nivel: 'brasil', uf: '', estado: '', cidade: '' });
+    }
+  }, [mapa, selecionado, geo, estados]);
+
+  useEffect(() => {
+    if (!mapa) return;
+    const css = getComputedStyle(document.documentElement);
+    const cor = (nome: string) => css.getPropertyValue(nome).trim();
     const marcadores = pontos.filter((p) => p.bairro === selecionado).map((p) =>
       new Marker({ color: cor('--principal') || '#1B5FBF' })
         .setLngLat([p.lon, p.lat])
         .setPopup(new Popup().setText(p.nome))
         .addTo(mapa));
-    return () => marcadores.forEach((x) => x.remove());
-  }, [mapa, selecionado, geo, pontos]);
+    return () => marcadores.forEach((marcador) => marcador.remove());
+  }, [mapa, selecionado, pontos]);
+
+  function mostrarBrasil() {
+    const atual = mapaRef.current;
+    if (!atual) return;
+    ++pedidoRef.current;
+    municipiosRef.current = null;
+    estadoRef.current = null;
+    nivelRef.current = 'brasil';
+    setErroMapa('');
+    (atual.getSource('administrativo') as GeoJSONSource).setData(estados);
+    atual.setLayoutProperty('areas', 'visibility', 'none');
+    atual.setLayoutProperty('bordas', 'visibility', 'none');
+    atual.setLayoutProperty('admin-fill', 'visibility', 'visible');
+    atual.setLayoutProperty('admin-line', 'visibility', 'visible');
+    atual.fitBounds(limites(estados.features), { padding: 24, duration: 500 });
+    setNavegacao({ nivel: 'brasil', uf: '', estado: '', cidade: '' });
+  }
+
+  async function mostrarEstado() {
+    const atual = mapaRef.current;
+    if (!atual) return;
+    let municipios = municipiosRef.current;
+    let estado = estadoRef.current;
+    if (!municipios || !estado) {
+      try {
+        const resposta = await fetch(
+          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/mapa/${encodeURIComponent(cidadeUf)}.json`,
+        );
+        if (!resposta.ok) throw new Error(`${resposta.status} ao carregar municípios de ${cidadeUf}`);
+        municipios = await resposta.json() as ColecaoMapa;
+        estado = estados.features.find((f) => f.properties.id === cidadeUf) ?? null;
+        if (!estado) throw new Error(`Estado ${cidadeUf} não encontrado no mapa.`);
+        municipiosRef.current = municipios;
+        estadoRef.current = estado;
+      } catch (erro: unknown) {
+        console.error('Não foi possível carregar os municípios do estado:', erro);
+        setErroMapa('Não foi possível carregar as cidades deste estado. Tente novamente.');
+        return;
+      }
+    }
+    ++pedidoRef.current;
+    nivelRef.current = 'estado';
+    (atual.getSource('administrativo') as GeoJSONSource).setData(municipios);
+    atual.setLayoutProperty('areas', 'visibility', 'none');
+    atual.setLayoutProperty('bordas', 'visibility', 'none');
+    atual.setLayoutProperty('admin-fill', 'visibility', 'visible');
+    atual.setLayoutProperty('admin-line', 'visibility', 'visible');
+    atual.setPaintProperty('admin-fill', 'fill-color', [
+      'case',
+      ['boolean', ['feature-state', 'sobre'], false], getComputedStyle(document.documentElement).getPropertyValue('--terra-sobre').trim(),
+      getComputedStyle(document.documentElement).getPropertyValue('--terra').trim(),
+    ]);
+    atual.fitBounds(limites([estado]), { padding: 36, duration: 500 });
+    setNavegacao({ nivel: 'estado', uf: cidadeUf, estado: nomeEstado, cidade: '' });
+    setErroMapa('');
+  }
 
   return (
     <div className="mapa-caixa">
-      <div ref={caixa} className="mapa" role="region" aria-label="Mapa dos bairros" />
+      <div className="mapa-navegacao" aria-label="Navegação do mapa">
+        {navegacao.nivel !== 'brasil' && <button type="button" onClick={mostrarBrasil}>Brasil</button>}
+        {(navegacao.nivel === 'cidade' || navegacao.nivel === 'bairros') &&
+          <button type="button" onClick={() => { void mostrarEstado(); }}>{navegacao.estado || cidadeUf}</button>}
+        <span>{navegacao.nivel === 'brasil' ? 'Brasil' :
+          navegacao.nivel === 'cidade' || navegacao.nivel === 'bairros' ? navegacao.cidade : navegacao.estado}</span>
+      </div>
+      <div ref={caixa} className="mapa" role="region" aria-label="Mapa do Brasil, estados e municípios" />
+      {erroMapa && <p className="mapa-erro" role="alert">{erroMapa}</p>}
+      <p className="mapa-instrucao">
+        {navegacao.nivel === 'brasil' ? 'Clique em um estado para aproximar' :
+          navegacao.nivel === 'estado' ? `Clique em um município de ${navegacao.estado}` :
+            navegacao.nivel === 'cidade' ? 'Visualização do município; os bairros ainda não são exibidos neste nível' :
+              'Clique em um bairro para abrir os detalhes'}
+      </p>
       {!mapa && <div className="esqueleto sobre-mapa" aria-hidden="true" />}
     </div>
   );

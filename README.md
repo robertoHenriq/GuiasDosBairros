@@ -9,6 +9,16 @@ Next.js + TypeScript + MapLibre. Cidade inicial: João Pessoa.
 
 Abra http://localhost:3000 (requer Node.js 22.12 ou mais novo).
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` publica automaticamente o site público quando
+houver alterações em `main`. O endereço será
+<https://robertoHenriq.github.io/GuiasDosBairros/>.
+
+O Pages hospeda apenas arquivos estáticos: o login, painel editorial e gravações no Supabase não
+funcionam nessa versão. As páginas e dados públicos são gerados durante o build. Para usar o painel,
+rode o Next.js com servidor (`npm run dev`) ou publique-o em uma hospedagem compatível com Next.js.
+
 ## Pastas
 
 - `app/`: páginas (`/joao-pessoa` e `/joao-pessoa/tambau`)
