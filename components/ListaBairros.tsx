@@ -7,7 +7,7 @@ interface Props { bairros: { nome: string; slug: string; zona?: string }[]; cida
 
 export default function ListaBairros({ bairros, cidade }: Props) {
   const [zona, setZona] = useState('');
-  const zonas = [...new Set(bairros.flatMap((b) => b.zona ?? []))].sort();
+  const zonas = [...new Set(bairros.flatMap((b) => b.zona ? [b.zona] : []))].sort();
 
   return (
     <nav aria-label="Bairros">

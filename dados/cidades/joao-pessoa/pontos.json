@@ -1,18 +1,686 @@
 [
   {
-    "id": "exemplo-tambau",
-    "nome": "Exemplo de praia",
-    "bairro": "tambau",
-    "categoria": "Praia",
+    "id": "osm-node-9608833757",
+    "nome": "CIDADE VIVA",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
     "tags": [
-      "praia",
-      "pôr do sol"
+      "igreja",
+      "place_of_worship",
+      "2024-03-17",
+      "baptist",
+      "christian"
     ],
-    "lat": -7.11475,
-    "lon": -34.82738,
-    "horario": "Exemplo: todos os dias, 8h às 18h",
-    "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
-    "exemplo": true
+    "lat": -7.0895369,
+    "lon": -34.8389669,
+    "descricao": "CIDADE VIVA é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/9608833757"
+  },
+  {
+    "id": "osm-node-5285170915",
+    "nome": "Grande O",
+    "bairro": "aeroclube",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "monument"
+    ],
+    "lat": -7.0889338,
+    "lon": -34.8403707,
+    "descricao": "Grande O é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5285170915"
+  },
+  {
+    "id": "osm-way-609761682",
+    "nome": "Igreja Adventista do Bessa",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua José Aloysio Costa Machado",
+      "Bessa",
+      "place_of_worship",
+      "seventh_day_adventist",
+      "christian"
+    ],
+    "lat": -7.0856621,
+    "lon": -34.8436939,
+    "descricao": "Igreja Adventista do Bessa é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/609761682"
+  },
+  {
+    "id": "osm-node-10680548867",
+    "nome": "Igreja Casa Nova",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "156",
+      "58036-853",
+      "Rua Ulrico Oliveira Cavalcanti",
+      "Aeroclube",
+      "yes",
+      "place_of_worship",
+      "baptist"
+    ],
+    "lat": -7.0970828,
+    "lon": -34.845413,
+    "descricao": "Igreja Casa Nova é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/10680548867"
+  },
+  {
+    "id": "osm-relation-7812449",
+    "nome": "Igreja Presbiteriana Memorial",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Promotor Waldemar Farias",
+      "Aeroclube",
+      "place_of_worship",
+      "yes",
+      "presbyterian",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.0887123,
+    "lon": -34.8421248,
+    "descricao": "Igreja Presbiteriana Memorial é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/7812449"
+  },
+  {
+    "id": "osm-node-14256653001",
+    "nome": "Núcleo Espírita André Luiz",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "195",
+      "58036-575",
+      "place_of_worship",
+      "2026-10-06"
+    ],
+    "lat": -7.0868226,
+    "lon": -34.8415326,
+    "descricao": "Núcleo Espírita André Luiz é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/14256653001"
+  },
+  {
+    "id": "osm-node-5285170914",
+    "nome": "Ode a Netuno",
+    "bairro": "aeroclube",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "João Pessoa",
+      "37",
+      "58036605",
+      "Rua Terezinha de Medeiros Dantas Souza",
+      "Aeroclube",
+      "Mural em homenagem a Netuno.",
+      "monument"
+    ],
+    "lat": -7.0888918,
+    "lon": -34.8404242,
+    "descricao": "Ode a Netuno é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5285170914"
+  },
+  {
+    "id": "osm-way-546960086",
+    "nome": "Parque Linear Parahyba 3",
+    "bairro": "aeroclube",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Estado da Paraíba"
+    ],
+    "lat": -7.0872402,
+    "lon": -34.8416986,
+    "descricao": "Parque Linear Parahyba 3 é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/546960086"
+  },
+  {
+    "id": "osm-way-771938831",
+    "nome": "Parque Linear Parahyba 4",
+    "bairro": "aeroclube",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Estado da Paraíba"
+    ],
+    "lat": -7.0806733,
+    "lon": -34.8429277,
+    "descricao": "Parque Linear Parahyba 4 é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/771938831"
+  },
+  {
+    "id": "osm-way-195003494",
+    "nome": "Praça Francisco Evaristo dos Santos",
+    "bairro": "aeroclube",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0962422,
+    "lon": -34.8399581,
+    "descricao": "Praça Francisco Evaristo dos Santos é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/195003494"
+  },
+  {
+    "id": "osm-way-269904467",
+    "nome": "Santuário Mãe Rainha",
+    "bairro": "aeroclube",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua José Aloysio Costa Machado",
+      "place_of_worship",
+      "yes",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.0869705,
+    "lon": -34.8436269,
+    "descricao": "Santuário Mãe Rainha é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/269904467"
+  },
+  {
+    "id": "osm-way-191667342",
+    "nome": "Skate Plaza",
+    "bairro": "aeroclube",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0973749,
+    "lon": -34.8435863,
+    "descricao": "Skate Plaza é um ponto localizado no bairro Aeroclube. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191667342"
+  },
+  {
+    "id": "osm-way-305049952",
+    "nome": "Passarela das Rocha",
+    "bairro": "agua-fria",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1592112,
+    "lon": -34.8531737,
+    "descricao": "Passarela das Rocha é um ponto localizado no bairro Água Fria. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/305049952"
+  },
+  {
+    "id": "osm-way-228566120",
+    "nome": "Cidade Viva Altiplano",
+    "bairro": "altiplano-cabo-branco",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "58046-005",
+      "Avenida João Cyrilo da Silva",
+      "Altiplano",
+      "yes",
+      "place_of_worship",
+      "yes",
+      "baptist"
+    ],
+    "lat": -7.133845,
+    "lon": -34.8244416,
+    "descricao": "Cidade Viva Altiplano é um ponto localizado no bairro Altiplano Cabo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/228566120"
+  },
+  {
+    "id": "osm-way-258907452",
+    "nome": "Igreja Nossa Senhora do Perpétuo Socorro",
+    "bairro": "altiplano-cabo-branco",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "58046-115",
+      "Rua Professor Emílio de Araújo Chaves",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "Local sem número",
+      "+55 83 3252-1466"
+    ],
+    "lat": -7.1348445,
+    "lon": -34.8277622,
+    "descricao": "Igreja Nossa Senhora do Perpétuo Socorro é um ponto localizado no bairro Altiplano Cabo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/258907452"
+  },
+  {
+    "id": "osm-way-776288404",
+    "nome": "Campo Poeirão",
+    "bairro": "alto-do-ceu",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0946139,
+    "lon": -34.8675389,
+    "descricao": "Campo Poeirão é um ponto localizado no bairro Alto do Céu. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/776288404"
+  },
+  {
+    "id": "osm-way-776288403",
+    "nome": "Praça Antônio Cândido",
+    "bairro": "alto-do-ceu",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0988478,
+    "lon": -34.8662579,
+    "descricao": "Praça Antônio Cândido é um ponto localizado no bairro Alto do Céu. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/776288403"
+  },
+  {
+    "id": "osm-node-4549999751",
+    "nome": "Igreja Jesus Ressuscitado",
+    "bairro": "anatolia",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "catholic",
+      "christian",
+      "GPS"
+    ],
+    "lat": -7.1502312,
+    "lon": -34.8446522,
+    "descricao": "Igreja Jesus Ressuscitado é um ponto localizado no bairro Anatólia. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/4549999751"
+  },
+  {
+    "id": "osm-way-1277929187",
+    "nome": "Capela Santo Antônio",
+    "bairro": "bairro-dos-estados",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Gil Furtado",
+      "Bairro dos Estados",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.107857,
+    "lon": -34.857474,
+    "descricao": "Capela Santo Antônio é um ponto localizado no bairro Bairro dos Estados. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1277929187"
+  },
+  {
+    "id": "osm-way-1278659967",
+    "nome": "Praça Alice Cunha Bezerra Cavalcanti",
+    "bairro": "bairro-dos-estados",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1111793,
+    "lon": -34.8576997,
+    "descricao": "Praça Alice Cunha Bezerra Cavalcanti é um ponto localizado no bairro Bairro dos Estados. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278659967"
+  },
+  {
+    "id": "osm-way-1277928003",
+    "nome": "Igreja São José",
+    "bairro": "bairro-dos-ipes",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "1238",
+      "Rua Major Álvaro Monteiro",
+      "Bairro dos Ipês",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1022164,
+    "lon": -34.8580353,
+    "descricao": "Igreja São José é um ponto localizado no bairro Bairro dos Ipês. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1277928003"
+  },
+  {
+    "id": "osm-way-284881721",
+    "nome": "Praça Mariano Barbosa",
+    "bairro": "bairro-dos-ipes",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "58028-410",
+      "Rua Professora Margarida Medeiros",
+      "Ipês",
+      "park"
+    ],
+    "lat": -7.104215,
+    "lon": -34.8557827,
+    "descricao": "Praça Mariano Barbosa é um ponto localizado no bairro Bairro dos Ipês. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/284881721"
+  },
+  {
+    "id": "osm-way-271664153",
+    "nome": "Praça Tenente Leão Santa Rosa",
+    "bairro": "bairro-dos-ipes",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Prefeitura Municipal de João Pessoa",
+      "public"
+    ],
+    "lat": -7.1048435,
+    "lon": -34.8583926,
+    "descricao": "Praça Tenente Leão Santa Rosa é um ponto localizado no bairro Bairro dos Ipês. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/271664153"
+  },
+  {
+    "id": "osm-relation-14480574",
+    "nome": "Igreja Batista",
+    "bairro": "bancarios",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "baptist",
+      "christian",
+      "multipolygon"
+    ],
+    "lat": -7.1466168,
+    "lon": -34.8365137,
+    "descricao": "Igreja Batista é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/14480574"
+  },
+  {
+    "id": "osm-way-1087786330",
+    "nome": "Paróquia Menino Jesus de Praga",
+    "bairro": "bancarios",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1479255,
+    "lon": -34.8348042,
+    "descricao": "Paróquia Menino Jesus de Praga é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1087786330"
+  },
+  {
+    "id": "osm-way-1387067106",
+    "nome": "Parque Linear das Três Ruas",
+    "bairro": "bancarios",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "PMJP",
+      "government"
+    ],
+    "lat": -7.1464045,
+    "lon": -34.8394352,
+    "descricao": "Parque Linear das Três Ruas é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1387067106"
+  },
+  {
+    "id": "osm-node-12303134509",
+    "nome": "Parque Três Ruas",
+    "bairro": "bancarios",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "monument"
+    ],
+    "lat": -7.149898,
+    "lon": -34.8334176,
+    "descricao": "Parque Três Ruas é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/12303134509"
+  },
+  {
+    "id": "osm-way-585156080",
+    "nome": "Praça Bancário José Sales Sobrinho",
+    "bairro": "bancarios",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1482939,
+    "lon": -34.8385993,
+    "descricao": "Praça Bancário José Sales Sobrinho é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/585156080"
+  },
+  {
+    "id": "osm-way-447888974",
+    "nome": "Praça da Paz",
+    "bairro": "bancarios",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.147552,
+    "lon": -34.8434891,
+    "descricao": "Praça da Paz é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/447888974"
+  },
+  {
+    "id": "osm-way-683612931",
+    "nome": "Praça das Acácias",
+    "bairro": "bancarios",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1448926,
+    "lon": -34.8350411,
+    "descricao": "Praça das Acácias é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/683612931"
+  },
+  {
+    "id": "osm-way-943943681",
+    "nome": "Salão do Reino das Testemunhas de Jeová",
+    "bairro": "bancarios",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "307",
+      "58051-400",
+      "Rua Bancário Clóvis Moreno Gondim",
+      "Bancarios",
+      "place_of_worship",
+      "yes",
+      "jehovahs_witness"
+    ],
+    "lat": -7.1463193,
+    "lon": -34.837599,
+    "descricao": "Salão do Reino das Testemunhas de Jeová é um ponto localizado no bairro Bancários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/943943681"
+  },
+  {
+    "id": "osm-node-14307658800",
+    "nome": "Campos Verdejantes",
+    "bairro": "barra-de-gramame",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "candomblé"
+    ],
+    "lat": -7.2140009,
+    "lon": -34.8157287,
+    "descricao": "Campos Verdejantes é um ponto localizado no bairro Barra de Gramame. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/14307658800"
+  },
+  {
+    "id": "osm-way-1280064402",
+    "nome": "Eco Praça Bosque das Corujas",
+    "bairro": "bessa",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "grass"
+    ],
+    "lat": -7.0623899,
+    "lon": -34.8457009,
+    "descricao": "Eco Praça Bosque das Corujas é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1280064402"
+  },
+  {
+    "id": "osm-way-629531859",
+    "nome": "Ecopraça Jardim Oceania",
+    "bairro": "bessa",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "recreation_ground",
+      "park"
+    ],
+    "lat": -7.0728511,
+    "lon": -34.8376667,
+    "descricao": "Ecopraça Jardim Oceania é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/629531859"
+  },
+  {
+    "id": "osm-way-1280061249",
+    "nome": "Mesas e assentos da praça do Cajú",
+    "bairro": "bessa",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0682339,
+    "lon": -34.8441804,
+    "descricao": "Mesas e assentos da praça do Cajú é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1280061249"
+  },
+  {
+    "id": "osm-way-283716382",
+    "nome": "Moradia de uma Familia de Corujas",
+    "bairro": "bessa",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0590666,
+    "lon": -34.8425268,
+    "descricao": "Moradia de uma Familia de Corujas é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/283716382"
+  },
+  {
+    "id": "osm-way-257634697",
+    "nome": "Praça do Caju",
+    "bairro": "bessa",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "yes",
+      "João Pessoa",
+      "58035180",
+      "Avenida Presidente Café Filho",
+      "Bessa",
+      "park",
+      "24/7",
+      "grass"
+    ],
+    "lat": -7.0683323,
+    "lon": -34.8439324,
+    "descricao": "Praça do Caju é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/257634697"
+  },
+  {
+    "id": "osm-way-565492594",
+    "nome": "Primeira Igreja Batista do Bessa",
+    "bairro": "bessa",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.071611,
+    "lon": -34.8428358,
+    "descricao": "Primeira Igreja Batista do Bessa é um ponto localizado no bairro Bessa. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/565492594"
+  },
+  {
+    "id": "osm-way-260341599",
+    "nome": "Praça Hélio Mangueira",
+    "bairro": "brisamar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Brisamar",
+      "park",
+      "24/7"
+    ],
+    "lat": -7.1155632,
+    "lon": -34.8365764,
+    "descricao": "Praça Hélio Mangueira é um ponto localizado no bairro Brisamar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/260341599"
+  },
+  {
+    "id": "osm-way-259758836",
+    "nome": "Praça Jardim Luna",
+    "bairro": "brisamar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1172569,
+    "lon": -34.8408685,
+    "descricao": "Praça Jardim Luna é um ponto localizado no bairro Brisamar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/259758836"
+  },
+  {
+    "id": "osm-way-191634951",
+    "nome": "Estação Cabo Branco – Ciência, Cultura e Artes",
+    "bairro": "cabo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "Estação Ciência",
+      "park",
+      "Q615457",
+      "Category:Estação Cabo Branco",
+      "pt:Estação Cabo Branco"
+    ],
+    "lat": -7.1481139,
+    "lon": -34.7980852,
+    "descricao": "Estação Cabo Branco – Ciência, Cultura e Artes é um ponto localizado no bairro Cabo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191634951"
   },
   {
     "id": "exemplo-cabo-branco",
@@ -30,6 +698,493 @@
     "exemplo": true
   },
   {
+    "id": "osm-way-262547186",
+    "nome": "Igreja Nossa Senhora de Guadalupe",
+    "bairro": "cabo-branco",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida Monsenhor Odilon Coutinho",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "+55 83 3042-5258",
+      "christian"
+    ],
+    "lat": -7.1250386,
+    "lon": -34.8249371,
+    "descricao": "Igreja Nossa Senhora de Guadalupe é um ponto localizado no bairro Cabo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262547186"
+  },
+  {
+    "id": "osm-way-1416625847",
+    "nome": "Tambaú Lights",
+    "bairro": "cabo-branco",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "João Pessoa",
+      "Tambaú",
+      "yes",
+      "Tambaú Lights",
+      "attraction"
+    ],
+    "lat": -7.1197795,
+    "lon": -34.8241171,
+    "descricao": "Tambaú Lights é um ponto localizado no bairro Cabo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1416625847"
+  },
+  {
+    "id": "osm-way-375805616",
+    "nome": "Capela Santa Paula Franssinette",
+    "bairro": "castelo-branco",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Praça Alves de Souza",
+      "Castelo Branco",
+      "place_of_worship",
+      "church",
+      "1"
+    ],
+    "lat": -7.1297767,
+    "lon": -34.8389085,
+    "descricao": "Capela Santa Paula Franssinette é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/375805616"
+  },
+  {
+    "id": "osm-way-1278391577",
+    "nome": "Paróquia São Rafael",
+    "bairro": "castelo-branco",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1316142,
+    "lon": -34.8490118,
+    "descricao": "Paróquia São Rafael é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278391577"
+  },
+  {
+    "id": "osm-way-634009427",
+    "nome": "Parque Pau Brasil",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Mo-Fr 06:00-22:00",
+      "UFPB"
+    ],
+    "lat": -7.1375474,
+    "lon": -34.8465458,
+    "descricao": "Parque Pau Brasil é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/634009427"
+  },
+  {
+    "id": "osm-way-633764360",
+    "nome": "PCC - Praça Casinha de Cachorro",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "recreation_ground",
+      "park"
+    ],
+    "lat": -7.1383988,
+    "lon": -34.8453785,
+    "descricao": "PCC - Praça Casinha de Cachorro é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/633764360"
+  },
+  {
+    "id": "osm-way-375805663",
+    "nome": "Praça Alves de Souza",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1301033,
+    "lon": -34.839137,
+    "descricao": "Praça Alves de Souza é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/375805663"
+  },
+  {
+    "id": "osm-way-1172887274",
+    "nome": "Praça ao ar livre CCSA",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Castelo Branco",
+      "park"
+    ],
+    "lat": -7.14084,
+    "lon": -34.8494661,
+    "descricao": "Praça ao ar livre CCSA é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1172887274"
+  },
+  {
+    "id": "osm-way-633762884",
+    "nome": "Praça da Geografia",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1398563,
+    "lon": -34.8446838,
+    "descricao": "Praça da Geografia é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/633762884"
+  },
+  {
+    "id": "osm-way-1278391578",
+    "nome": "Praça das Castanholas",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.131309,
+    "lon": -34.8494362,
+    "descricao": "Praça das Castanholas é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278391578"
+  },
+  {
+    "id": "osm-way-1172887275",
+    "nome": "Praça do CEAR",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Castelo Branco",
+      "park"
+    ],
+    "lat": -7.1418029,
+    "lon": -34.8509542,
+    "descricao": "Praça do CEAR é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1172887275"
+  },
+  {
+    "id": "osm-way-736110656",
+    "nome": "Praça do Departamento de Química",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1395905,
+    "lon": -34.8447414,
+    "descricao": "Praça do Departamento de Química é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/736110656"
+  },
+  {
+    "id": "osm-way-1421076189",
+    "nome": "Praça Engenheiro Newton Fernandes Lima",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1312902,
+    "lon": -34.8407364,
+    "descricao": "Praça Engenheiro Newton Fernandes Lima é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1421076189"
+  },
+  {
+    "id": "osm-way-570349549",
+    "nome": "Praça Tenente Lucena",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1299376,
+    "lon": -34.8404553,
+    "descricao": "Praça Tenente Lucena é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/570349549"
+  },
+  {
+    "id": "osm-way-634010053",
+    "nome": "Pracinha Aranha Mecânica",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "meadow",
+      "park"
+    ],
+    "lat": -7.1368,
+    "lon": -34.8441593,
+    "descricao": "Pracinha Aranha Mecânica é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/634010053"
+  },
+  {
+    "id": "osm-way-633762271",
+    "nome": "Pracinha da Biologia",
+    "bairro": "castelo-branco",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1378378,
+    "lon": -34.8452464,
+    "descricao": "Pracinha da Biologia é um ponto localizado no bairro Castelo Branco. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/633762271"
+  },
+  {
+    "id": "osm-way-1473688466",
+    "nome": "A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "429",
+      "58013-310",
+      "Avenida João Amorim",
+      "Centro",
+      "place_of_worship",
+      "christian",
+      "Su 10:00"
+    ],
+    "lat": -7.1257277,
+    "lon": -34.8777385,
+    "descricao": "A Igreja de Jesus Cristo dos Santos dos Últimos Dias é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1473688466"
+  },
+  {
+    "id": "osm-node-7065006436",
+    "nome": "Álvaro Machado",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "memorial",
+      "statue",
+      "survey",
+      "attraction"
+    ],
+    "lat": -7.1161276,
+    "lon": -34.8826955,
+    "descricao": "Álvaro Machado é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006436"
+  },
+  {
+    "id": "osm-way-1420838672",
+    "nome": "Antigo Paço Municipal",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "4",
+      "building"
+    ],
+    "lat": -7.1176112,
+    "lon": -34.8831329,
+    "descricao": "Antigo Paço Municipal é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1420838672"
+  },
+  {
+    "id": "osm-node-7154653765",
+    "nome": "Aristides Lobo",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1185806,
+    "lon": -34.8855336,
+    "descricao": "Aristides Lobo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7154653765"
+  },
+  {
+    "id": "osm-node-7335165273",
+    "nome": "Augusto dos Anjos",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.120239,
+    "lon": -34.8782622,
+    "descricao": "Augusto dos Anjos é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7335165273"
+  },
+  {
+    "id": "osm-way-766058583",
+    "nome": "Balaustrada da Aristides Lobo",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "fence",
+      "balustrade",
+      "concrete",
+      "attraction"
+    ],
+    "lat": -7.1188061,
+    "lon": -34.8854616,
+    "descricao": "Balaustrada da Aristides Lobo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/766058583"
+  },
+  {
+    "id": "osm-way-766058582",
+    "nome": "Balustrada da Aristides Lobo",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "fence",
+      "balustrade",
+      "concrete",
+      "attraction"
+    ],
+    "lat": -7.1190868,
+    "lon": -34.8852541,
+    "descricao": "Balustrada da Aristides Lobo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/766058582"
+  },
+  {
+    "id": "osm-node-7065006432",
+    "nome": "Barão do Rio Branco",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "statue",
+      "survey"
+    ],
+    "lat": -7.1175788,
+    "lon": -34.8837174,
+    "descricao": "Barão do Rio Branco é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006432"
+  },
+  {
+    "id": "osm-way-286529096",
+    "nome": "Basílica de Nossa Senhora das Neves",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "basilica",
+      "2026-09-13",
+      "roman_catholic",
+      "christian",
+      "Q9709501"
+    ],
+    "lat": -7.115401,
+    "lon": -34.8843024,
+    "descricao": "Basílica de Nossa Senhora das Neves é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529096"
+  },
+  {
+    "id": "osm-way-1420838675",
+    "nome": "Casa na Praça do Erário",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "building"
+    ],
+    "lat": -7.1177536,
+    "lon": -34.8833534,
+    "descricao": "Casa na Praça do Erário é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1420838675"
+  },
+  {
+    "id": "osm-way-790436908",
+    "nome": "Casarão de Azulejos",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "yes",
+      "manor",
+      "attraction",
+      "Q18481555",
+      "Category:Casarão de Azulejos",
+      "pt:Casarão de Azulejos"
+    ],
+    "lat": -7.1162939,
+    "lon": -34.8829748,
+    "descricao": "Casarão de Azulejos é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/790436908"
+  },
+  {
+    "id": "osm-node-7065006435",
+    "nome": "Coronel António Pessoa",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey",
+      "artwork"
+    ],
+    "lat": -7.1223882,
+    "lon": -34.88473,
+    "descricao": "Coronel António Pessoa é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006435"
+  },
+  {
+    "id": "osm-node-5169296857",
+    "nome": "Cruzeiro",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "monument",
+      "survey",
+      "attraction"
+    ],
+    "lat": -7.1150896,
+    "lon": -34.8833219,
+    "descricao": "Cruzeiro é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5169296857"
+  },
+  {
+    "id": "osm-node-7065006430",
+    "nome": "Duque de Caxias",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1195773,
+    "lon": -34.8839847,
+    "descricao": "Duque de Caxias é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006430"
+  },
+  {
     "id": "exemplo-centro",
     "nome": "Exemplo de igreja",
     "bairro": "centro",
@@ -43,5 +1198,3009 @@
     "horario": "Exemplo: todos os dias, 8h às 18h",
     "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
     "exemplo": true
+  },
+  {
+    "id": "osm-way-549945217",
+    "nome": "Igreja da Misericórdia",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "church",
+      "christian",
+      "Q10300408"
+    ],
+    "lat": -7.1187403,
+    "lon": -34.8836167,
+    "descricao": "Igreja da Misericórdia é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/549945217"
+  },
+  {
+    "id": "osm-way-286529099",
+    "nome": "Igreja de Nossa Senhora do Carmo",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1163066,
+    "lon": -34.8821563,
+    "descricao": "Igreja de Nossa Senhora do Carmo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529099"
+  },
+  {
+    "id": "osm-node-2678752112",
+    "nome": "Igreja de São Bento",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida General Osório",
+      "place_of_worship",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.116527,
+    "lon": -34.8845745,
+    "descricao": "Igreja de São Bento é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/2678752112"
+  },
+  {
+    "id": "osm-way-262150484",
+    "nome": "Igreja Nossa Senhora de Lourdes",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Avenida João Machado",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1255238,
+    "lon": -34.8844754,
+    "descricao": "Igreja Nossa Senhora de Lourdes é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262150484"
+  },
+  {
+    "id": "osm-node-7157074912",
+    "nome": "Jackson do Pandeiro",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "memorial",
+      "statue",
+      "survey",
+      "attraction"
+    ],
+    "lat": -7.1177904,
+    "lon": -34.8831166,
+    "descricao": "Jackson do Pandeiro é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7157074912"
+  },
+  {
+    "id": "osm-node-6625102685",
+    "nome": "Janela do Tempo",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "monument"
+    ],
+    "lat": -7.1209946,
+    "lon": -34.8810794,
+    "descricao": "Janela do Tempo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/6625102685"
+  },
+  {
+    "id": "osm-node-7065006433",
+    "nome": "Livardo Alves",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "memorial",
+      "statue",
+      "survey",
+      "attraction"
+    ],
+    "lat": -7.1198538,
+    "lon": -34.8836745,
+    "descricao": "Livardo Alves é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006433"
+  },
+  {
+    "id": "osm-node-7065006443",
+    "nome": "Manuel José de Lima",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "memorial",
+      "statue",
+      "survey",
+      "attraction"
+    ],
+    "lat": -7.1192749,
+    "lon": -34.8850374,
+    "descricao": "Manuel José de Lima é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006443"
+  },
+  {
+    "id": "osm-node-5312324504",
+    "nome": "Mausoléu do Presidente João Pessoa",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "tomb",
+      "mausoleum",
+      "attraction"
+    ],
+    "lat": -7.1214381,
+    "lon": -34.8845476,
+    "descricao": "Mausoléu do Presidente João Pessoa é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5312324504"
+  },
+  {
+    "id": "osm-node-7065006434",
+    "nome": "Monumento a João Pessoa",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "statue",
+      "monument",
+      "survey",
+      "artwork"
+    ],
+    "lat": -7.1215292,
+    "lon": -34.8837805,
+    "descricao": "Monumento a João Pessoa é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006434"
+  },
+  {
+    "id": "osm-way-1420836962",
+    "nome": "Monumento do 4º Centenário da Paraíba",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "monument"
+    ],
+    "lat": -7.1204418,
+    "lon": -34.8788876,
+    "descricao": "Monumento do 4º Centenário da Paraíba é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1420836962"
+  },
+  {
+    "id": "osm-relation-11181513",
+    "nome": "Palácio da Redenção",
+    "bairro": "centro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "yes",
+      "palace",
+      "castle",
+      "attraction",
+      "multipolygon",
+      "Q10295971",
+      "pt:Palácio da Redenção"
+    ],
+    "lat": -7.1216237,
+    "lon": -34.8845006,
+    "descricao": "Palácio da Redenção é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/11181513"
+  },
+  {
+    "id": "osm-relation-19438052",
+    "nome": "Parque Sólon de Lucena",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "58013-130",
+      "Parque Solon de Lucena",
+      "Centro",
+      "park",
+      "yes",
+      "+558332189850",
+      "multipolygon"
+    ],
+    "lat": -7.1201978,
+    "lon": -34.8798294,
+    "descricao": "Parque Sólon de Lucena é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/19438052"
+  },
+  {
+    "id": "osm-way-686986096",
+    "nome": "Pedra do Reino",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "monument",
+      "Monumento em Homenagem a Ariano Suassuna"
+    ],
+    "lat": -7.1202699,
+    "lon": -34.8813772,
+    "descricao": "Pedra do Reino é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/686986096"
+  },
+  {
+    "id": "osm-node-7065006439",
+    "nome": "Pedro Américo",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1184751,
+    "lon": -34.8866397,
+    "descricao": "Pedro Américo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006439"
+  },
+  {
+    "id": "osm-relation-7853801",
+    "nome": "Praça 1817",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Praça Mil Oitocentos e Dezessete",
+      "multipolygon"
+    ],
+    "lat": -7.1205499,
+    "lon": -34.883242,
+    "descricao": "Praça 1817 é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/7853801"
+  },
+  {
+    "id": "osm-way-246895538",
+    "nome": "Praça Aristides Lobo",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1188913,
+    "lon": -34.8855597,
+    "descricao": "Praça Aristides Lobo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/246895538"
+  },
+  {
+    "id": "osm-way-246740960",
+    "nome": "Praça Barão do Rio Branco",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "IBGE"
+    ],
+    "lat": -7.1175723,
+    "lon": -34.8834889,
+    "descricao": "Praça Barão do Rio Branco é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/246740960"
+  },
+  {
+    "id": "osm-way-194977222",
+    "nome": "Praça Castro Pinto",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1258274,
+    "lon": -34.8786547,
+    "descricao": "Praça Castro Pinto é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/194977222"
+  },
+  {
+    "id": "osm-way-286529101",
+    "nome": "Praça Dom Ulrico",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.115479,
+    "lon": -34.8846986,
+    "descricao": "Praça Dom Ulrico é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529101"
+  },
+  {
+    "id": "osm-way-53056493",
+    "nome": "Praça João Pessoa",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1215365,
+    "lon": -34.8837868,
+    "descricao": "Praça João Pessoa é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/53056493"
+  },
+  {
+    "id": "osm-way-1337836193",
+    "nome": "Praça Odilom Ribeiro Coutinho",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "park"
+    ],
+    "lat": -7.119945,
+    "lon": -34.8727004,
+    "descricao": "Praça Odilom Ribeiro Coutinho é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1337836193"
+  },
+  {
+    "id": "osm-way-60224342",
+    "nome": "Praça Pedro Américo",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1184642,
+    "lon": -34.886627,
+    "descricao": "Praça Pedro Américo é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/60224342"
+  },
+  {
+    "id": "osm-way-194716281",
+    "nome": "Praça Venâncio Neiva",
+    "bairro": "centro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1222276,
+    "lon": -34.8847089,
+    "descricao": "Praça Venâncio Neiva é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/194716281"
+  },
+  {
+    "id": "osm-way-176592359",
+    "nome": "Primeira Igreja Batista de João Pessoa",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "baptist",
+      "christian"
+    ],
+    "lat": -7.120933,
+    "lon": -34.8744705,
+    "descricao": "Primeira Igreja Batista de João Pessoa é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/176592359"
+  },
+  {
+    "id": "osm-node-7065006438",
+    "nome": "Vidal de Negreiros",
+    "bairro": "centro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1196344,
+    "lon": -34.8836722,
+    "descricao": "Vidal de Negreiros é um ponto localizado no bairro Centro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065006438"
+  },
+  {
+    "id": "osm-node-6187887205",
+    "nome": "Igreja Evangélica Manahain",
+    "bairro": "cidade-dos-colibris",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1651813,
+    "lon": -34.8494133,
+    "descricao": "Igreja Evangélica Manahain é um ponto localizado no bairro Cidade dos Colibris. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/6187887205"
+  },
+  {
+    "id": "osm-way-713486433",
+    "nome": "Praça dos Colibris",
+    "bairro": "cidade-dos-colibris",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1582053,
+    "lon": -34.8478284,
+    "descricao": "Praça dos Colibris é um ponto localizado no bairro Cidade dos Colibris. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/713486433"
+  },
+  {
+    "id": "osm-way-1314718978",
+    "nome": "Assembleia De Deus",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Rua Leão de Judá",
+      "Mangabeira",
+      "place_of_worship",
+      "house",
+      "evangelica"
+    ],
+    "lat": -7.1727993,
+    "lon": -34.814266,
+    "descricao": "Assembleia De Deus é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1314718978"
+  },
+  {
+    "id": "osm-way-1320464053",
+    "nome": "Assembléia de Deus Ministérios Cristo Redentro ADCR ARATU",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida Ex Combatente Júlio Raymundo",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1771981,
+    "lon": -34.810567,
+    "descricao": "Assembléia de Deus Ministérios Cristo Redentro ADCR ARATU é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1320464053"
+  },
+  {
+    "id": "osm-way-1313089345",
+    "nome": "IEADPB Costa do Sol",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Rua da Tamareira",
+      "place_of_worship",
+      "yes",
+      "yes",
+      "evangelica"
+    ],
+    "lat": -7.1710734,
+    "lon": -34.8128847,
+    "descricao": "IEADPB Costa do Sol é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1313089345"
+  },
+  {
+    "id": "osm-way-1320462131",
+    "nome": "Igreja Assembleia de Deus Pentecostal Caminhando por Canaã",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida Ex Combatente Júlio Raymundo",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.175331,
+    "lon": -34.8104597,
+    "descricao": "Igreja Assembleia de Deus Pentecostal Caminhando por Canaã é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1320462131"
+  },
+  {
+    "id": "osm-way-1315574598",
+    "nome": "Igreja Assembleia Nova Aliança",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua 8 de Março",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "evangelica"
+    ],
+    "lat": -7.1754885,
+    "lon": -34.8116538,
+    "descricao": "Igreja Assembleia Nova Aliança é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1315574598"
+  },
+  {
+    "id": "osm-way-1316483148",
+    "nome": "Igreja Batista Reformada Ministério Famílias Abençoadas",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Das Crianças",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1795088,
+    "lon": -34.8121139,
+    "descricao": "Igreja Batista Reformada Ministério Famílias Abençoadas é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1316483148"
+  },
+  {
+    "id": "osm-way-1317644315",
+    "nome": "Igreja Evangelica",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "evangelica"
+    ],
+    "lat": -7.1723586,
+    "lon": -34.8154364,
+    "descricao": "Igreja Evangelica é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1317644315"
+  },
+  {
+    "id": "osm-way-1314532248",
+    "nome": "Igreja Evangélica Missionária Ministério de Cristo",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "58048-466",
+      "Silvia Andrade de Souza",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1772965,
+    "lon": -34.8112007,
+    "descricao": "Igreja Evangélica Missionária Ministério de Cristo é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1314532248"
+  },
+  {
+    "id": "osm-way-1317635873",
+    "nome": "Igreja Missionária Pentecostal Deus Proverá",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua José Francisco do Nascimento",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1750245,
+    "lon": -34.8122338,
+    "descricao": "Igreja Missionária Pentecostal Deus Proverá é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1317635873"
+  },
+  {
+    "id": "osm-way-1317642593",
+    "nome": "terreiro de candomble de Ialorixa Gorete",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua dos Mastruz",
+      "Mangabeira",
+      "place_of_worship",
+      "yes",
+      "yes"
+    ],
+    "lat": -7.1711402,
+    "lon": -34.8136222,
+    "descricao": "terreiro de candomble de Ialorixa Gorete é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1317642593"
+  },
+  {
+    "id": "osm-way-1314721435",
+    "nome": "terreiro de dona jacira",
+    "bairro": "costa-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "candomblé"
+    ],
+    "lat": -7.1707819,
+    "lon": -34.8149019,
+    "descricao": "terreiro de dona jacira é um ponto localizado no bairro Costa do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1314721435"
+  },
+  {
+    "id": "osm-way-579037712",
+    "nome": "Praça Ednalda Mota Lopes",
+    "bairro": "costa-e-silva",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "SN",
+      "58081-010",
+      "Rua Antônio Claudino Leal",
+      "Costa e Silva",
+      "park",
+      "Praça Dona Nalda",
+      "24/7"
+    ],
+    "lat": -7.178426,
+    "lon": -34.8992814,
+    "descricao": "Praça Ednalda Mota Lopes é um ponto localizado no bairro Costa e Silva. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/579037712"
+  },
+  {
+    "id": "osm-way-753164840",
+    "nome": "Capela N.S. da Piedade",
+    "bairro": "cristo-redentor",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1538045,
+    "lon": -34.8774715,
+    "descricao": "Capela N.S. da Piedade é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/753164840"
+  },
+  {
+    "id": "osm-way-753164833",
+    "nome": "Paróquia N.S. de Aparecida",
+    "bairro": "cristo-redentor",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1524336,
+    "lon": -34.8785478,
+    "descricao": "Paróquia N.S. de Aparecida é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/753164833"
+  },
+  {
+    "id": "osm-way-921140565",
+    "nome": "Praça Dom Bosco",
+    "bairro": "cristo-redentor",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1490591,
+    "lon": -34.8826339,
+    "descricao": "Praça Dom Bosco é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/921140565"
+  },
+  {
+    "id": "osm-way-1057495493",
+    "nome": "Praça Emerson Lucena",
+    "bairro": "cristo-redentor",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1627821,
+    "lon": -34.8739145,
+    "descricao": "Praça Emerson Lucena é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1057495493"
+  },
+  {
+    "id": "osm-way-921140566",
+    "nome": "Praça Risonete Domingos",
+    "bairro": "cristo-redentor",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1560044,
+    "lon": -34.8829044,
+    "descricao": "Praça Risonete Domingos é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/921140566"
+  },
+  {
+    "id": "osm-way-729206602",
+    "nome": "Praça Vereador Potengi Lucena",
+    "bairro": "cristo-redentor",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1627947,
+    "lon": -34.8667731,
+    "descricao": "Praça Vereador Potengi Lucena é um ponto localizado no bairro Cristo Redentor. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/729206602"
+  },
+  {
+    "id": "osm-way-998791183",
+    "nome": "Praça Esperança",
+    "bairro": "ernani-satiro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1728767,
+    "lon": -34.8931743,
+    "descricao": "Praça Esperança é um ponto localizado no bairro Ernani Sátiro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/998791183"
+  },
+  {
+    "id": "osm-way-1548682244",
+    "nome": "Praça Tarciano de Souza Oliveira",
+    "bairro": "ernani-satiro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "12",
+      "58080-460",
+      "Rua Coronel José Ferreira Marinho",
+      "Ernani Sátiro",
+      "park"
+    ],
+    "lat": -7.1763795,
+    "lon": -34.8944281,
+    "descricao": "Praça Tarciano de Souza Oliveira é um ponto localizado no bairro Ernani Sátiro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1548682244"
+  },
+  {
+    "id": "osm-node-7275728775",
+    "nome": "Paróquia Santo Antônio de Pádua",
+    "bairro": "ernesto-geisel",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1789354,
+    "lon": -34.8673702,
+    "descricao": "Paróquia Santo Antônio de Pádua é um ponto localizado no bairro Ernesto Geisel. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7275728775"
+  },
+  {
+    "id": "osm-way-488974433",
+    "nome": "Praça Engenheiro Solon de Lucena",
+    "bairro": "ernesto-geisel",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1798533,
+    "lon": -34.8685415,
+    "descricao": "Praça Engenheiro Solon de Lucena é um ponto localizado no bairro Ernesto Geisel. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/488974433"
+  },
+  {
+    "id": "osm-way-615332827",
+    "nome": "Praça Estudante Orlando Geisel",
+    "bairro": "ernesto-geisel",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1776481,
+    "lon": -34.8697896,
+    "descricao": "Praça Estudante Orlando Geisel é um ponto localizado no bairro Ernesto Geisel. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/615332827"
+  },
+  {
+    "id": "osm-way-779196302",
+    "nome": "Praça Radialista Paschoal Carrilho",
+    "bairro": "ernesto-geisel",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Avenida Valdemar Naziazeno",
+      "Ernesto Geisel",
+      "park",
+      "24/7"
+    ],
+    "lat": -7.1828172,
+    "lon": -34.8732705,
+    "descricao": "Praça Radialista Paschoal Carrilho é um ponto localizado no bairro Ernesto Geisel. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/779196302"
+  },
+  {
+    "id": "osm-node-8238969305",
+    "nome": "Igreja Universal",
+    "bairro": "expedicionarios",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "2000",
+      "Avenida Presidente Epitácio Pessoa",
+      "Expedicionários",
+      "place_of_worship",
+      "protestant",
+      "christian"
+    ],
+    "lat": -7.1205304,
+    "lon": -34.8529861,
+    "descricao": "Igreja Universal é um ponto localizado no bairro Expedicionários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/8238969305"
+  },
+  {
+    "id": "osm-way-1172887276",
+    "nome": "Praça Lúcio Lima De Carvalho",
+    "bairro": "funcionarios",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Funcionários",
+      "park"
+    ],
+    "lat": -7.1801812,
+    "lon": -34.8896044,
+    "descricao": "Praça Lúcio Lima De Carvalho é um ponto localizado no bairro Funcionários. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1172887276"
+  },
+  {
+    "id": "osm-way-1294631631",
+    "nome": "ÁREA VERDE",
+    "bairro": "gramame",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Gramame",
+      "park",
+      "yes"
+    ],
+    "lat": -7.1975764,
+    "lon": -34.8750831,
+    "descricao": "ÁREA VERDE é um ponto localizado no bairro Gramame. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1294631631"
+  },
+  {
+    "id": "osm-way-579380428",
+    "nome": "Igreja Assembléia de Deus Ministério Pentecostes Cidade Sul II",
+    "bairro": "gramame",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.2067625,
+    "lon": -34.8780888,
+    "descricao": "Igreja Assembléia de Deus Ministério Pentecostes Cidade Sul II é um ponto localizado no bairro Gramame. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/579380428"
+  },
+  {
+    "id": "osm-node-12246838476",
+    "nome": "Paroquia Nossa Senhora de Aparecida",
+    "bairro": "gramame",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "149-231",
+      "Rua Professora Daura Alcides Almeida",
+      "place_of_worship",
+      "christian"
+    ],
+    "lat": -7.194672,
+    "lon": -34.886581,
+    "descricao": "Paroquia Nossa Senhora de Aparecida é um ponto localizado no bairro Gramame. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/12246838476"
+  },
+  {
+    "id": "osm-way-606831893",
+    "nome": "Praça Esperança",
+    "bairro": "gramame",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.2014554,
+    "lon": -34.8839068,
+    "descricao": "Praça Esperança é um ponto localizado no bairro Gramame. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/606831893"
+  },
+  {
+    "id": "osm-way-302265574",
+    "nome": "Igreja Nossa Senhora do Rosário",
+    "bairro": "jaguaribe",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida 1º de Maio",
+      "Jaguaribe",
+      "place_of_worship",
+      "yes",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.133223,
+    "lon": -34.8796622,
+    "descricao": "Igreja Nossa Senhora do Rosário é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/302265574"
+  },
+  {
+    "id": "osm-way-712417068",
+    "nome": "Igreja Universal do Reino de Deus",
+    "bairro": "jaguaribe",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Avenida Vasco da Gama",
+      "place_of_worship",
+      "yes",
+      "evangelical",
+      "christian"
+    ],
+    "lat": -7.1351852,
+    "lon": -34.8790792,
+    "descricao": "Igreja Universal do Reino de Deus é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/712417068"
+  },
+  {
+    "id": "osm-way-191661495",
+    "nome": "Praça Bela Vista",
+    "bairro": "jaguaribe",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1353861,
+    "lon": -34.8825507,
+    "descricao": "Praça Bela Vista é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191661495"
+  },
+  {
+    "id": "osm-way-257864718",
+    "nome": "Praça dos Motoristas",
+    "bairro": "jaguaribe",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1320079,
+    "lon": -34.8712161,
+    "descricao": "Praça dos Motoristas é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/257864718"
+  },
+  {
+    "id": "osm-way-313866877",
+    "nome": "Praça Doutor Aquiles Leal",
+    "bairro": "jaguaribe",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1351285,
+    "lon": -34.8760198,
+    "descricao": "Praça Doutor Aquiles Leal é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/313866877"
+  },
+  {
+    "id": "osm-way-359675856",
+    "nome": "Praça General João Neiva",
+    "bairro": "jaguaribe",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1324045,
+    "lon": -34.8805712,
+    "descricao": "Praça General João Neiva é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/359675856"
+  },
+  {
+    "id": "osm-way-272513904",
+    "nome": "Praça João XXIII",
+    "bairro": "jaguaribe",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "yes",
+      "yes",
+      "park",
+      "yes",
+      "Praça João Vinte e Três",
+      "grass"
+    ],
+    "lat": -7.1272974,
+    "lon": -34.8780979,
+    "descricao": "Praça João XXIII é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/272513904"
+  },
+  {
+    "id": "osm-node-14164712788",
+    "nome": "Templo de Jurema Pilão Deitado e Zé das Moças",
+    "bairro": "jaguaribe",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "353",
+      "58013520",
+      "Avenida Monsenhor Almeida",
+      "Centro",
+      "place_of_worship",
+      "jurema"
+    ],
+    "lat": -7.1277412,
+    "lon": -34.8810476,
+    "descricao": "Templo de Jurema Pilão Deitado e Zé das Moças é um ponto localizado no bairro Jaguaribe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/14164712788"
+  },
+  {
+    "id": "osm-node-4520987255",
+    "nome": "Igreja Batista",
+    "bairro": "jardim-cidade-universitaria",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "church",
+      "baptist",
+      "christian"
+    ],
+    "lat": -7.1528787,
+    "lon": -34.8382966,
+    "descricao": "Igreja Batista é um ponto localizado no bairro Jardim Cidade Universitária. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/4520987255"
+  },
+  {
+    "id": "osm-way-681761321",
+    "nome": "Igreja de Santo Antônio",
+    "bairro": "jardim-cidade-universitaria",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1555874,
+    "lon": -34.8315439,
+    "descricao": "Igreja de Santo Antônio é um ponto localizado no bairro Jardim Cidade Universitária. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/681761321"
+  },
+  {
+    "id": "osm-way-1228664152",
+    "nome": "Igreja Presbiteriana dos Bancários",
+    "bairro": "jardim-cidade-universitaria",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1508442,
+    "lon": -34.8375344,
+    "descricao": "Igreja Presbiteriana dos Bancários é um ponto localizado no bairro Jardim Cidade Universitária. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1228664152"
+  },
+  {
+    "id": "osm-way-560845163",
+    "nome": "Capela de Nossa Senhora da Conceição",
+    "bairro": "jardim-oceania",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "bessa",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.0735612,
+    "lon": -34.8314243,
+    "descricao": "Capela de Nossa Senhora da Conceição é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/560845163"
+  },
+  {
+    "id": "osm-node-5640385761",
+    "nome": "Comunidade Em Adoração",
+    "bairro": "jardim-oceania",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.0784762,
+    "lon": -34.8332054,
+    "descricao": "Comunidade Em Adoração é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5640385761"
+  },
+  {
+    "id": "osm-way-771938830",
+    "nome": "Ecobosque",
+    "bairro": "jardim-oceania",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0747764,
+    "lon": -34.8375532,
+    "descricao": "Ecobosque é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/771938830"
+  },
+  {
+    "id": "osm-way-262547940",
+    "nome": "Igreja Nossa Senhora de Nazaré",
+    "bairro": "jardim-oceania",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Oceano Antártico",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.0766453,
+    "lon": -34.8361713,
+    "descricao": "Igreja Nossa Senhora de Nazaré é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262547940"
+  },
+  {
+    "id": "osm-way-392585519",
+    "nome": "Paróquia Nossa Senhora Auxiliadora",
+    "bairro": "jardim-oceania",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "church",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.0889787,
+    "lon": -34.8374972,
+    "descricao": "Paróquia Nossa Senhora Auxiliadora é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/392585519"
+  },
+  {
+    "id": "osm-way-480663298",
+    "nome": "Parque Linear Parahyba",
+    "bairro": "jardim-oceania",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0853155,
+    "lon": -34.8372114,
+    "descricao": "Parque Linear Parahyba é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/480663298"
+  },
+  {
+    "id": "osm-way-565477403",
+    "nome": "Parque Linear Parahyba 2",
+    "bairro": "jardim-oceania",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Estado da Paraíba"
+    ],
+    "lat": -7.0779908,
+    "lon": -34.8362797,
+    "descricao": "Parque Linear Parahyba 2 é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/565477403"
+  },
+  {
+    "id": "osm-way-747077908",
+    "nome": "Praça Desembargador Osias Nacre Gomes",
+    "bairro": "jardim-oceania",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "Praça Pablo Braga Gerônimo de Oliveira",
+      "recreation_ground",
+      "park"
+    ],
+    "lat": -7.0760286,
+    "lon": -34.8387341,
+    "descricao": "Praça Desembargador Osias Nacre Gomes é um ponto localizado no bairro Jardim Oceania. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/747077908"
+  },
+  {
+    "id": "osm-way-756677909",
+    "nome": "Igreja Batista",
+    "bairro": "jardim-sao-paulo",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Jardim São Paulo",
+      "place_of_worship",
+      "yes",
+      "protestant",
+      "christian",
+      "Tu,Th,Su 19:00"
+    ],
+    "lat": -7.1488888,
+    "lon": -34.848244,
+    "descricao": "Igreja Batista é um ponto localizado no bairro Jardim São Paulo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/756677909"
+  },
+  {
+    "id": "osm-way-681378618",
+    "nome": "Praça Jardim São Paulo",
+    "bairro": "jardim-sao-paulo",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1514975,
+    "lon": -34.8489262,
+    "descricao": "Praça Jardim São Paulo é um ponto localizado no bairro Jardim São Paulo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/681378618"
+  },
+  {
+    "id": "osm-way-723543817",
+    "nome": "Praça Jardim São Paulo II",
+    "bairro": "jardim-sao-paulo",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "greenfield",
+      "park",
+      "24/7"
+    ],
+    "lat": -7.1488943,
+    "lon": -34.8486937,
+    "descricao": "Praça Jardim São Paulo II é um ponto localizado no bairro Jardim São Paulo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/723543817"
+  },
+  {
+    "id": "osm-node-3633687797",
+    "nome": "Igreja São Pedro e São Paulo",
+    "bairro": "joao-agripino",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Newton Timóteo de Souza",
+      "Brisamar",
+      "place_of_worship",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1110992,
+    "lon": -34.8413008,
+    "descricao": "Igreja São Pedro e São Paulo é um ponto localizado no bairro João Agripino. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/3633687797"
+  },
+  {
+    "id": "osm-way-898516840",
+    "nome": "Campo de Futebol Ministro José Américo de Almeida",
+    "bairro": "jose-americo",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "01",
+      "58074114",
+      "Rua Manoel Lopes da Silva",
+      "José Américo de Almeida",
+      "park",
+      "24/7",
+      "Prefeitura Municipal de João Pessoa"
+    ],
+    "lat": -7.1745924,
+    "lon": -34.8575568,
+    "descricao": "Campo de Futebol Ministro José Américo de Almeida é um ponto localizado no bairro José Américo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/898516840"
+  },
+  {
+    "id": "osm-node-5790676223",
+    "nome": "Igreja de São José",
+    "bairro": "jose-americo",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "2026-07-07",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1688066,
+    "lon": -34.8570248,
+    "descricao": "Igreja de São José é um ponto localizado no bairro José Américo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5790676223"
+  },
+  {
+    "id": "osm-way-903146968",
+    "nome": "Parquinho Bienga ville",
+    "bairro": "jose-americo",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1769558,
+    "lon": -34.8559115,
+    "descricao": "Parquinho Bienga ville é um ponto localizado no bairro José Américo. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/903146968"
+  },
+  {
+    "id": "osm-way-546355956",
+    "nome": "Centro Kardecista Os Essênios",
+    "bairro": "manaira",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.1052644,
+    "lon": -34.834379,
+    "descricao": "Centro Kardecista Os Essênios é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/546355956"
+  },
+  {
+    "id": "osm-way-546355955",
+    "nome": "Igreja Betel Maraíra",
+    "bairro": "manaira",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "2024-03-19",
+      "christian"
+    ],
+    "lat": -7.1074403,
+    "lon": -34.8348745,
+    "descricao": "Igreja Betel Maraíra é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/546355955"
+  },
+  {
+    "id": "osm-way-257573916",
+    "nome": "Praça Alcides Carneiro",
+    "bairro": "manaira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1020842,
+    "lon": -34.8381302,
+    "descricao": "Praça Alcides Carneiro é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/257573916"
+  },
+  {
+    "id": "osm-way-191659504",
+    "nome": "Praça Chateaubriand Arnaud",
+    "bairro": "manaira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1063569,
+    "lon": -34.8310255,
+    "descricao": "Praça Chateaubriand Arnaud é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191659504"
+  },
+  {
+    "id": "osm-way-257863242",
+    "nome": "Praça Clube do Carro Antigo da Paraíba",
+    "bairro": "manaira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0978548,
+    "lon": -34.8365837,
+    "descricao": "Praça Clube do Carro Antigo da Paraíba é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/257863242"
+  },
+  {
+    "id": "osm-way-262488025",
+    "nome": "Praca Robson Duarte Spinola",
+    "bairro": "manaira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.0993202,
+    "lon": -34.836714,
+    "descricao": "Praca Robson Duarte Spinola é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262488025"
+  },
+  {
+    "id": "osm-way-234058580",
+    "nome": "Praça Silvio Porto",
+    "bairro": "manaira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1003403,
+    "lon": -34.8401863,
+    "descricao": "Praça Silvio Porto é um ponto localizado no bairro Manaíra. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/234058580"
+  },
+  {
+    "id": "osm-way-1087600972",
+    "nome": "Igreja de jesus Cristo dos santos dos últimos dias (mórmon)",
+    "bairro": "mandacaru",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Rua Melvin Jones",
+      "place_of_worship",
+      "christian"
+    ],
+    "lat": -7.1029212,
+    "lon": -34.8593513,
+    "descricao": "Igreja de jesus Cristo dos santos dos últimos dias (mórmon) é um ponto localizado no bairro Mandacarú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1087600972"
+  },
+  {
+    "id": "osm-way-1277930253",
+    "nome": "Igreja Matriz Sagrado Coração de Jesus",
+    "bairro": "mandacaru",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida Celerina Paiva",
+      "Mandacaru",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1041896,
+    "lon": -34.8624904,
+    "descricao": "Igreja Matriz Sagrado Coração de Jesus é um ponto localizado no bairro Mandacarú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1277930253"
+  },
+  {
+    "id": "osm-way-755966360",
+    "nome": "Praça da Cultura",
+    "bairro": "mandacaru",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "24/7"
+    ],
+    "lat": -7.101461,
+    "lon": -34.8647591,
+    "descricao": "Praça da Cultura é um ponto localizado no bairro Mandacarú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/755966360"
+  },
+  {
+    "id": "osm-way-1172887273",
+    "nome": "Praça Capitão Ulysses Da Silva Costa",
+    "bairro": "mangabeira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Mangabeira",
+      "park"
+    ],
+    "lat": -7.1603516,
+    "lon": -34.8380459,
+    "descricao": "Praça Capitão Ulysses Da Silva Costa é um ponto localizado no bairro Mangabeira. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1172887273"
+  },
+  {
+    "id": "osm-way-464248549",
+    "nome": "Praça Cristo Rei",
+    "bairro": "mangabeira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1709302,
+    "lon": -34.8388702,
+    "descricao": "Praça Cristo Rei é um ponto localizado no bairro Mangabeira. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/464248549"
+  },
+  {
+    "id": "osm-way-585151354",
+    "nome": "Praça Encanto Verde",
+    "bairro": "mangabeira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1795304,
+    "lon": -34.8300766,
+    "descricao": "Praça Encanto Verde é um ponto localizado no bairro Mangabeira. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/585151354"
+  },
+  {
+    "id": "osm-way-305543357",
+    "nome": "Praça Professora Elen Lucy Mendes",
+    "bairro": "mangabeira",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Praça Coqueiral"
+    ],
+    "lat": -7.1741143,
+    "lon": -34.8447558,
+    "descricao": "Praça Professora Elen Lucy Mendes é um ponto localizado no bairro Mangabeira. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/305543357"
+  },
+  {
+    "id": "osm-way-731222868",
+    "nome": "UNIVERSAL",
+    "bairro": "mangabeira",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.1725008,
+    "lon": -34.8416091,
+    "descricao": "UNIVERSAL é um ponto localizado no bairro Mangabeira. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/731222868"
+  },
+  {
+    "id": "osm-way-323929514",
+    "nome": "A Igreja de Jesus Cristo dos Santos dos Últimos Dias",
+    "bairro": "miramar",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "church",
+      "latter_day_saints",
+      "christian"
+    ],
+    "lat": -7.120134,
+    "lon": -34.840162,
+    "descricao": "A Igreja de Jesus Cristo dos Santos dos Últimos Dias é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/323929514"
+  },
+  {
+    "id": "osm-way-194706230",
+    "nome": "Comunidade Maná",
+    "bairro": "miramar",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Orlando Soares de Oliveira",
+      "place_of_worship",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1161399,
+    "lon": -34.8326333,
+    "descricao": "Comunidade Maná é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/194706230"
+  },
+  {
+    "id": "osm-way-541984331",
+    "nome": "Igreja Batista",
+    "bairro": "miramar",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1220537,
+    "lon": -34.8373406,
+    "descricao": "Igreja Batista é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/541984331"
+  },
+  {
+    "id": "osm-way-263687728",
+    "nome": "Igreja Nossa Senhora de Fátima",
+    "bairro": "miramar",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Hilda Coutinho Lucena",
+      "place_of_worship",
+      "church",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1206504,
+    "lon": -34.8356752,
+    "descricao": "Igreja Nossa Senhora de Fátima é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/263687728"
+  },
+  {
+    "id": "osm-way-541995915",
+    "nome": "PRAÇA APRÍGIO DE CARVALHO",
+    "bairro": "miramar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "greenfield",
+      "park"
+    ],
+    "lat": -7.1207594,
+    "lon": -34.8349652,
+    "descricao": "PRAÇA APRÍGIO DE CARVALHO é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/541995915"
+  },
+  {
+    "id": "osm-way-104718395",
+    "nome": "Praça das Muriçocas",
+    "bairro": "miramar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "recreation_ground",
+      "park",
+      "Praça Tito Silva"
+    ],
+    "lat": -7.1225966,
+    "lon": -34.8365667,
+    "descricao": "Praça das Muriçocas é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/104718395"
+  },
+  {
+    "id": "osm-way-541928955",
+    "nome": "Praça João Batista de Mesquita",
+    "bairro": "miramar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1212579,
+    "lon": -34.833729,
+    "descricao": "Praça João Batista de Mesquita é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/541928955"
+  },
+  {
+    "id": "osm-way-263687743",
+    "nome": "Praça Nossa Senhora de Fátima",
+    "bairro": "miramar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.12047,
+    "lon": -34.8356445,
+    "descricao": "Praça Nossa Senhora de Fátima é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/263687743"
+  },
+  {
+    "id": "osm-way-541928963",
+    "nome": "Praça Poeta Fernando de Seixas Gadelha",
+    "bairro": "miramar",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "58043-270",
+      "Rua da Aurora",
+      "yes",
+      "recreation_ground",
+      "park",
+      "grassland",
+      "24/7"
+    ],
+    "lat": -7.1219131,
+    "lon": -34.8314737,
+    "descricao": "Praça Poeta Fernando de Seixas Gadelha é um ponto localizado no bairro Miramar. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/541928963"
+  },
+  {
+    "id": "osm-way-834039468",
+    "nome": "Praça Doutor Lauro Wanderley",
+    "bairro": "oitizeiro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.160496,
+    "lon": -34.8932841,
+    "descricao": "Praça Doutor Lauro Wanderley é um ponto localizado no bairro Oitizeiro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/834039468"
+  },
+  {
+    "id": "osm-way-1356161332",
+    "nome": "Parque Jardim do Norte",
+    "bairro": "padre-ze",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1033573,
+    "lon": -34.8673984,
+    "descricao": "Parque Jardim do Norte é um ponto localizado no bairro Padre Zé. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1356161332"
+  },
+  {
+    "id": "osm-way-1277903120",
+    "nome": "Praça da Conquista",
+    "bairro": "padre-ze",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "180",
+      "Rua Mardokeu Nacre",
+      "Padre Zé",
+      "park",
+      "Prefeitura Municipal de João Pessoa",
+      "public"
+    ],
+    "lat": -7.1066968,
+    "lon": -34.8699587,
+    "descricao": "Praça da Conquista é um ponto localizado no bairro Padre Zé. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1277903120"
+  },
+  {
+    "id": "osm-node-12209930964",
+    "nome": "Igreja Assembleia de Deus Vida em Cristo P.B",
+    "bairro": "paratibe",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa -PB",
+      "100",
+      "58062106",
+      "Rua Josefa da Silva Lima",
+      "Paratibe",
+      "place_of_worship",
+      "pentecostal",
+      "christian"
+    ],
+    "lat": -7.2039032,
+    "lon": -34.8403638,
+    "descricao": "Igreja Assembleia de Deus Vida em Cristo P.B é um ponto localizado no bairro Paratibe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/12209930964"
+  },
+  {
+    "id": "osm-way-548625344",
+    "nome": "Paróquia Santa Edwiges",
+    "bairro": "paratibe",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "58062-305",
+      "Sibipiruna",
+      "Paratibe",
+      "place_of_worship",
+      "yes",
+      "christian",
+      "Th 19:30; Su 09:00"
+    ],
+    "lat": -7.2027579,
+    "lon": -34.8330451,
+    "descricao": "Paróquia Santa Edwiges é um ponto localizado no bairro Paratibe. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/548625344"
+  },
+  {
+    "id": "osm-node-6384576381",
+    "nome": "Igreja Santa Ana e São Joaquim",
+    "bairro": "pedro-gondim",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1121295,
+    "lon": -34.8437878,
+    "descricao": "Igreja Santa Ana e São Joaquim é um ponto localizado no bairro Pedro Gondim. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/6384576381"
+  },
+  {
+    "id": "osm-way-271664150",
+    "nome": "Praça Dr. João Medeiros",
+    "bairro": "pedro-gondim",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1157615,
+    "lon": -34.8479088,
+    "descricao": "Praça Dr. João Medeiros é um ponto localizado no bairro Pedro Gondim. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/271664150"
+  },
+  {
+    "id": "osm-way-280540134",
+    "nome": "Praça Marechal Castelo Branco",
+    "bairro": "pedro-gondim",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1188556,
+    "lon": -34.8492117,
+    "descricao": "Praça Marechal Castelo Branco é um ponto localizado no bairro Pedro Gondim. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/280540134"
+  },
+  {
+    "id": "osm-node-1999695093",
+    "nome": "Ponta do Seixas",
+    "bairro": "ponta-do-seixas",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "cape",
+      "attraction",
+      "Q1462700",
+      "Category:Ponta do Seixas",
+      "pt:Ponta do Seixas"
+    ],
+    "lat": -7.1550796,
+    "lon": -34.7933086,
+    "descricao": "Ponta do Seixas é um ponto localizado no bairro Ponta do Seixas. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/1999695093"
+  },
+  {
+    "id": "osm-node-5118308121",
+    "nome": "Igreja New Life Quadramares",
+    "bairro": "portal-do-sol",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "27",
+      "Maurício de Araújo Gama Filho",
+      "place_of_worship",
+      "Igreja New Life Quadramares"
+    ],
+    "lat": -7.1600505,
+    "lon": -34.8219304,
+    "descricao": "Igreja New Life Quadramares é um ponto localizado no bairro Portal do Sol. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/5118308121"
+  },
+  {
+    "id": "osm-way-549411892",
+    "nome": "Campinho",
+    "bairro": "roger",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1103934,
+    "lon": -34.8821808,
+    "descricao": "Campinho é um ponto localizado no bairro Róger. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/549411892"
+  },
+  {
+    "id": "osm-way-286529097",
+    "nome": "Capela da Ordem Terceira de São Francisco",
+    "bairro": "roger",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "chapel",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1143003,
+    "lon": -34.8829047,
+    "descricao": "Capela da Ordem Terceira de São Francisco é um ponto localizado no bairro Róger. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529097"
+  },
+  {
+    "id": "osm-way-497028403",
+    "nome": "Casa da Pólvora",
+    "bairro": "roger",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "ruins",
+      "building",
+      "attraction",
+      "pt:Casa da Pólvora"
+    ],
+    "lat": -7.114222,
+    "lon": -34.8847918,
+    "descricao": "Casa da Pólvora é um ponto localizado no bairro Róger. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/497028403"
+  },
+  {
+    "id": "osm-way-286529114",
+    "nome": "Horto de Santo Antônio",
+    "bairro": "roger",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Igreja de São Francisco",
+      "religious"
+    ],
+    "lat": -7.1134706,
+    "lon": -34.8834798,
+    "descricao": "Horto de Santo Antônio é um ponto localizado no bairro Róger. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529114"
+  },
+  {
+    "id": "osm-relation-3800970",
+    "nome": "Igreja de São Francisco",
+    "bairro": "roger",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "church",
+      "roman_catholic",
+      "christian",
+      "church",
+      "church",
+      "landmark",
+      "multipolygon"
+    ],
+    "lat": -7.1142897,
+    "lon": -34.8824457,
+    "descricao": "Igreja de São Francisco é um ponto localizado no bairro Róger. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/relation/3800970"
+  },
+  {
+    "id": "osm-way-542175154",
+    "nome": "Igreja Assembleia de Deus Casa da Unção Pentecostal",
+    "bairro": "sao-jose",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.1105399,
+    "lon": -34.8377117,
+    "descricao": "Igreja Assembleia de Deus Casa da Unção Pentecostal é um ponto localizado no bairro São José. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/542175154"
+  },
+  {
+    "id": "osm-way-542178763",
+    "nome": "Igreja Nossa Senhora De Lourdes",
+    "bairro": "sao-jose",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.111466,
+    "lon": -34.8365236,
+    "descricao": "Igreja Nossa Senhora De Lourdes é um ponto localizado no bairro São José. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/542178763"
+  },
+  {
+    "id": "osm-way-542178757",
+    "nome": "Igreja Pentecostal Carruagem de Fogo",
+    "bairro": "sao-jose",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1018292,
+    "lon": -34.8455724,
+    "descricao": "Igreja Pentecostal Carruagem de Fogo é um ponto localizado no bairro São José. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/542178757"
+  },
+  {
+    "id": "osm-way-542178761",
+    "nome": "Igreja Universal do Reino de Deus",
+    "bairro": "sao-jose",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes"
+    ],
+    "lat": -7.1038407,
+    "lon": -34.843817,
+    "descricao": "Igreja Universal do Reino de Deus é um ponto localizado no bairro São José. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/542178761"
+  },
+  {
+    "id": "osm-way-542174689",
+    "nome": "Sara Nossa Terra",
+    "bairro": "sao-jose",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1017155,
+    "lon": -34.8456354,
+    "descricao": "Sara Nossa Terra é um ponto localizado no bairro São José. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/542174689"
+  },
+  {
+    "id": "osm-way-61820567",
+    "nome": "Centro Turístico de Tambaú",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "commercial",
+      "attraction"
+    ],
+    "lat": -7.1105292,
+    "lon": -34.8238912,
+    "descricao": "Centro Turístico de Tambaú é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/61820567"
+  },
+  {
+    "id": "exemplo-tambau",
+    "nome": "Exemplo de praia",
+    "bairro": "tambau",
+    "categoria": "Praia",
+    "tags": [
+      "praia",
+      "pôr do sol"
+    ],
+    "lat": -7.11475,
+    "lon": -34.82738,
+    "horario": "Exemplo: todos os dias, 8h às 18h",
+    "descricao": "EXEMPLO: ponto fictício para mostrar o formato. Substitua por um lugar real.",
+    "exemplo": true
+  },
+  {
+    "id": "osm-way-191744045",
+    "nome": "Feirinha de Tambaú",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "attraction"
+    ],
+    "lat": -7.1115825,
+    "lon": -34.823212,
+    "descricao": "Feirinha de Tambaú é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191744045"
+  },
+  {
+    "id": "osm-way-191659347",
+    "nome": "Galeria de Arte Gamela",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "attraction"
+    ],
+    "lat": -7.1125513,
+    "lon": -34.8246088,
+    "descricao": "Galeria de Arte Gamela é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191659347"
+  },
+  {
+    "id": "osm-way-191736335",
+    "nome": "Igreja Santo Antônio de Lisboa",
+    "bairro": "tambau",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Avenida Olinda",
+      "place_of_worship",
+      "christian"
+    ],
+    "lat": -7.1123196,
+    "lon": -34.8235258,
+    "descricao": "Igreja Santo Antônio de Lisboa é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191736335"
+  },
+  {
+    "id": "osm-way-191627739",
+    "nome": "Mercado de Artesanato de Tambaú",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "commercial",
+      "attraction"
+    ],
+    "lat": -7.110575,
+    "lon": -34.8243491,
+    "descricao": "Mercado de Artesanato de Tambaú é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191627739"
+  },
+  {
+    "id": "osm-way-176412342",
+    "nome": "Mercado de Artesanato Paraibano",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "João Pessoa",
+      "241",
+      "58039-181",
+      "Avenida Senador Ruy Carneiro",
+      "Tambaú",
+      "commercial",
+      "attraction",
+      "limited"
+    ],
+    "lat": -7.111283,
+    "lon": -34.8258043,
+    "descricao": "Mercado de Artesanato Paraibano é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/176412342"
+  },
+  {
+    "id": "osm-way-191655140",
+    "nome": "Praça de Alimentação",
+    "bairro": "tambau",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "attraction"
+    ],
+    "lat": -7.1121948,
+    "lon": -34.8230868,
+    "descricao": "Praça de Alimentação é um ponto localizado no bairro Tambaú. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191655140"
+  },
+  {
+    "id": "osm-way-262608773",
+    "nome": "Igreja Nossa Senhora da Conceição",
+    "bairro": "tambauzinho",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1225674,
+    "lon": -34.8444283,
+    "descricao": "Igreja Nossa Senhora da Conceição é um ponto localizado no bairro Tambauzinho. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262608773"
+  },
+  {
+    "id": "osm-way-1278967013",
+    "nome": "Antigo Clube Astrea",
+    "bairro": "tambia",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "ruins"
+    ],
+    "lat": -7.1163326,
+    "lon": -34.8764627,
+    "descricao": "Antigo Clube Astrea é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278967013"
+  },
+  {
+    "id": "osm-node-6460170561",
+    "nome": "Coronel António Pessoa",
+    "bairro": "tambia",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey",
+      "artwork"
+    ],
+    "lat": -7.115332,
+    "lon": -34.8780468,
+    "descricao": "Coronel António Pessoa é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/6460170561"
+  },
+  {
+    "id": "osm-node-7065090991",
+    "nome": "Epitácio Pessoa",
+    "bairro": "tambia",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "statue",
+      "Imagem aérea do Bing; survey"
+    ],
+    "lat": -7.119783,
+    "lon": -34.8703153,
+    "descricao": "Epitácio Pessoa é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065090991"
+  },
+  {
+    "id": "osm-node-7065090975",
+    "nome": "Nossa Senhora Mãe dos Homens",
+    "bairro": "tambia",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "statue",
+      "monument",
+      "survey",
+      "artwork"
+    ],
+    "lat": -7.1155281,
+    "lon": -34.8772104,
+    "descricao": "Nossa Senhora Mãe dos Homens é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7065090975"
+  },
+  {
+    "id": "osm-way-72493363",
+    "nome": "Parque Municipal Natural Lauro Pires Xavier",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1153998,
+    "lon": -34.8681785,
+    "descricao": "Parque Municipal Natural Lauro Pires Xavier é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/72493363"
+  },
+  {
+    "id": "osm-way-478068151",
+    "nome": "Praça Caldas Brandão",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.118141,
+    "lon": -34.8698466,
+    "descricao": "Praça Caldas Brandão é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/478068151"
+  },
+  {
+    "id": "osm-way-688757429",
+    "nome": "Praça Coronel Antonio Pessoa",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1153556,
+    "lon": -34.8780206,
+    "descricao": "Praça Coronel Antonio Pessoa é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/688757429"
+  },
+  {
+    "id": "osm-way-191666352",
+    "nome": "Praça da Independência",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "park",
+      "Q10353424",
+      "pt:Praça da Independência (João Pessoa)"
+    ],
+    "lat": -7.1192251,
+    "lon": -34.8713182,
+    "descricao": "Praça da Independência é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/191666352"
+  },
+  {
+    "id": "osm-way-1278961849",
+    "nome": "Praça Jornalista José Leal",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1174486,
+    "lon": -34.8656476,
+    "descricao": "Praça Jornalista José Leal é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278961849"
+  },
+  {
+    "id": "osm-way-1278962974",
+    "nome": "Praça Juvêncio Mangueira",
+    "bairro": "tambia",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1157008,
+    "lon": -34.8700657,
+    "descricao": "Praça Juvêncio Mangueira é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278962974"
+  },
+  {
+    "id": "osm-way-1416564997",
+    "nome": "Times Square",
+    "bairro": "tambia",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "yes",
+      "attraction"
+    ],
+    "lat": -7.1200511,
+    "lon": -34.8706533,
+    "descricao": "Times Square é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1416564997"
+  },
+  {
+    "id": "osm-way-284876515",
+    "nome": "Usina Cultural Energisa",
+    "bairro": "tambia",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "João Pessoa",
+      "Avenida Presidente Epitácio Pessoa",
+      "attraction"
+    ],
+    "lat": -7.1192327,
+    "lon": -34.8675239,
+    "descricao": "Usina Cultural Energisa é um ponto localizado no bairro Tambiá. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/284876515"
+  },
+  {
+    "id": "osm-way-713485589",
+    "nome": "Congregação Dos Sacerdotes Do Sagrado Coração De Jesus",
+    "bairro": "torre",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "580540-210",
+      "Rua Clemente Rosas",
+      "Torre",
+      "place_of_worship",
+      "yes",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1235065,
+    "lon": -34.8667243,
+    "descricao": "Congregação Dos Sacerdotes Do Sagrado Coração De Jesus é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/713485589"
+  },
+  {
+    "id": "osm-node-2797097528",
+    "nome": "Federação Espírita Paraibana",
+    "bairro": "torre",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Avenida General Bento da Gama",
+      "place_of_worship",
+      "spiritist",
+      "christian"
+    ],
+    "lat": -7.1240173,
+    "lon": -34.869534,
+    "descricao": "Federação Espírita Paraibana é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/2797097528"
+  },
+  {
+    "id": "osm-way-262216346",
+    "nome": "Igreja de Santa Júlia",
+    "bairro": "torre",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Rua Júlia Freire",
+      "place_of_worship",
+      "church",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1213389,
+    "lon": -34.861014,
+    "descricao": "Igreja de Santa Júlia é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262216346"
+  },
+  {
+    "id": "osm-way-406613863",
+    "nome": "Igreja de São Gonçalo",
+    "bairro": "torre",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Praça Tiradentes",
+      "Torre",
+      "place_of_worship",
+      "yes",
+      "catholic",
+      "christian"
+    ],
+    "lat": -7.1231547,
+    "lon": -34.8663909,
+    "descricao": "Igreja de São Gonçalo é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/406613863"
+  },
+  {
+    "id": "osm-node-2646462549",
+    "nome": "Imagem de Nossa Senhora da Penha",
+    "bairro": "torre",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "João Pessoa",
+      "Avenida Dom Pedro II",
+      "Santinha",
+      "place_of_worship",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1320035,
+    "lon": -34.8607479,
+    "descricao": "Imagem de Nossa Senhora da Penha é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/2646462549"
+  },
+  {
+    "id": "osm-node-6708414402",
+    "nome": "Monumento ao Cooperativismo",
+    "bairro": "torre",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "monument",
+      "metal"
+    ],
+    "lat": -7.1230085,
+    "lon": -34.8680174,
+    "descricao": "Monumento ao Cooperativismo é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/6708414402"
+  },
+  {
+    "id": "osm-way-713485591",
+    "nome": "Monumento aos Ex-combatentes",
+    "bairro": "torre",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "monument"
+    ],
+    "lat": -7.1233542,
+    "lon": -34.866951,
+    "descricao": "Monumento aos Ex-combatentes é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/713485591"
+  },
+  {
+    "id": "osm-way-713485590",
+    "nome": "Praça dos ex-Combatentes",
+    "bairro": "torre",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "Rua Clemente Rosas",
+      "Torre",
+      "park"
+    ],
+    "lat": -7.1234931,
+    "lon": -34.8670183,
+    "descricao": "Praça dos ex-Combatentes é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/713485590"
+  },
+  {
+    "id": "osm-way-297773817",
+    "nome": "Praça Fruta Pão",
+    "bairro": "torre",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1260169,
+    "lon": -34.8670065,
+    "descricao": "Praça Fruta Pão é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/297773817"
+  },
+  {
+    "id": "osm-way-297773818",
+    "nome": "Praça Pedro Gondim",
+    "bairro": "torre",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1266482,
+    "lon": -34.8686123,
+    "descricao": "Praça Pedro Gondim é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/297773818"
+  },
+  {
+    "id": "osm-way-46916381",
+    "nome": "Praça Tiradentes",
+    "bairro": "torre",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Yahoo"
+    ],
+    "lat": -7.1225426,
+    "lon": -34.8666767,
+    "descricao": "Praça Tiradentes é um ponto localizado no bairro Torre. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/46916381"
+  },
+  {
+    "id": "osm-way-683214498",
+    "nome": "Praça Assis Chateaubriand",
+    "bairro": "treze-de-maio",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "João Pessoa",
+      "58025-000",
+      "Rua Deputado Tertuliano de Brito",
+      "Jardim 13 de Maio",
+      "park",
+      "Moradores",
+      "public"
+    ],
+    "lat": -7.1157203,
+    "lon": -34.8636638,
+    "descricao": "Praça Assis Chateaubriand é um ponto localizado no bairro Treze de Maio. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/683214498"
+  },
+  {
+    "id": "osm-way-683214497",
+    "nome": "Praça José Horacio Rodrigues",
+    "bairro": "treze-de-maio",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "Rua José Mesquita",
+      "Jardim 13 de Maio",
+      "park",
+      "sunrise-sunset"
+    ],
+    "lat": -7.1095561,
+    "lon": -34.8689745,
+    "descricao": "Praça José Horacio Rodrigues é um ponto localizado no bairro Treze de Maio. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/683214497"
+  },
+  {
+    "id": "osm-way-686986563",
+    "nome": "Praça Marechal Bittencourt",
+    "bairro": "treze-de-maio",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.112373,
+    "lon": -34.8633949,
+    "descricao": "Praça Marechal Bittencourt é um ponto localizado no bairro Treze de Maio. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/686986563"
+  },
+  {
+    "id": "osm-way-1278659958",
+    "nome": "Praça Vilagram Cabrita",
+    "bairro": "treze-de-maio",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1133187,
+    "lon": -34.8623614,
+    "descricao": "Praça Vilagram Cabrita é um ponto localizado no bairro Treze de Maio. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1278659958"
+  },
+  {
+    "id": "osm-way-785379825",
+    "nome": "Balaustrada da Rua das Trincheiras",
+    "bairro": "trincheiras",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "fence",
+      "balustrade",
+      "concrete",
+      "attraction",
+      "Q9644408",
+      "pt:Balaustrada (João Pessoa)"
+    ],
+    "lat": -7.1312579,
+    "lon": -34.8819284,
+    "descricao": "Balaustrada da Rua das Trincheiras é um ponto localizado no bairro Trincheiras. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/785379825"
+  },
+  {
+    "id": "osm-node-7340754421",
+    "nome": "Francisco Camilo de Holanda",
+    "bairro": "trincheiras",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1313593,
+    "lon": -34.8818248,
+    "descricao": "Francisco Camilo de Holanda é um ponto localizado no bairro Trincheiras. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7340754421"
+  },
+  {
+    "id": "osm-node-13114791897",
+    "nome": "Igreja Batista Lumiar",
+    "bairro": "valentina",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Rua Wilberto Mendes de Pontes",
+      "place_of_worship",
+      "batistalumiar",
+      "baptist",
+      "christian"
+    ],
+    "lat": -7.20572,
+    "lon": -34.8454969,
+    "descricao": "Igreja Batista Lumiar é um ponto localizado no bairro Valentina. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/13114791897"
+  },
+  {
+    "id": "osm-node-4508713089",
+    "nome": "Igreja N.Sra.das Neves",
+    "bairro": "valentina",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "Igreja N.Sra.das Neves",
+      "attraction"
+    ],
+    "lat": -7.1945598,
+    "lon": -34.8483565,
+    "descricao": "Igreja N.Sra.das Neves é um ponto localizado no bairro Valentina. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/4508713089"
+  },
+  {
+    "id": "osm-way-579033904",
+    "nome": "Praça Felix Cahino",
+    "bairro": "valentina",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.2046924,
+    "lon": -34.8514804,
+    "descricao": "Praça Felix Cahino é um ponto localizado no bairro Valentina. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/579033904"
+  },
+  {
+    "id": "osm-way-809326070",
+    "nome": "Praça São Pedro",
+    "bairro": "valentina",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1930316,
+    "lon": -34.8513607,
+    "descricao": "Praça São Pedro é um ponto localizado no bairro Valentina. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/809326070"
+  },
+  {
+    "id": "osm-way-579036098",
+    "nome": "Praça Soares Madruga",
+    "bairro": "valentina",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.2061876,
+    "lon": -34.8436286,
+    "descricao": "Praça Soares Madruga é um ponto localizado no bairro Valentina. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/579036098"
+  },
+  {
+    "id": "osm-node-7151545938",
+    "nome": "Anthenor Navarro",
+    "bairro": "varadouro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "memorial",
+      "bust",
+      "survey"
+    ],
+    "lat": -7.1135228,
+    "lon": -34.8885557,
+    "descricao": "Anthenor Navarro é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/node/7151545938"
+  },
+  {
+    "id": "osm-way-1420778749",
+    "nome": "Estação Elevatória de Esgotos do Varadouro",
+    "bairro": "varadouro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "yes",
+      "building"
+    ],
+    "lat": -7.1143266,
+    "lon": -34.8898643,
+    "descricao": "Estação Elevatória de Esgotos do Varadouro é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1420778749"
+  },
+  {
+    "id": "osm-way-549951083",
+    "nome": "Hotel Globo",
+    "bairro": "varadouro",
+    "categoria": "Patrimônio histórico",
+    "tags": [
+      "patrimônio histórico",
+      "no",
+      "yes",
+      "building",
+      "hotel",
+      "Q10298609",
+      "Category:Hotel Globo (João Pessoa)",
+      "pt:Hotel Globo"
+    ],
+    "lat": -7.112362,
+    "lon": -34.8888733,
+    "descricao": "Hotel Globo é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/549951083"
+  },
+  {
+    "id": "osm-way-549411896",
+    "nome": "Igreja Evangélica",
+    "bairro": "varadouro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "2024-08-20",
+      "christian"
+    ],
+    "lat": -7.1104369,
+    "lon": -34.8851758,
+    "descricao": "Igreja Evangélica é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/549411896"
+  },
+  {
+    "id": "osm-way-286529773",
+    "nome": "Paróquia São Frei Pedro Gonçalves",
+    "bairro": "varadouro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "Largo de São Frei Pedro Gonçalves",
+      "place_of_worship",
+      "church",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1129529,
+    "lon": -34.8884831,
+    "descricao": "Paróquia São Frei Pedro Gonçalves é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/286529773"
+  },
+  {
+    "id": "osm-way-478068144",
+    "nome": "Praça Anthenor Navarro",
+    "bairro": "varadouro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Praça Antenor Navarro"
+    ],
+    "lat": -7.1134849,
+    "lon": -34.8885168,
+    "descricao": "Praça Anthenor Navarro é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/478068144"
+  },
+  {
+    "id": "osm-way-262214588",
+    "nome": "Praça da Pedra",
+    "bairro": "varadouro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1214433,
+    "lon": -34.8892465,
+    "descricao": "Praça da Pedra é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/262214588"
+  },
+  {
+    "id": "osm-way-302250659",
+    "nome": "Praça Doutor Napoleão Laurenao",
+    "bairro": "varadouro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1153995,
+    "lon": -34.8899915,
+    "descricao": "Praça Doutor Napoleão Laurenao é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/302250659"
+  },
+  {
+    "id": "osm-way-1004176404",
+    "nome": "Praça XV de Novembro",
+    "bairro": "varadouro",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park",
+      "Praça 15 de Novembro"
+    ],
+    "lat": -7.1132208,
+    "lon": -34.8895878,
+    "descricao": "Praça XV de Novembro é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1004176404"
+  },
+  {
+    "id": "osm-way-687476424",
+    "nome": "Villa Sanhauá",
+    "bairro": "varadouro",
+    "categoria": "Ponto turístico",
+    "tags": [
+      "ponto turístico",
+      "attraction"
+    ],
+    "lat": -7.1132062,
+    "lon": -34.8890401,
+    "descricao": "Villa Sanhauá é um ponto localizado no bairro Varadouro. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/687476424"
+  },
+  {
+    "id": "osm-way-1058435964",
+    "nome": "Igreja Evangélica Batista no Cristo",
+    "bairro": "varjao",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "christian"
+    ],
+    "lat": -7.1548445,
+    "lon": -34.8718202,
+    "descricao": "Igreja Evangélica Batista no Cristo é um ponto localizado no bairro Varjão. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/1058435964"
+  },
+  {
+    "id": "osm-way-749962487",
+    "nome": "Igreja Matriz São Francisco das Chagas",
+    "bairro": "varjao",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1475033,
+    "lon": -34.8748608,
+    "descricao": "Igreja Matriz São Francisco das Chagas é um ponto localizado no bairro Varjão. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/749962487"
+  },
+  {
+    "id": "osm-way-749962491",
+    "nome": "Igreja São Francisco de Assis",
+    "bairro": "varjao",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "place_of_worship",
+      "yes",
+      "roman_catholic",
+      "christian"
+    ],
+    "lat": -7.1457089,
+    "lon": -34.8698838,
+    "descricao": "Igreja São Francisco de Assis é um ponto localizado no bairro Varjão. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/749962491"
+  },
+  {
+    "id": "osm-way-729206313",
+    "nome": "Praça da Amizade",
+    "bairro": "varjao",
+    "categoria": "Praça ou parque",
+    "tags": [
+      "praça ou parque",
+      "park"
+    ],
+    "lat": -7.1482577,
+    "lon": -34.8745529,
+    "descricao": "Praça da Amizade é um ponto localizado no bairro Varjão. Dados de inventário obtidos do OpenStreetMap; confirme horários e informações antes da publicação.",
+    "fonte": "https://www.openstreetmap.org/way/729206313"
   }
 ]

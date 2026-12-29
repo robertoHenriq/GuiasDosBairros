@@ -1,0 +1,1025 @@
+{
+  "consultadoEm": "2026-12-29T01:16:32.758Z",
+  "fonte": "https://overpass-api.de/",
+  "licenca": "ODbL 1.0",
+  "reconhecimento": "Dados © contribuidores do OpenStreetMap",
+  "acrescentados": 266,
+  "ignorados": [
+    {
+      "nome": "Gurugi",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Pedra Furada",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Almirante Joaquim Marques Lisboa, Marquês de Tamandaré",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Pôr-do-Sol do Jacaré",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Torre do Atalaia",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 2919672911,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 2919672917,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 2919672921,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 2919672923,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Marco de Divisa de Municipios",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Rotary",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Igreja Nossa Sra. do Brasil",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Assembleia de Deus do Jacaré",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 6848969684,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 6848993085,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 6848993128,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 7008946160,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 7008946161,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 7065090990,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Santos Dumont",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 7278499339,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 7567440363,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 8066089112,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "União Espírita Uma Luz no Caminho",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 10113656810,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Bolero",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Mirante da Boa Vista, Bayeux - PB",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 191659595,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 191667797,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 191667806,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 194687744,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 194692404,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 194706159,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 194933554,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 216645687,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 216645689,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 216645695,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 216647927,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 217170073,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 217263614,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 217264997,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 257630568,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 257820158,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 257939780,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 258040217,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 259360297,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 262751438,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 264956516,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 264956530,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 294181335,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 389556026,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Rio Jordão",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Igreja Nossa Senhora dsa Conceição",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça Pedro Alves",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 443241835,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 447887210,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 475868748,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 484617590,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Picãozinho",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 488977464,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 496194769,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 497008861,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Igreja universal do reino de deus",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 518922680,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Administração",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 518922710,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 518926318,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 518934544,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 518934545,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 518934546,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Igreja Betel",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 526187484,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 527046982,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça Central Antônio de Souza Santos",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça de Iemanjá",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Tartarugas de Intermares",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 541928950,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 541928954,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 541982455,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 542173937,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 542178134,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 542178759,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 546960090,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Parque Socioambiental do Roger (em construção)",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 551994081,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 551994922,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Fest Verão Paraíba",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça João Pereira de Lacerda",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 554692988,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça Durval Portela de Andrade",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 554692990,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 554692991,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça IV de Intermares",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 554692993,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 572400693,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 579034598,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 579037026,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 583532611,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 583533609,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 590576808,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 606831894,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 606832347,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 638203583,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 656877847,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 657393088,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 657444555,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 657526892,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 684474475,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 684886727,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 686479594,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 686479595,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça da Rodinha",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 688253129,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 688253130,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 688253131,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 688253132,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 688253138,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 688253141,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689974484,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689974486,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689974500,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689974517,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689974521,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689975403,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689978454,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689978455,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689978456,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689979768,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689979781,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689980946,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 689980947,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 690834089,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 693109935,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 693109936,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Monumento Rosa dos Ventos",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 699457150,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719105124,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719111154,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719126321,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719301918,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719314989,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719328860,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719343136,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719377127,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 719377149,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 731222867,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 742195657,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 742196080,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 743771556,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 746277037,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 749962490,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 749968489,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 753164832,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 753164839,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 753164842,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 775440168,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 787639596,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 790840142,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 809323961,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 865374519,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 865377636,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 917616242,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 919320308,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 919320311,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 919697789,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 951495686,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 998786329,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 998786332,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 998794581,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1044748688,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1044748703,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1057706803,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1064423985,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1115520631,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça do Renascer 2",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça do São Bento",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 1144514525,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1172887277,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1212388783,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1212388784,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1212389409,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1212391240,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1278659957,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1278961850,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1278961851,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1315220864,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1318500232,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1318504292,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1318504293,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1337820028,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1337836192,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1383989792,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça da Contemplação",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 1388839089,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Espaço Saúde",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 1388839092,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839100,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839106,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839107,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839108,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839109,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839115,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839117,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839119,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839123,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839126,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1388839127,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1389215962,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1389215964,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1389215965,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1416564995,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1416564996,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1420774459,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1420774460,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1420778751,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421076188,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077064,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077065,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077066,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077067,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077068,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077069,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077070,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077071,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077072,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077073,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077074,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077075,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077076,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077077,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077078,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077079,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077080,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077081,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077082,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1421077083,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça Bela Vista de Intermares",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 1452017727,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1459637354,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1468480440,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1468480441,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1468480442,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1468480443,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "id": 1549891297,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça do S",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça Bom Jesus Ressuscitado",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça Comunitária de Camboinha",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 1569669375,
+      "motivo": "Sem nome ou coordenadas"
+    },
+    {
+      "nome": "Praça Denise de Lourdes Cardoso",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça das Corujas",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça Jornalista Nelma Figueiredo",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Praça do açaí de Intermares",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "nome": "Palco com cobertura (pico skatable)",
+      "motivo": "Fora dos bairros mapeados"
+    },
+    {
+      "id": 12812305,
+      "motivo": "Sem nome ou coordenadas"
+    }
+  ]
+}

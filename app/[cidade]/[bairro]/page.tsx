@@ -45,15 +45,26 @@ export default async function PaginaBairro({ params }: Props) {
   const foto = (arquivo: string) => `/fotos/${cidade.slug}/${arquivo}`;
 
   return (
-    <article className="surgir" key={bairro.slug}>
-      <Link href={`/${cidade.slug}`}>← Todos os bairros</Link>
-      <h1>{bairro.nome}</h1>
-      {conteudo.oficial && <p><span className="selo oficial">✓ Conteúdo Oficial</span></p>}
-      {conteudo.bandeira && (
-        <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
-      )}
-      <p>{conteudo.descricao ?? 'O texto deste bairro ainda está sendo preparado.'}</p>
-      <p><a href={rota(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`)} target="_blank" rel="noopener">Como chegar ↗</a></p>
+    <article className="pagina-bairro surgir" key={bairro.slug}>
+      <Link className="voltar" href={`/${cidade.slug}`}>← Todos os bairros</Link>
+
+      <header className="cabecalho-bairro">
+        {conteudo.bandeira && (
+          <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
+        )}
+        <div>
+          {conteudo.zona && <span className="bairro-zona">{conteudo.zona}</span>}
+          <h1>{bairro.nome}</h1>
+        </div>
+        {conteudo.oficial && <span className="selo oficial">✓ Conteúdo Oficial</span>}
+      </header>
+
+      <p className="descricao-bairro">
+        {conteudo.descricao ?? 'O texto deste bairro ainda está sendo preparado.'}
+      </p>
+      <a className="botao-como-chegar" href={rota(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`)} target="_blank" rel="noopener">
+        Como chegar ↗
+      </a>
 
       {conteudo.historia && <><h2>História</h2><p className="longo">{conteudo.historia}</p></>}
       {conteudo.curiosidades && (
@@ -82,6 +93,12 @@ export default async function PaginaBairro({ params }: Props) {
             {p.oficial && <span className="selo oficial">✓ Oficial</span>}</h3>
           <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
           <p>{p.descricao}</p>
+          {p.fonte && (
+            <p className="fonte-ponto">
+              Fonte: <a href={p.fonte} target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+              {' · ODbL 1.0'}
+            </p>
+          )}
           {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Rota ↗</a>}
         </section>
       ))}

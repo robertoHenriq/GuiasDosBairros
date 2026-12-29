@@ -1,0 +1,146 @@
+{
+  "consultadoEm": "2026-12-29T01:16:50.488Z",
+  "observacao": "Rascunho de rastreabilidade. Não usar como texto histórico confirmado.",
+  "resultados": [
+    {
+      "slug": "aeroclube",
+      "nome": "Aeroclube",
+      "textoExistente": false,
+      "pesquisa": "Aeroclube (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Aeroclube_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "agua-fria",
+      "nome": "Água Fria",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "altiplano-cabo-branco",
+      "nome": "Altiplano Cabo Branco",
+      "textoExistente": false,
+      "pesquisa": "Altiplano Cabo Branco",
+      "pagina": "https://pt.wikipedia.org/wiki/Altiplano_Cabo_Branco"
+    },
+    {
+      "slug": "alto-do-ceu",
+      "nome": "Alto do Céu",
+      "textoExistente": false,
+      "pesquisa": "Alto do Céu",
+      "pagina": "https://pt.wikipedia.org/wiki/Alto_do_C%C3%A9u"
+    },
+    {
+      "slug": "alto-do-mateus",
+      "nome": "Alto do Mateus",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "anatolia",
+      "nome": "Anatólia",
+      "textoExistente": false,
+      "pesquisa": "Anatólia (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Anat%C3%B3lia_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "bairro-das-industrias",
+      "nome": "Bairro das Indústrias",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "bairro-dos-estados",
+      "nome": "Bairro dos Estados",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "bairro-dos-ipes",
+      "nome": "Bairro dos Ipês",
+      "textoExistente": false,
+      "pesquisa": "Ipês (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Ip%C3%AAs_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "bancarios",
+      "nome": "Bancários",
+      "textoExistente": false,
+      "pesquisa": "Bancários (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Banc%C3%A1rios_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "bessa",
+      "nome": "Bessa",
+      "textoExistente": false,
+      "pesquisa": "Bessa (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Bessa_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "brisamar",
+      "nome": "Brisamar",
+      "textoExistente": false,
+      "pesquisa": "Brisamar (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Brisamar_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "cabo-branco",
+      "nome": "Cabo Branco",
+      "textoExistente": false,
+      "pesquisa": "Cabo Branco (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Cabo_Branco_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "castelo-branco",
+      "nome": "Castelo Branco",
+      "textoExistente": false,
+      "pesquisa": "Castelo Branco (João Pessoa)",
+      "pagina": "https://pt.wikipedia.org/wiki/Castelo_Branco_(Jo%C3%A3o_Pessoa)"
+    },
+    {
+      "slug": "centro",
+      "nome": "Centro",
+      "textoExistente": false,
+      "pesquisa": "João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "cidade-dos-colibris",
+      "nome": "Cidade dos Colibris",
+      "textoExistente": false,
+      "pesquisa": "Cidade dos Colibris",
+      "pagina": "https://pt.wikipedia.org/wiki/Cidade_dos_Colibris"
+    },
+    {
+      "slug": "costa-do-sol",
+      "nome": "Costa do Sol",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "costa-e-silva",
+      "nome": "Costa e Silva",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "cristo-redentor",
+      "nome": "Cristo Redentor",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    },
+    {
+      "slug": "cruz-das-armas",
+      "nome": "Cruz das Armas",
+      "textoExistente": false,
+      "pesquisa": "Lista de bairros de João Pessoa",
+      "pagina": "https://pt.wikipedia.org/wiki/Lista_de_bairros_de_Jo%C3%A3o_Pessoa"
+    }
+  ]
+}

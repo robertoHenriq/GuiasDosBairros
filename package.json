@@ -11,7 +11,9 @@
     "build": "npm run validar && next build",
     "start": "next start",
     "checar": "tsc --noEmit",
-    "validar": "node scripts/validar-dados.mjs"
+    "validar": "node scripts/validar-dados.mjs",
+    "alimentar-dados": "node scripts/alimentar-dados.mjs",
+    "gerar-seed-pontos": "node scripts/gerar-seed-pontos.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

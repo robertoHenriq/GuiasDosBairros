@@ -8,6 +8,8 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const porCidade = await Promise.all(CIDADES.map(async (c) => [
     { url: `${BASE}/${c.slug}` },
+    { url: `${BASE}/${c.slug}/locais` },
+    { url: `${BASE}/${c.slug}/eventos` },
     ...(await listarBairros(c.slug)).map((b) => ({ url: `${BASE}/${c.slug}/${b.slug}` })),
   ]));
   return porCidade.flat();

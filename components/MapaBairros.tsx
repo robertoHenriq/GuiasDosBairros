@@ -84,7 +84,7 @@ export default function MapaBairros({ geo, cidade, pontos }: Props) {
       { padding: alvo.length ? 60 : 20, duration: semMovimento ? 0 : 600 });
 
     const marcadores = pontos.filter((p) => p.bairro === selecionado).map((p) =>
-      new Marker({ color: cor('--principal') || '#146c48' })
+      new Marker({ color: cor('--principal') || '#1B5FBF' })
         .setLngLat([p.lon, p.lat])
         .setPopup(new Popup().setText(p.nome))
         .addTo(mapa));

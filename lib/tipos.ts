@@ -29,6 +29,39 @@ export interface Ponto {
   lat: number; lon: number; horario?: string; descricao: string;
   exemplo?: boolean; // dado fictício, para mostrar o formato
   oficial?: boolean;
+  fonte?: string;
+  licenca?: string;
 }
 
 export interface ItemBusca { titulo: string; detalhe: string; href: string; texto: string; }
+
+export interface LocalComercial {
+  id: number;
+  bairro: string;
+  nome: string;
+  categoria: string;
+  descricao: string;
+  endereco: string;
+  telefone?: string;
+  whatsapp?: string;
+  lat: number;
+  lon: number;
+  abre?: string;
+  fecha?: string;
+  dias: number[];
+  aberto_24h: boolean;
+  oficial: boolean;
+}
+
+export interface EventoLocal {
+  id: number;
+  bairro: string;
+  nome: string;
+  descricao: string;
+  inicio: string;
+  fim?: string;
+  endereco?: string;
+  lat?: number;
+  lon?: number;
+  oficial: boolean;
+}

@@ -19,10 +19,18 @@ export default async function LayoutCidade({ children, params }: {
 
   return (
     <main style={{ '--principal': cidade.corPrincipal } as React.CSSProperties}>
-      <div className="topo">
-        <Link href={`/${cidade.slug}`} className="marca">Guia dos Bairros · {cidade.nome}</Link>
+      <header className="topo">
+        <Link href={`/${cidade.slug}`} className="marca" aria-label={`Início de ${cidade.nome}`}>
+          <span className="marca-marca" aria-hidden="true">GB</span>
+          <span><small>Guia dos</small>Bairros</span>
+        </Link>
+        <nav className="navegacao-publica" aria-label="Navegação principal">
+          <Link href={`/${cidade.slug}`}>Bairros</Link>
+          <Link href={`/${cidade.slug}/locais`}>Locais</Link>
+          <Link href={`/${cidade.slug}/eventos`}>Eventos</Link>
+        </nav>
         <Busca itens={itens} />
-      </div>
+      </header>
       <div className="grade">
         <MapaBairros geo={geo} cidade={cidade.slug} pontos={pontos} />
         <aside>{children}</aside>
