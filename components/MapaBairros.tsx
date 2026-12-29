@@ -7,7 +7,7 @@ import {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ColecaoBairros, ColecaoMapa, GeometriaArea, Ponto } from '@/lib/tipos';
 
 interface Props {
@@ -30,6 +30,11 @@ function limites(features: readonly { geometry: GeometriaArea }[]) {
   return bounds;
 }
 
+function urlMunicipios(uf: string) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  return `${basePath}/api/mapa/${encodeURIComponent(uf)}${basePath ? '.json' : ''}`;
+}
+
 /** Navega do Brasil aos estados, municípios e, quando disponíveis, aos bairros. */
 export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCodigo, cidadeUf, pontos }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
@@ -38,6 +43,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   const estadoRef = useRef<ColecaoMapa['features'][number] | null>(null);
   const nivelRef = useRef<Nivel>('brasil');
   const pedidoRef = useRef(0);
+  const zoomPendenteRef = useRef(false);
   const [mapa, setMapa] = useState<MapaGL | null>(null);
   const [navegacao, setNavegacao] = useState<{ nivel: Nivel; uf: string; estado: string; cidade: string }>({
     nivel: 'brasil', uf: '', estado: '', cidade: '',
@@ -46,6 +52,62 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   const router = useRouter();
   const selecionado = useSelectedLayoutSegment() ?? '';
   const nomeEstado = estados.features.find((f) => f.properties.id === cidadeUf)?.properties.nome ?? cidadeUf;
+
+  const focarCidade = useCallback(async () => {
+    const atual = mapaRef.current;
+    if (!atual) {
+      zoomPendenteRef.current = true;
+      return;
+    }
+
+    const pedido = ++pedidoRef.current;
+    setErroMapa('');
+    try {
+      let municipios = estadoRef.current?.properties.id === cidadeUf ? municipiosRef.current : null;
+      if (!municipios) {
+        const resposta = await fetch(urlMunicipios(cidadeUf));
+        if (!resposta.ok) throw new Error(`${resposta.status} ao carregar municípios de ${cidadeUf}`);
+        municipios = await resposta.json() as ColecaoMapa;
+      }
+      if (pedido !== pedidoRef.current) return;
+
+      const municipio = municipios.features.find((feature) => feature.properties.id === cidadeCodigo);
+      const estado = estados.features.find((feature) => feature.properties.id === cidadeUf);
+      if (!municipio) throw new Error(`Município ${cidadeCodigo} não encontrado no mapa de ${cidadeUf}.`);
+      if (!estado) throw new Error(`Estado ${cidadeUf} não encontrado no mapa.`);
+
+      municipiosRef.current = municipios;
+      estadoRef.current = estado;
+      const css = getComputedStyle(document.documentElement);
+      const cor = (nome: string) => css.getPropertyValue(nome).trim();
+      (atual.getSource('administrativo') as GeoJSONSource).setData(municipios);
+      atual.setLayoutProperty('admin-fill', 'visibility', 'none');
+      atual.setLayoutProperty('admin-line', 'visibility', 'none');
+      atual.setLayoutProperty('areas', 'visibility', 'visible');
+      atual.setLayoutProperty('bordas', 'visibility', 'visible');
+      atual.setPaintProperty('areas', 'fill-color', [
+        'case',
+        ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
+        cor('--terra'),
+      ]);
+      nivelRef.current = 'bairros';
+      atual.fitBounds(limites([municipio]), {
+        padding: 56,
+        duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900,
+      });
+      setNavegacao({ nivel: 'bairros', uf: cidadeUf, estado: nomeEstado, cidade: cidadeNome });
+    } catch (erro: unknown) {
+      if (pedido !== pedidoRef.current) return;
+      console.error('Não foi possível aproximar o mapa da cidade:', erro);
+      setErroMapa('Não foi possível aproximar o mapa da cidade. Tente novamente.');
+    }
+  }, [cidadeCodigo, cidadeNome, cidadeUf, estados, nomeEstado]);
+
+  useEffect(() => {
+    const aproximar = () => { void focarCidade(); };
+    window.addEventListener('guia-bairros:zoom-cidade', aproximar);
+    return () => window.removeEventListener('guia-bairros:zoom-cidade', aproximar);
+  }, [focarCidade]);
 
   useEffect(() => {
     const css = getComputedStyle(document.documentElement);
@@ -120,7 +182,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         nivelRef.current = 'estado';
         setErroMapa('');
         setNavegacao({ nivel: 'estado', uf: id, estado: nome, cidade: '' });
-        void fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/mapa/${encodeURIComponent(id)}.json`)
+        void fetch(urlMunicipios(id))
           .then(async (resposta) => {
             if (!resposta.ok) throw new Error(`${resposta.status} ao carregar municípios de ${id}`);
             return await resposta.json() as ColecaoMapa;
@@ -190,6 +252,10 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     m.once('load', () => {
       mapaRef.current = m;
       setMapa(m);
+      if (zoomPendenteRef.current || ['#bairros', '#destaques'].includes(window.location.hash)) {
+        zoomPendenteRef.current = false;
+        void focarCidade();
+      }
     });
 
     return () => {
@@ -198,7 +264,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
       setMapa(null);
       m.remove();
     };
-  }, [geo, estados, cidade, router]);
+  }, [geo, estados, cidade, focarCidade, router]);
 
   useEffect(() => {
     if (!mapa) return;
@@ -274,9 +340,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     let estado = estadoRef.current;
     if (!municipios || !estado) {
       try {
-        const resposta = await fetch(
-          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/mapa/${encodeURIComponent(cidadeUf)}.json`,
-        );
+        const resposta = await fetch(urlMunicipios(cidadeUf));
         if (!resposta.ok) throw new Error(`${resposta.status} ao carregar municípios de ${cidadeUf}`);
         municipios = await resposta.json() as ColecaoMapa;
         estado = estados.features.find((f) => f.properties.id === cidadeUf) ?? null;

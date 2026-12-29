@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AcoesCidade from '@/components/AcoesCidade';
 import ListaBairros from '@/components/ListaBairros';
 import { lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
@@ -34,10 +35,7 @@ export default async function PaginaCidade({ params }: Props) {
         <span className="hero-etiqueta">Guia local de {cidade.uf}</span>
         <h1>Descubra {cidade.nome}</h1>
         <p>Explore lugares, histórias e bairros com o mapa da cidade na palma da mão.</p>
-        <div className="hero-acoes">
-          <a className="botao-principal" href="#bairros">Explorar bairros</a>
-          <a className="botao-secundario" href="#destaques">Ver pontos em destaque</a>
-        </div>
+        <AcoesCidade />
       </header>
 
       <div className="estatisticas" aria-label="Resumo da cidade">
