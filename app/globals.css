@@ -7,7 +7,7 @@
     --fundo: #0d1624; --cartao: #17253a; --texto: #e7eef8; --borda: #2d4162;
     --terra: #244f86; --terra-sobre: #356fac; --destaque: #d98a1f; --mar: #13243a;
   }
-  main a { filter: brightness(1.8); }
+  main a:not([class*="botao"], [class*="acao"]) { filter: brightness(1.8); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 * { box-sizing: border-box; }
@@ -24,33 +24,22 @@ a { color: var(--principal); }
 .mapa-navegacao button { background: var(--fundo); color: var(--principal); }
 .mapa-navegacao span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mapa-instrucao, .mapa-erro { position: absolute; z-index: 3; bottom: 8px; left: 8px; max-width: calc(100% - 16px); margin: 0; border-radius: 8px; background: var(--cartao); padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 8px #0002; }
-.mapa-erro { bottom: 42px; color: #a32121; }
+.mapa-instrucao { bottom: 38px; }
+.mapa-erro { bottom: 76px; color: #a32121; }
 .sobre-mapa { position: absolute; inset: 0; }
 .maplibregl-popup-content { color: #14231c; }
 aside { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px; }
 input { width: 100%; font: inherit; color: inherit; background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; padding: 10px; }
 .lista { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
 .lista a { display: block; padding: 6px 10px; border: 1px solid var(--borda); border-radius: 8px; text-decoration: none; }
-@media (min-width: 800px) {
-  .grade { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .mapa-caixa { height: 78vh; }
-  aside { max-height: 78vh; overflow: auto; }
-  .topo { grid-template-columns: auto 1fr minmax(280px, 380px); }
-  .topo .busca { grid-column: auto; }
-  .navegacao-publica { display: flex; justify-self: center; }
-  .hero-cidade { min-height: 320px; padding: 38px; }
-  .estatisticas { margin-left: 30px; margin-right: 30px; }
-  .estatisticas div { padding: 18px 10px; }
-  .estatisticas span { font-size: 12px; }
-  .secao-bairros .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grade-destaques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 .topo { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin-bottom: 16px; padding: 8px 0; }
 .marca { display: flex; align-items: center; gap: 9px; color: var(--texto); font-size: 17px; font-weight: 800; line-height: 1; text-decoration: none; }
 .marca small { display: block; margin-bottom: 3px; color: var(--principal); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .marca-marca { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: var(--principal); color: #fff; font-size: 13px; box-shadow: 0 8px 20px color-mix(in srgb, var(--principal) 24%, transparent); }
-.navegacao-publica { display: none; }
+/* no celular o menu ocupa uma linha própria */
+.navegacao-publica { display: flex; grid-column: 1 / -1; justify-content: space-between; min-width: 0; }
+.navegacao-publica a { padding: 6px 0; }
 .navegacao-publica a { color: var(--texto); font-weight: 700; text-decoration: none; }
 .navegacao-publica { gap: 16px; }
 .navegacao-publica a:hover { color: var(--principal); }
@@ -155,3 +144,20 @@ details { border-top: 1px solid var(--borda); padding: 8px 0; }
 summary { cursor: pointer; padding: 4px 0; }
 .formulario label.linha { display: flex; gap: 8px; align-items: center; }
 .formulario label.linha input { width: auto; }
+
+/* telas largas: fica no fim para vencer as regras base */
+@media (min-width: 800px) {
+  .grade { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .mapa-caixa { height: 78vh; }
+  aside { max-height: 78vh; overflow: auto; }
+  .topo { grid-template-columns: auto 1fr minmax(280px, 380px); }
+  .topo .busca { grid-column: auto; }
+  .navegacao-publica { grid-column: auto; justify-self: center; justify-content: center; }
+  .mapa-instrucao { bottom: 8px; }
+  .hero-cidade { min-height: 320px; padding: 38px; }
+  .estatisticas { margin-left: 30px; margin-right: 30px; }
+  .estatisticas div { padding: 18px 10px; }
+  .estatisticas span { font-size: 12px; }
+  .secao-bairros .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-destaques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

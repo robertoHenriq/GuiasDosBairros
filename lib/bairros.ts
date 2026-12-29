@@ -45,16 +45,22 @@ export const lerPontos = cache(async (cidade: string): Promise<Ponto[]> => {
 
   const { data, error } = await clientePublico()
     .from('pontos')
-    .select('id, bairro, nome, categoria, tags, lat, lon, horario, descricao, oficial')
+    .select('*') // inclui "fonte" quando a 005 já foi aplicada
     .eq('cidade', cidade)
     .order('nome');
   if (error) {
     console.warn('Não li os pontos do Supabase:', error.message);
     return arquivo;
   }
+  // um ponto importado para o banco (seed-pontos.sql) não pode aparecer duas vezes
+  const noBanco = new Set(data.map((p) => p.fonte).filter(Boolean));
   return [
-    ...arquivo.filter((p) => !p.exemplo),
-    ...data.map((p) => ({ ...p, id: `ponto-${p.id}`, horario: p.horario ?? undefined })),
+    ...arquivo.filter((p) => !p.exemplo && !(p.fonte && noBanco.has(p.fonte))),
+    ...data.map((p): Ponto => ({
+      id: `ponto-${p.id}`, bairro: p.bairro, nome: p.nome, categoria: p.categoria, tags: p.tags,
+      lat: p.lat, lon: p.lon, horario: p.horario ?? undefined, descricao: p.descricao,
+      oficial: p.oficial, fonte: p.fonte ?? undefined, licenca: p.licenca ?? undefined,
+    })),
   ];
 });
 

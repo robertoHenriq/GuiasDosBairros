@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Busca from '@/components/Busca';
+import GuiaComercial from '@/components/guia/GuiaComercial';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
+import { listarEmpresas } from '@/lib/empresas';
 import { lerEstadosMapa } from '@/lib/mapa';
 
 // relê o banco no máximo a cada 60 segundos
@@ -14,8 +16,8 @@ export default async function LayoutCidade({ children, params }: {
 }) {
   const cidade = buscarCidade((await params).cidade);
   if (!cidade) notFound();
-  const [geo, pontos, itens, estados] = await Promise.all([
-    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(),
+  const [geo, pontos, itens, estados, guia] = await Promise.all([
+    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(), listarEmpresas(cidade.slug),
   ]);
 
   return (
@@ -29,6 +31,7 @@ export default async function LayoutCidade({ children, params }: {
           <Link href={`/${cidade.slug}`}>Bairros</Link>
           <Link href={`/${cidade.slug}/locais`}>Locais</Link>
           <Link href={`/${cidade.slug}/eventos`}>Eventos</Link>
+          <Link href={`/${cidade.slug}#empresas`}>Empresas</Link>
         </nav>
         <Busca itens={itens} />
       </header>
@@ -40,10 +43,11 @@ export default async function LayoutCidade({ children, params }: {
           cidadeNome={cidade.nome}
           cidadeCodigo={cidade.codigoIbge}
           cidadeUf={cidade.uf}
-          pontos={pontos}
+          pontos={pontos.map(({ bairro, nome, lat, lon }) => ({ bairro, nome, lat, lon }))}
         />
         <aside>{children}</aside>
       </div>
+      <GuiaComercial empresas={guia.empresas} demonstracao={guia.demonstracao} />
     </main>
   );
 }

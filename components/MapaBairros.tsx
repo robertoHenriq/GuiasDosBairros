@@ -17,7 +17,7 @@ interface Props {
   cidadeNome: string;
   cidadeCodigo: string;
   cidadeUf: string;
-  pontos: Ponto[];
+  pontos: Pick<Ponto, 'bairro' | 'nome' | 'lat' | 'lon'>[];
 }
 type Nivel = 'brasil' | 'estado' | 'cidade' | 'bairros';
 

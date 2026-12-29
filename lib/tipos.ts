@@ -76,3 +76,21 @@ export interface EventoLocal {
   lon?: number;
   oficial: boolean;
 }
+
+/** Empresa do guia comercial (vinda do banco ou dos exemplos). */
+export interface Empresa {
+  id: string;
+  nome: string;
+  categoria: string;
+  descricao: string;
+  bairro: string; // slug
+  endereco: string;
+  lat: number;
+  lon: number;
+  imagem?: string;
+  site?: string;
+  instagram?: string;
+  palavrasChave?: string[];
+  isFeatured: boolean;
+  exemplo?: boolean;
+}
