@@ -77,8 +77,8 @@ export interface EventoLocal {
   oficial: boolean;
 }
 
-/** Empresa do guia comercial (banco, OpenStreetMap ou Google). */
-export interface Empresa {
+/** Formato único de empresa: banco, OpenStreetMap, Google e importações. */
+export interface NormalizedCompany {
   id: string;
   nome: string;
   categoria: string;
@@ -96,7 +96,9 @@ export interface Empresa {
   horario?: string;
   nota?: number;
   avaliacoes?: number;
-  fonte: 'guia' | 'osm' | 'google';
+  fonte: 'guia' | 'importado' | 'osm' | 'google';
+  placeId?: string;
+  facebook?: string;
   site?: string;
   instagram?: string;
   palavrasChave?: string[];

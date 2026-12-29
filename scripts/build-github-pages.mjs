@@ -27,7 +27,7 @@ export default function Painel() {
 }
 `],
 ]);
-const rotasDeServidor = ['empresas/[cidade]', 'google/[cidade]', 'google-foto']
+const rotasDeServidor = ['empresas/[cidade]', 'google/[cidade]', 'google-foto', 'importar/[provedor]']
   .map((r) => path.join(raiz, 'app', 'api', ...r.split('/'), 'route.ts'));
 const rotasMovidas = [];
 const originais = new Map();

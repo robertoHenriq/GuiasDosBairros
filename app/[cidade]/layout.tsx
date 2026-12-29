@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Busca from '@/components/Busca';
-import GuiaComercial from '@/components/guia/GuiaComercial';
+import GuiaNaCidade from '@/components/guia/GuiaNaCidade';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
@@ -47,7 +47,7 @@ export default async function LayoutCidade({ children, params }: {
         />
         <aside>{children}</aside>
       </div>
-      <GuiaComercial cidade={cidade.slug} geo={geo} parceiros={parceiros} />
+      <GuiaNaCidade cidade={cidade.slug} geo={geo} parceiros={parceiros} />
     </main>
   );
 }

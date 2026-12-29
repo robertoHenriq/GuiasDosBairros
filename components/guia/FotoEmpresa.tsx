@@ -1,11 +1,11 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { Empresa } from '@/lib/tipos';
+import type { NormalizedCompany } from '@/lib/tipos';
 import { imagensDaEmpresa } from '@/services/mergeService';
 
 /** Tenta as imagens em ordem; se uma quebrar, passa para a próxima. */
-export default function FotoEmpresa({ empresa: e }: { empresa: Empresa }) {
+export default function FotoEmpresa({ empresa: e }: { empresa: NormalizedCompany }) {
   const opcoes = imagensDaEmpresa(e);
   const [falhas, setFalhas] = useState(0);
   const atual = opcoes[Math.min(falhas, opcoes.length - 1)];

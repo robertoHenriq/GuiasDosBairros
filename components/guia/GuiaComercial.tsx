@@ -1,9 +1,9 @@
 'use client';
 
-import { useSelectedLayoutSegment } from 'next/navigation';
+import Link from 'next/link';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { normalizar } from '@/lib/texto';
-import type { ColecaoBairros, Empresa } from '@/lib/tipos';
+import type { ColecaoBairros, NormalizedCompany } from '@/lib/tipos';
 import { mesclar } from '@/services/mergeService';
 import { buscarEmpresasExternas } from '@/services/placesService';
 import CartaoEmpresa from './CartaoEmpresa';
@@ -16,22 +16,25 @@ const PLURAL: Record<string, string> = {
 const FIXAS = ['Farmácia', 'Restaurante', 'Oficina', 'Mercado'];
 const POR_VEZ = 12;
 
-/** Aparece na capa (todas as empresas) e nas páginas de bairro (só as do bairro). */
-export default function GuiaComercial({ cidade, geo, parceiros }: { cidade: string; geo: ColecaoBairros; parceiros: Empresa[] }) {
-  const [externas, setExternas] = useState<{ osm: Empresa[]; google: Empresa[] }>();
-  const segmento = useSelectedLayoutSegment();
+interface Props {
+  cidade: string; geo: ColecaoBairros; parceiros: NormalizedCompany[];
+  bairro?: string;
+  /** Página sem mapa: pode mostrar o Google (os termos dele proíbem outro mapa junto). */
+  comGoogle?: boolean;
+}
+
+export default function GuiaComercial({ cidade, geo, parceiros, bairro, comGoogle = false }: Props) {
+  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] }>();
   const [busca, setBusca] = useState('');
   const [categoria, setCategoria] = useState('');
   const [limite, setLimite] = useState(POR_VEZ);
   const palavras = normalizar(useDeferredValue(busca)).split(/\s+/).filter(Boolean);
 
-  const oculto = segmento === 'locais' || segmento === 'eventos';
   useEffect(() => {
-    if (oculto) return;
     let vivo = true;
-    void buscarEmpresasExternas(cidade, geo).then((r) => { if (vivo) setExternas(r); });
+    void buscarEmpresasExternas(cidade, geo, comGoogle).then((r) => { if (vivo) setExternas(r); });
     return () => { vivo = false; };
-  }, [cidade, geo, oculto]);
+  }, [cidade, geo, comGoogle]);
 
   const areas = useMemo(() => new Map(geo.features.map((f) => [f.properties.slug, f])), [geo]);
   // parceiros primeiro; Google (se ligado) e OpenStreetMap completam
@@ -41,10 +44,9 @@ export default function GuiaComercial({ cidade, geo, parceiros }: { cidade: stri
       busca: normalizar([e.nome, e.categoria, e.descricao, areas.get(e.bairro)?.properties.nome, ...(e.palavrasChave ?? [])].join(' ')),
     })), [parceiros, externas, areas]);
 
-  if (oculto) return null;
   const carregando = !externas;
 
-  const doLugar = segmento ? empresas.filter((e) => e.bairro === segmento) : empresas;
+  const doLugar = bairro ? empresas.filter((e) => e.bairro === bairro) : empresas;
   const achadas = doLugar.filter((e) =>
     (!categoria || e.categoria === categoria) && palavras.every((p) => e.busca.includes(p)));
   const categorias = [...new Set([...FIXAS, ...doLugar.map((e) => e.categoria)])];
@@ -53,7 +55,10 @@ export default function GuiaComercial({ cidade, geo, parceiros }: { cidade: stri
     <section id="empresas" className="guia" aria-labelledby="guia-titulo">
       <header>
         <span className="secao-etiqueta">Guia comercial</span>
-        <h2 id="guia-titulo">{segmento ? 'Empresas neste bairro' : 'Empresas locais'}</h2>
+        <h2 id="guia-titulo">{bairro ? 'Empresas neste bairro' : 'Empresas locais'}</h2>
+        {!comGoogle && process.env.NEXT_PUBLIC_GOOGLE_PLACES === '1' && (
+          <p><Link href={`/empresas/${cidade}`}>Ver com fotos e avaliações do Google →</Link></p>
+        )}
       </header>
 
       <input type="search" value={busca} placeholder="Buscar por nome, categoria ou palavra-chave"
@@ -73,7 +78,7 @@ export default function GuiaComercial({ cidade, geo, parceiros }: { cidade: stri
       {achadas.length || carregando ? (
         <ul className="guia-grade" aria-busy={carregando}>
           {achadas.slice(0, limite).map((e) => (
-            <CartaoEmpresa key={e.id} empresa={e} area={areas.get(e.bairro)?.geometry}
+            <CartaoEmpresa key={e.id} empresa={e} area={comGoogle ? undefined : areas.get(e.bairro)?.geometry}
               bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
           ))}
           {carregando && [1, 2, 3].map((n) => (

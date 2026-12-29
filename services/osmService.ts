@@ -1,6 +1,6 @@
 /** OpenStreetMap via Overpass API: gratuito, sem chave. Dados sob licença ODbL. */
-import type { ColecaoBairros, Empresa } from '@/lib/tipos';
-import { bairroDoPonto, caixaDaCidade, linkSeguro } from './comum';
+import type { ColecaoBairros, NormalizedCompany } from '@/lib/tipos';
+import { bairroDoPonto, caixaDaCidade, linkSeguro, redes } from './comum';
 
 const ENDERECO = process.env.NEXT_PUBLIC_OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
 const FILTROS: [string, string, string][] = [
@@ -29,7 +29,7 @@ function instagram(v?: string) {
 }
 
 /** Foto da própria base: arquivo do Wikimedia Commons ou tag "image". */
-function foto(tags: Record<string, string>): Pick<Empresa, 'fotoApi' | 'creditoFoto'> {
+function foto(tags: Record<string, string>): Pick<NormalizedCompany, 'fotoApi' | 'creditoFoto'> {
   const commons = tags.wikimedia_commons?.startsWith('File:') ? tags.wikimedia_commons.slice(5) : undefined;
   if (commons) {
     const nome = encodeURIComponent(commons.replaceAll(' ', '_'));
@@ -46,7 +46,7 @@ const DIAS: Record<string, string> = { Mo: 'Seg', Tu: 'Ter', We: 'Qua', Th: 'Qui
 const horario = (v?: string) => v === '24/7' ? 'Aberto 24 horas'
   : v?.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => DIAS[d]).replace(/\boff\b/g, 'fechado');
 
-export function converter(elementos: Elemento[], geo: ColecaoBairros): Empresa[] {
+export function converter(elementos: Elemento[], geo: ColecaoBairros): NormalizedCompany[] {
   const nomes = new Map(geo.features.map((f) => [f.properties.slug, f.properties.nome]));
   return elementos.flatMap((e) => {
     const tags = e.tags ?? {};
@@ -59,18 +59,18 @@ export function converter(elementos: Elemento[], geo: ColecaoBairros): Empresa[]
     return [{
       id: `osm-${e.type}-${e.id}`, fonte: 'osm', nome: tags.name.slice(0, 120), categoria, bairro, lat, lon,
       descricao: '', endereco: rua || `Bairro ${nomes.get(bairro)}`, isFeatured: false,
-      site: linkSeguro(tags.website ?? tags['contact:website']),
-      instagram: instagram(tags['contact:instagram']),
+      ...redes(linkSeguro(tags.website ?? tags['contact:website'])),
+      ...(instagram(tags['contact:instagram']) && { instagram: instagram(tags['contact:instagram']) }),
       telefone: (tags.phone ?? tags['contact:phone'])?.split(';')[0],
       horario: horario(tags.opening_hours),
       palavrasChave: [tags.cuisine, tags.brand].filter(Boolean),
       ...foto(tags),
-    } satisfies Empresa];
+    } satisfies NormalizedCompany];
   });
 }
 
 /** Lança erro em qualquer falha, para que resultado ruim nunca vá para o cache. */
-export async function buscarNoOsm(geo: ColecaoBairros, prazoMs: number): Promise<Empresa[]> {
+export async function buscarNoOsm(geo: ColecaoBairros, prazoMs: number): Promise<NormalizedCompany[]> {
   const resposta = await fetch(ENDERECO, {
     method: 'POST',
     body: new URLSearchParams({ data: montarConsulta(geo) }),

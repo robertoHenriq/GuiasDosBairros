@@ -19,16 +19,39 @@ e a API preenche o que faltar. Foto: a da API, depois a do banco, depois a ilust
 - A instância pública da Overpass é gratuita e compartilhada. Com muito movimento, use outra
   (`NEXT_PUBLIC_OVERPASS_URL`).
 
-## Antes de ligar o Google
+## Google Places
 
-1. **Mapa:** os termos proíbem usar dados do Google Places junto de um mapa que não seja do Google.
-   Esta página tem um mapa MapLibre/OpenStreetMap. Para usar o Google de forma regular, a seção
-   precisa sair dessa página ou o mapa precisa passar a ser o do Google.
-2. **Cache:** só o `place_id` pode ser guardado sem prazo, por isso não há cache e cada visita gera
-   4 buscas cobradas, mais as fotos. Defina um limite de cota no Google Cloud.
-3. **Créditos:** "Google Maps" e o autor da foto precisam continuar visíveis.
+Ligue com `NEXT_PUBLIC_GOOGLE_PLACES=1` e `GOOGLE_PLACES_KEY`. Os dados aparecem em
+`/empresas/joao-pessoa`, uma página **sem mapa**, porque os termos proíbem usar o Google Places
+junto de um mapa que não seja do Google.
+
+- **Cache:** os termos permitem guardar o `place_id` sem prazo e as coordenadas por até 30 dias;
+  o restante não. Por isso `GOOGLE_PLACES_CACHE_HORAS` é `0`. Se puser `24`, a decisão e o risco
+  (inclusive suspensão da chave) são seus.
+- **Custo:** sem cache, cada visita faz 4 buscas e baixa as fotos. `GOOGLE_PLACES_LIMITE_DIARIO`
+  trava o dia; configure também a cota e o alerta de cobrança no Google Cloud.
+- **Exigências:** manter "Google Maps" e o autor da foto visíveis; publicar termos de uso e
+  política de privacidade que citem o Google.
+- A API não informa redes sociais; quando o "site" é um Instagram ou Facebook, vira o botão certo.
 
 Fontes: https://cloud.google.com/maps-platform/terms/maps-service-terms e
 https://developers.google.com/maps/documentation/places/web-service/policies
 
-Para ligar, depois de resolver o item 1: `NEXT_PUBLIC_GOOGLE_PLACES=1` e `GOOGLE_PLACES_KEY` no `.env.local`.
+## Importação em lote
+
+    npm run importar -- apify dados.json            # gera dados.importar.sql (sem chave secreta)
+    npm run importar -- outscraper dados.csv --aprovar --aplicar
+
+Provedores: `outscraper`, `serpapi`, `apify`, `brightdata`, `oxylabs`. Rode a migração 007 antes.
+
+- Entra como **pendente** (aprove no Table Editor, coluna `status`), salvo com `--aprovar`.
+- Cadastro manual ou com plano pago nunca é sobrescrito: só campos vazios são preenchidos.
+- Ao editar um importado no SQL Editor, mude `origem` para `manual` para protegê-lo.
+- Os nomes dos campos variam entre ferramentas de cada provedor (e o da Oxylabs não foi
+  conferido). Teste com poucos registros; para ajustar, edite `CAMPOS` em
+  `services/importacao/mappers.ts`.
+- **Atenção:** vários desses serviços coletam dados do Google Maps, o que os termos do Google
+  proíbem. Avalie o risco antes de publicar esses dados.
+
+Webhook (opcional): `POST /api/importar/<provedor>` com `Authorization: Bearer <IMPORT_WEBHOOK_SECRET>`
+(mínimo de 24 caracteres) e o JSON no corpo, até 4 MB.

@@ -1,5 +1,4 @@
-/** Google Places (desligado por padrão). Sem cache: cada chamada é cobrada pelo Google. */
-import { lerGeometrias } from '@/lib/bairros';
+/** Google Places (desligado por padrão). Falhou? A página segue com o banco e o OpenStreetMap. */
 import { buscarCidade } from '@/lib/cidades';
 import { buscarNoGoogle, googleLigado } from '@/services/googlePlacesService';
 
@@ -9,7 +8,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ cidade: st
   const cidade = buscarCidade((await params).cidade);
   if (!cidade || !googleLigado()) return new Response(null, { status: 404 });
   try {
-    return Response.json(await buscarNoGoogle(await lerGeometrias(cidade.slug)), { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json(await buscarNoGoogle(cidade.slug), { headers: { 'Cache-Control': 'no-store' } });
   } catch (erro) {
     console.warn(erro instanceof Error ? erro.message : erro);
     return new Response(null, { status: 503 });

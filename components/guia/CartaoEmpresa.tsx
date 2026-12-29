@@ -2,13 +2,13 @@
 
 import { useMemo } from 'react';
 import { miniMapa } from '@/lib/mini-mapa';
-import type { Empresa, GeometriaArea } from '@/lib/tipos';
+import type { NormalizedCompany, GeometriaArea } from '@/lib/tipos';
 import FotoEmpresa from './FotoEmpresa';
 import { IconeInstagram, IconeRota, IconeSite } from './Icones';
 import MiniMapaBairro from './MiniMapaBairro';
 
 export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
-  empresa: Empresa; area?: GeometriaArea; bairroNome: string;
+  empresa: NormalizedCompany; area?: GeometriaArea; bairroNome: string;
 }) {
   const maps = `https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`;
   const externo = { target: '_blank', rel: 'noopener noreferrer' };
@@ -25,7 +25,7 @@ export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
       <div className="empresa-corpo">
         <div className="empresa-etiquetas">
           <span className="cartao-categoria">{e.categoria}</span>
-          {e.nota !== undefined && <span className="empresa-nota">★ {e.nota.toFixed(1)} ({e.avaliacoes})</span>}
+          {e.nota !== undefined && <span className="empresa-nota">★ {e.nota.toFixed(1)}{e.avaliacoes ? ` (${e.avaliacoes})` : ''}</span>}
         </div>
         <h3>{e.nome}</h3>
         <p>{e.endereco}</p>
@@ -40,6 +40,7 @@ export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
         <div className="empresa-acoes">
           <a className="acao principal" href={maps} {...externo}><IconeRota /> Como chegar</a>
           {e.site && <a className="acao" href={e.site} {...externo} aria-label={`Site de ${e.nome}`}><IconeSite /> Site</a>}
+          {e.facebook && <a className="acao" href={e.facebook} {...externo} aria-label={`Facebook de ${e.nome}`}><IconeSite /> Facebook</a>}
           {e.instagram && <a className="acao" href={e.instagram} {...externo} aria-label={`Instagram de ${e.nome}`}><IconeInstagram /> Instagram</a>}
         </div>
         {e.fonte === 'google' && <small className="empresa-fonte">Google Maps</small>}

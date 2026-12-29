@@ -1,6 +1,6 @@
 /** Regras usadas por todas as fontes de empresas (roda no servidor e no navegador). */
-import { contem } from '@/lib/geo';
-import type { ColecaoBairros } from '@/lib/tipos';
+import { contem } from '../lib/geo.ts';
+import type { ColecaoBairros } from '../lib/tipos';
 
 export const UM_DIA = 86_400; // segundos
 
@@ -20,4 +20,13 @@ export function linkSeguro(v: unknown): string | undefined {
   const texto = v.trim().split(';')[0];
   const url = /^www\./i.test(texto) ? `https://${texto}` : texto.replace(/^http:\/\//i, 'https://');
   return /^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(url) ? url : undefined;
+}
+
+/** O "site" de muitas empresas é o perfil numa rede social. Padroniza o endereço do perfil. */
+export function redes(url?: string) {
+  const [, rede, caminho = ''] = url?.match(/^https:\/\/(?:[\w-]+\.)?(instagram|facebook)\.com\/([^?#]*)/i) ?? [];
+  if (rede?.toLowerCase() === 'facebook' && caminho) return { facebook: `https://www.facebook.com/${caminho}` };
+  const usuario = caminho.replace(/\/$/, '');
+  if (rede?.toLowerCase() === 'instagram' && /^[\w.]{1,30}$/.test(usuario)) return { instagram: `https://www.instagram.com/${usuario}/` };
+  return { site: url }; // post, reel ou outro link: fica como site
 }
