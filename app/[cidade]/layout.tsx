@@ -5,7 +5,7 @@ import GuiaComercial from '@/components/guia/GuiaComercial';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
-import { listarEmpresas } from '@/lib/empresas';
+import { lerParceiros } from '@/services/partnersService';
 import { lerEstadosMapa } from '@/lib/mapa';
 
 // relê o banco no máximo a cada 60 segundos
@@ -16,8 +16,8 @@ export default async function LayoutCidade({ children, params }: {
 }) {
   const cidade = buscarCidade((await params).cidade);
   if (!cidade) notFound();
-  const [geo, pontos, itens, estados, guia] = await Promise.all([
-    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(), listarEmpresas(cidade.slug),
+  const [geo, pontos, itens, estados, parceiros] = await Promise.all([
+    lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(), lerParceiros(cidade.slug),
   ]);
 
   return (
@@ -47,7 +47,7 @@ export default async function LayoutCidade({ children, params }: {
         />
         <aside>{children}</aside>
       </div>
-      <GuiaComercial empresas={guia.empresas} demonstracao={guia.demonstracao} />
+      <GuiaComercial cidade={cidade.slug} geo={geo} parceiros={parceiros} />
     </main>
   );
 }

@@ -1,7 +1,10 @@
 /* Guia comercial: celular primeiro (1 coluna), 2 no tablet, 3 no desktop. */
 .guia { margin-top: 28px; scroll-margin-top: 12px; }
 .guia h2 { margin: 0 0 12px; font-size: clamp(26px, 6vw, 34px); line-height: 1.15; }
-.guia-aviso { margin: 0 0 12px; border: 1px dashed var(--destaque); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.guia-atribuicao { font-size: 12px; opacity: .75; }
+.empresa-credito { position: absolute; right: 8px; bottom: 8px; max-width: calc(100% - 16px); overflow: hidden; border-radius: 6px; background: #000a; color: #fff; padding: 2px 7px; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.empresa-nota { font-size: 13px; font-weight: 700; }
+.empresa-fonte { align-self: flex-end; opacity: .7; }
 .guia input[type="search"] { min-height: 48px; border-radius: 999px; background: var(--cartao); padding: 12px 18px; }
 .guia-chips { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding: 2px; }
 .guia-chips button { flex: none; min-height: 40px; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; transition: transform .15s ease; }
@@ -14,7 +17,6 @@
 .cartao-empresa.destaque { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque); }
 .empresa-foto { position: relative; aspect-ratio: 16 / 10; background: var(--mar); }
 .empresa-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.empresa-sem-foto { display: flex; height: 100%; align-items: center; justify-content: center; gap: 8px; font-size: 13px; opacity: .6; }
 .empresa-selo { position: absolute; top: 10px; left: 10px; border-radius: 999px; background: var(--destaque); color: #111; padding: 4px 10px; font-size: 12px; font-weight: 800; }
 .empresa-corpo { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 14px; }
 .empresa-etiquetas { display: flex; justify-content: space-between; align-items: center; }

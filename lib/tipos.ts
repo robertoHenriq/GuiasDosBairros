@@ -77,7 +77,7 @@ export interface EventoLocal {
   oficial: boolean;
 }
 
-/** Empresa do guia comercial (vinda do banco ou dos exemplos). */
+/** Empresa do guia comercial (banco, OpenStreetMap ou Google). */
 export interface Empresa {
   id: string;
   nome: string;
@@ -87,10 +87,18 @@ export interface Empresa {
   endereco: string;
   lat: number;
   lon: number;
+  /** Foto vinda de uma API de lugares (OSM, Wikimedia ou Google). */
+  fotoApi?: string;
+  /** Imagem cadastrada no nosso banco. */
   imagem?: string;
+  creditoFoto?: { texto: string; url?: string };
+  telefone?: string;
+  horario?: string;
+  nota?: number;
+  avaliacoes?: number;
+  fonte: 'guia' | 'osm' | 'google';
   site?: string;
   instagram?: string;
   palavrasChave?: string[];
   isFeatured: boolean;
-  exemplo?: boolean;
 }

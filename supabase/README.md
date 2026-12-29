@@ -17,3 +17,5 @@ Para publicar uma empresa de teste, no SQL Editor:
             -7.1150, -34.8231, 'https://exemplo.com.br', 'aprovado');
 
 O selo de destaque vem de `locais_planos` (plano `destaque` ou `premium` ativo).
+
+De onde vêm as demais empresas: veja `docs/EMPRESAS.md`.

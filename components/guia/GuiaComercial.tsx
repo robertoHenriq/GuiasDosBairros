@@ -1,9 +1,11 @@
 'use client';
 
 import { useSelectedLayoutSegment } from 'next/navigation';
-import { useDeferredValue, useState } from 'react';
-import type { EmpresaCartao } from '@/lib/empresas';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { normalizar } from '@/lib/texto';
+import type { ColecaoBairros, Empresa } from '@/lib/tipos';
+import { mesclar } from '@/services/mergeService';
+import { buscarEmpresasExternas } from '@/services/placesService';
 import CartaoEmpresa from './CartaoEmpresa';
 import './guia.css';
 
@@ -15,14 +17,32 @@ const FIXAS = ['Farmácia', 'Restaurante', 'Oficina', 'Mercado'];
 const POR_VEZ = 12;
 
 /** Aparece na capa (todas as empresas) e nas páginas de bairro (só as do bairro). */
-export default function GuiaComercial({ empresas, demonstracao }: { empresas: EmpresaCartao[]; demonstracao: boolean }) {
+export default function GuiaComercial({ cidade, geo, parceiros }: { cidade: string; geo: ColecaoBairros; parceiros: Empresa[] }) {
+  const [externas, setExternas] = useState<{ osm: Empresa[]; google: Empresa[] }>();
   const segmento = useSelectedLayoutSegment();
   const [busca, setBusca] = useState('');
   const [categoria, setCategoria] = useState('');
   const [limite, setLimite] = useState(POR_VEZ);
   const palavras = normalizar(useDeferredValue(busca)).split(/\s+/).filter(Boolean);
 
-  if (segmento === 'locais' || segmento === 'eventos') return null;
+  const oculto = segmento === 'locais' || segmento === 'eventos';
+  useEffect(() => {
+    if (oculto) return;
+    let vivo = true;
+    void buscarEmpresasExternas(cidade, geo).then((r) => { if (vivo) setExternas(r); });
+    return () => { vivo = false; };
+  }, [cidade, geo, oculto]);
+
+  const areas = useMemo(() => new Map(geo.features.map((f) => [f.properties.slug, f])), [geo]);
+  // parceiros primeiro; Google (se ligado) e OpenStreetMap completam
+  const empresas = useMemo(() => mesclar(mesclar(parceiros, externas?.google ?? []), externas?.osm ?? [])
+    .map((e) => ({
+      ...e,
+      busca: normalizar([e.nome, e.categoria, e.descricao, areas.get(e.bairro)?.properties.nome, ...(e.palavrasChave ?? [])].join(' ')),
+    })), [parceiros, externas, areas]);
+
+  if (oculto) return null;
+  const carregando = !externas;
 
   const doLugar = segmento ? empresas.filter((e) => e.bairro === segmento) : empresas;
   const achadas = doLugar.filter((e) =>
@@ -34,9 +54,6 @@ export default function GuiaComercial({ empresas, demonstracao }: { empresas: Em
       <header>
         <span className="secao-etiqueta">Guia comercial</span>
         <h2 id="guia-titulo">{segmento ? 'Empresas neste bairro' : 'Empresas locais'}</h2>
-        {demonstracao && (
-          <p className="guia-aviso">Demonstração: as empresas abaixo são fictícias e somem quando houver cadastros aprovados.</p>
-        )}
       </header>
 
       <input type="search" value={busca} placeholder="Buscar por nome, categoria ou palavra-chave"
@@ -51,11 +68,22 @@ export default function GuiaComercial({ empresas, demonstracao }: { empresas: Em
       </div>
 
       <p className="guia-total" role="status">
-        {achadas.length === 1 ? '1 empresa' : `${achadas.length} empresas`}
+        {carregando ? 'Buscando empresas…' : achadas.length === 1 ? '1 empresa' : `${achadas.length} empresas`}
       </p>
-      {achadas.length ? (
-        <ul className="guia-grade">
-          {achadas.slice(0, limite).map((e) => <CartaoEmpresa key={e.id} empresa={e} />)}
+      {achadas.length || carregando ? (
+        <ul className="guia-grade" aria-busy={carregando}>
+          {achadas.slice(0, limite).map((e) => (
+            <CartaoEmpresa key={e.id} empresa={e} area={areas.get(e.bairro)?.geometry}
+              bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
+          ))}
+          {carregando && [1, 2, 3].map((n) => (
+            <li key={`esqueleto-${n}`} className="cartao-empresa" aria-hidden="true">
+              <div className="empresa-foto esqueleto" />
+              <div className="empresa-corpo">
+                <div className="esqueleto linha titulo" /><div className="esqueleto linha" /><div className="esqueleto linha" />
+              </div>
+            </li>
+          ))}
         </ul>
       ) : (
         <div className="estado-vazio">
@@ -65,6 +93,12 @@ export default function GuiaComercial({ empresas, demonstracao }: { empresas: Em
       )}
       {achadas.length > limite && (
         <button type="button" className="guia-mais" onClick={() => setLimite(limite + POR_VEZ)}>Mostrar mais</button>
+      )}
+      {achadas.some((e) => e.fonte === 'osm') && (
+        <p className="guia-atribuicao">
+          Dados © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">contribuidores do OpenStreetMap</a> (ODbL).
+          Confirme horários e contatos com o estabelecimento.
+        </p>
       )}
     </section>
   );

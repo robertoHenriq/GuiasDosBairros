@@ -1,32 +1,40 @@
-import type { EmpresaCartao } from '@/lib/empresas';
-import { IconeImagem, IconeInstagram, IconeRota, IconeSite } from './Icones';
+'use client';
+
+import { useMemo } from 'react';
+import { miniMapa } from '@/lib/mini-mapa';
+import type { Empresa, GeometriaArea } from '@/lib/tipos';
+import FotoEmpresa from './FotoEmpresa';
+import { IconeInstagram, IconeRota, IconeSite } from './Icones';
 import MiniMapaBairro from './MiniMapaBairro';
 
-export default function CartaoEmpresa({ empresa: e }: { empresa: EmpresaCartao }) {
+export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
+  empresa: Empresa; area?: GeometriaArea; bairroNome: string;
+}) {
   const maps = `https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`;
   const externo = { target: '_blank', rel: 'noopener noreferrer' };
+  // conteúdo do Google não pode aparecer sobre um desenho de mapa que não seja dele
+  const mapa = useMemo(() => area && e.fonte !== 'google' ? miniMapa(area, e.lon, e.lat) : undefined, [area, e]);
 
   return (
     <li className={e.isFeatured ? 'cartao-empresa destaque' : 'cartao-empresa'}>
       <div className="empresa-foto">
-        {e.imagem
-          // <img> simples: as fotos vêm de endereços externos variados
-          ? <img src={e.imagem} alt={`Fachada de ${e.nome}`} width={640} height={400} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-          : <span className="empresa-sem-foto"><IconeImagem /> Sem foto</span>}
+        <FotoEmpresa empresa={e} />
         {e.isFeatured && <span className="empresa-selo">★ Destaque</span>}
       </div>
 
       <div className="empresa-corpo">
         <div className="empresa-etiquetas">
           <span className="cartao-categoria">{e.categoria}</span>
-          {e.exemplo && <span className="selo">Exemplo</span>}
+          {e.nota !== undefined && <span className="empresa-nota">★ {e.nota.toFixed(1)} ({e.avaliacoes})</span>}
         </div>
         <h3>{e.nome}</h3>
         <p>{e.endereco}</p>
+        {e.horario && <p className="empresa-horario">{e.horario}</p>}
+        {e.telefone && <p><a href={`tel:${e.telefone.replace(/[^\d+]/g, '')}`}>{e.telefone}</a></p>}
 
         <a className="empresa-mapa acao" href={maps} {...externo} aria-label={`Ver ${e.nome} no Google Maps`}>
-          {e.mapa && <MiniMapaBairro mapa={e.mapa} />}
-          <span>{e.bairroNome}</span>
+          {mapa && <MiniMapaBairro mapa={mapa} />}
+          <span>{bairroNome}</span>
         </a>
 
         <div className="empresa-acoes">
@@ -34,6 +42,7 @@ export default function CartaoEmpresa({ empresa: e }: { empresa: EmpresaCartao }
           {e.site && <a className="acao" href={e.site} {...externo} aria-label={`Site de ${e.nome}`}><IconeSite /> Site</a>}
           {e.instagram && <a className="acao" href={e.instagram} {...externo} aria-label={`Instagram de ${e.nome}`}><IconeInstagram /> Instagram</a>}
         </div>
+        {e.fonte === 'google' && <small className="empresa-fonte">Google Maps</small>}
       </div>
     </li>
   );
