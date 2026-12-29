@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Filtravel, { AvisoFiltro } from '@/components/guia/Filtravel';
 import { listarLocais } from '@/lib/comunidade';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
 
@@ -26,21 +27,22 @@ export default async function Locais({ params }: Props) {
   return (
     <section className="pagina-listagem surgir">
       <header className="cabecalho-listagem">
-        <span className="secao-etiqueta">Diretório local</span>
-        <h1>Comércio e serviços</h1>
-        <p>Encontre estabelecimentos aprovados por bairro em {cidade.nome}.</p>
+        <span className="secao-etiqueta">Cadastros aprovados</span>
+        <h1>Onde resolver as coisas</h1>
+        <p>Comércio e serviços de {cidade.nome}, com endereço e, quando houver, WhatsApp.</p>
       </header>
 
       {!locais.length && (
         <div className="estado-vazio">
-          <strong>Nenhum estabelecimento publicado</strong>
-          <p>Os locais cadastrados e aprovados aparecerão nesta página.</p>
+          <strong>Ainda não há locais publicados</strong>
+          <p>Quando um cadastro for aprovado, ele aparece aqui.</p>
         </div>
       )}
 
+      <AvisoFiltro categorias={locais.map((l) => l.categoria)} />
       <div className="grade-listagem">
         {locais.map((local) => (
-          <article className="cartao-local" key={local.id}>
+          <Filtravel como="article" categoria={local.categoria} className="cartao-local" key={local.id}>
             <div className="cartao-local-topo">
               <span className="cartao-categoria">{local.categoria}</span>
               {local.oficial && <span className="selo oficial">✓ Oficial</span>}
@@ -50,14 +52,14 @@ export default async function Locais({ params }: Props) {
             <address>{local.endereco}</address>
             {local.whatsapp && (
               <a href={`https://wa.me/55${local.whatsapp}`} target="_blank" rel="noopener">
-                Conversar no WhatsApp
+                Chamar no WhatsApp
               </a>
             )}
-          </article>
+          </Filtravel>
         ))}
       </div>
 
-      <Link className="voltar" href={`/${slug}`}>← Voltar para os bairros</Link>
+      <Link className="voltar" href={`/${slug}`}>← Voltar aos bairros</Link>
     </section>
   );
 }

@@ -18,6 +18,8 @@
     "importar": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/importar-empresas.ts"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "maplibre-gl": "^5.24.2",

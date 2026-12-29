@@ -26,15 +26,15 @@ export default async function Eventos({ params }: Props) {
   return (
     <section className="pagina-listagem surgir">
       <header className="cabecalho-listagem">
-        <span className="secao-etiqueta">Agenda local</span>
-        <h1>Eventos em {cidade.nome}</h1>
-        <p>Feiras, shows, encontros culturais e atividades do bairro.</p>
+        <span className="secao-etiqueta">Agenda</span>
+        <h1>O que está marcado em {cidade.nome}</h1>
+        <p>Feiras, shows e encontros com data confirmada.</p>
       </header>
 
       {!eventos.length && (
         <div className="estado-vazio">
-          <strong>Nenhum evento confirmado</strong>
-          <p>A agenda será atualizada quando novos eventos forem aprovados.</p>
+          <strong>Nada marcado por enquanto</strong>
+          <p>Novos eventos entram aqui depois de aprovados.</p>
         </div>
       )}
 
@@ -58,7 +58,7 @@ export default async function Eventos({ params }: Props) {
         ))}
       </div>
 
-      <Link className="voltar" href={`/${slug}`}>← Voltar para os bairros</Link>
+      <Link className="voltar" href={`/${slug}`}>← Voltar aos bairros</Link>
     </section>
   );
 }

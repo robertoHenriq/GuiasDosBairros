@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Filtravel, { AvisoFiltro } from '@/components/guia/Filtravel';
 import { lerConteudo, lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
 
@@ -60,10 +61,10 @@ export default async function PaginaBairro({ params }: Props) {
       </header>
 
       <p className="descricao-bairro">
-        {conteudo.descricao ?? 'O texto deste bairro ainda está sendo preparado.'}
+        {conteudo.descricao ?? 'Ainda não escrevemos sobre este bairro.'}
       </p>
       <a className="botao-como-chegar" href={rota(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`)} target="_blank" rel="noopener">
-        Como chegar ↗
+        Como chegar
       </a>
 
       {conteudo.historia && <><h2>História</h2><p className="longo">{conteudo.historia}</p></>}
@@ -85,10 +86,11 @@ export default async function PaginaBairro({ params }: Props) {
           ))}</>
       )}
 
-      <h2>Pontos turísticos e culturais</h2>
-      {!pontos.length && <p>Nenhum ponto cadastrado ainda.</p>}
+      <h2>Lugares para conhecer</h2>
+      {!pontos.length && <p>Ainda não cadastramos lugares neste bairro.</p>}
+      <AvisoFiltro categorias={pontos.map((p) => p.categoria)} />
       {pontos.map((p) => (
-        <section key={p.id} id={p.id} className="ponto">
+        <Filtravel como="section" categoria={p.categoria} key={p.id} id={p.id} className="ponto">
           <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}
             {p.oficial && <span className="selo oficial">✓ Oficial</span>}</h3>
           <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
@@ -99,8 +101,8 @@ export default async function PaginaBairro({ params }: Props) {
               {' · ODbL 1.0'}
             </p>
           )}
-          {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Rota ↗</a>}
-        </section>
+          {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Traçar rota</a>}
+        </Filtravel>
       ))}
     </article>
   );

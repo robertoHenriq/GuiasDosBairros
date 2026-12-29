@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Busca from '@/components/Busca';
+import ProvedorGuia from '@/components/guia/ContextoGuia';
+import FiltroMapa from '@/components/guia/FiltroMapa';
 import GuiaNaCidade from '@/components/guia/GuiaNaCidade';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
@@ -21,33 +23,36 @@ export default async function LayoutCidade({ children, params }: {
   ]);
 
   return (
-    <main style={{ '--principal': cidade.corPrincipal } as React.CSSProperties}>
-      <header className="topo">
-        <Link href={`/${cidade.slug}`} className="marca" aria-label={`Início de ${cidade.nome}`}>
-          <span className="marca-marca" aria-hidden="true">GB</span>
-          <span><small>Guia dos</small>Bairros</span>
-        </Link>
-        <nav className="navegacao-publica" aria-label="Navegação principal">
-          <Link href={`/${cidade.slug}`}>Bairros</Link>
-          <Link href={`/${cidade.slug}/locais`}>Locais</Link>
-          <Link href={`/${cidade.slug}/eventos`}>Eventos</Link>
-          <Link href={`/${cidade.slug}#empresas`}>Empresas</Link>
-        </nav>
-        <Busca itens={itens} />
-      </header>
-      <div className="grade">
-        <MapaBairros
-          geo={geo}
-          estados={estados}
-          cidade={cidade.slug}
-          cidadeNome={cidade.nome}
-          cidadeCodigo={cidade.codigoIbge}
-          cidadeUf={cidade.uf}
-          pontos={pontos.map(({ bairro, nome, lat, lon }) => ({ bairro, nome, lat, lon }))}
-        />
-        <aside>{children}</aside>
-      </div>
-      <GuiaNaCidade cidade={cidade.slug} geo={geo} parceiros={parceiros} />
+    <main style={{ '--cor-cidade': cidade.corPrincipal } as React.CSSProperties}>
+      <ProvedorGuia cidade={cidade.slug} geo={geo} parceiros={parceiros}
+        pontos={pontos.map(({ id, bairro, nome, lat, lon, categoria }) => ({ id, bairro, nome, lat, lon, categoria }))}>
+        <header className="topo">
+          <Link href={`/${cidade.slug}`} className="marca" aria-label={`Início de ${cidade.nome}`}>
+            Guia dos Bairros
+            <small>{cidade.nome}, {cidade.uf}</small>
+          </Link>
+          <nav className="navegacao-publica" aria-label="Navegação principal">
+            <Link href={`/${cidade.slug}`}>Bairros</Link>
+            <Link href={`/${cidade.slug}/locais`}>Locais</Link>
+            <Link href={`/${cidade.slug}/eventos`}>Eventos</Link>
+            <Link href={`/${cidade.slug}#empresas`}>Empresas</Link>
+          </nav>
+          <Busca itens={itens} />
+        </header>
+        <FiltroMapa />
+        <div className="grade">
+          <MapaBairros
+            geo={geo}
+            estados={estados}
+            cidade={cidade.slug}
+            cidadeNome={cidade.nome}
+            cidadeCodigo={cidade.codigoIbge}
+            cidadeUf={cidade.uf}
+          />
+          <aside>{children}</aside>
+        </div>
+        <GuiaNaCidade />
+      </ProvedorGuia>
     </main>
   );
 }

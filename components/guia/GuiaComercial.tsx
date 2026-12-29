@@ -1,79 +1,51 @@
 'use client';
 
 import Link from 'next/link';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 import { normalizar } from '@/lib/texto';
-import type { ColecaoBairros, NormalizedCompany } from '@/lib/tipos';
-import { mesclar } from '@/services/mergeService';
-import { buscarEmpresasExternas } from '@/services/placesService';
+import { GRUPOS, grupoDe } from '@/lib/grupos';
+import BotoesCategoria from './BotoesCategoria';
 import CartaoEmpresa from './CartaoEmpresa';
+import { useGuia } from './ContextoGuia';
 import './guia.css';
 
-const PLURAL: Record<string, string> = {
-  Farmácia: 'Farmácias', Restaurante: 'Restaurantes', Oficina: 'Oficinas', Mercado: 'Supermercados',
-  Padaria: 'Padarias', Hotel: 'Hotéis', Loja: 'Lojas', Serviços: 'Serviços', Outro: 'Outros',
-};
-const FIXAS = ['Farmácia', 'Restaurante', 'Oficina', 'Mercado'];
+const FIXAS = ['Farmácia', 'Restaurante', 'Oficina', 'Mercado'].map(grupoDe);
 const POR_VEZ = 12;
 
-interface Props {
-  cidade: string; geo: ColecaoBairros; parceiros: NormalizedCompany[];
-  bairro?: string;
-  /** Página sem mapa: pode mostrar o Google (os termos dele proíbem outro mapa junto). */
-  comGoogle?: boolean;
-}
-
-export default function GuiaComercial({ cidade, geo, parceiros, bairro, comGoogle = false }: Props) {
-  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] }>();
+export default function GuiaComercial({ bairro }: { bairro?: string }) {
+  const { cidade, geo, comGoogle, empresas, carregando, selecionados, limpar } = useGuia();
   const [busca, setBusca] = useState('');
-  const [categoria, setCategoria] = useState('');
   const [limite, setLimite] = useState(POR_VEZ);
   const palavras = normalizar(useDeferredValue(busca)).split(/\s+/).filter(Boolean);
+  useEffect(() => setLimite(POR_VEZ), [selecionados]);
 
-  useEffect(() => {
-    let vivo = true;
-    void buscarEmpresasExternas(cidade, geo, comGoogle).then((r) => { if (vivo) setExternas(r); });
-    return () => { vivo = false; };
-  }, [cidade, geo, comGoogle]);
-
-  const areas = useMemo(() => new Map(geo.features.map((f) => [f.properties.slug, f])), [geo]);
-  // parceiros primeiro; Google (se ligado) e OpenStreetMap completam
-  const empresas = useMemo(() => mesclar(mesclar(parceiros, externas?.google ?? []), externas?.osm ?? [])
-    .map((e) => ({
-      ...e,
-      busca: normalizar([e.nome, e.categoria, e.descricao, areas.get(e.bairro)?.properties.nome, ...(e.palavrasChave ?? [])].join(' ')),
-    })), [parceiros, externas, areas]);
-
-  const carregando = !externas;
-
+  const areas = new Map(geo.features.map((f) => [f.properties.slug, f]));
   const doLugar = bairro ? empresas.filter((e) => e.bairro === bairro) : empresas;
   const achadas = doLugar.filter((e) =>
-    (!categoria || e.categoria === categoria) && palavras.every((p) => e.busca.includes(p)));
-  const categorias = [...new Set([...FIXAS, ...doLugar.map((e) => e.categoria)])];
+    (!selecionados.size || selecionados.has(e.grupo)) && palavras.every((p) => e.busca.includes(p)));
+
+  const contagem = new Map<string, number>();
+  for (const e of doLugar) contagem.set(e.grupo, (contagem.get(e.grupo) ?? 0) + 1);
+  const grupos = GRUPOS.map((g) => g.id).filter((g) => FIXAS.includes(g) || contagem.has(g));
+  // marcou só praças, igrejas etc.: a lista de empresas fica vazia de propósito
+  const soLugares = selecionados.size > 0 && ![...selecionados].some((g) => grupos.includes(g));
 
   return (
     <section id="empresas" className="guia" aria-labelledby="guia-titulo">
       <header>
-        <span className="secao-etiqueta">Guia comercial</span>
-        <h2 id="guia-titulo">{bairro ? 'Empresas neste bairro' : 'Empresas locais'}</h2>
+        <span className="secao-etiqueta">Comércio e serviços</span>
+        <h2 id="guia-titulo">{bairro ? 'Quem atende neste bairro' : 'Quem atende por aqui'}</h2>
         {!comGoogle && process.env.NEXT_PUBLIC_GOOGLE_PLACES === '1' && (
-          <p><Link href={`/empresas/${cidade}`}>Ver com fotos e avaliações do Google →</Link></p>
+          <p><Link href={`/empresas/${cidade}`}>Abrir com fotos e notas do Google</Link></p>
         )}
       </header>
 
-      <input type="search" value={busca} placeholder="Buscar por nome, categoria ou palavra-chave"
+      <input type="search" value={busca} placeholder="Nome, tipo ou o que você precisa"
         aria-label="Buscar empresas" onChange={(e) => { setBusca(e.target.value); setLimite(POR_VEZ); }} />
-      <div className="guia-chips" role="group" aria-label="Filtrar por categoria">
-        {['', ...categorias].map((c) => (
-          <button key={c} type="button" aria-pressed={c === categoria}
-            onClick={() => { setCategoria(c); setLimite(POR_VEZ); }}>
-            {c ? PLURAL[c] ?? c : 'Todos'}
-          </button>
-        ))}
-      </div>
+      <BotoesCategoria grupos={grupos} contagem={contagem} rotulo="Filtrar empresas por categoria" />
 
       <p className="guia-total" role="status">
-        {carregando ? 'Buscando empresas…' : achadas.length === 1 ? '1 empresa' : `${achadas.length} empresas`}
+        {carregando ? 'Procurando empresas…' : achadas.length === 1 ? '1 empresa' : `${achadas.length} empresas`}
       </p>
       {achadas.length || carregando ? (
         <ul className="guia-grade" aria-busy={carregando}>
@@ -92,17 +64,22 @@ export default function GuiaComercial({ cidade, geo, parceiros, bairro, comGoogl
         </ul>
       ) : (
         <div className="estado-vazio">
-          <strong>Nenhuma empresa encontrada</strong>
-          <p>Tente outra palavra ou categoria.</p>
+          {soLugares ? (<>
+            <strong>O filtro está só em lugares</strong>
+            <p><button type="button" onClick={limpar}>Mostrar as empresas</button></p>
+          </>) : (<>
+            <strong>Ninguém com esse nome ou tipo</strong>
+            <p>Tente uma palavra mais curta ou marque outra categoria.</p>
+          </>)}
         </div>
       )}
       {achadas.length > limite && (
-        <button type="button" className="guia-mais" onClick={() => setLimite(limite + POR_VEZ)}>Mostrar mais</button>
+        <button type="button" className="guia-mais" onClick={() => setLimite(limite + POR_VEZ)}>Ver mais empresas</button>
       )}
       {achadas.some((e) => e.fonte === 'osm') && (
         <p className="guia-atribuicao">
           Dados © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">contribuidores do OpenStreetMap</a> (ODbL).
-          Confirme horários e contatos com o estabelecimento.
+          Ligue antes para confirmar o horário.
         </p>
       )}
     </section>

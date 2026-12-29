@@ -53,7 +53,7 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
 
     const posicionar = (coordenadas: [number, number]) => {
       if (!marcadorRef.current) {
-        const marcador = new Marker({ color: '#1B5FBF', draggable: true })
+        const marcador = new Marker({ color: '#A8431F', draggable: true })
           .setLngLat(coordenadas)
           .addTo(mapa);
         marcador.on('dragend', () => {
@@ -86,7 +86,7 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
     const mapa = mapaRef.current;
     if (!coordenadas || !mapa) return;
     if (!marcadorRef.current) {
-      const marcador = new Marker({ color: '#1B5FBF', draggable: true })
+      const marcador = new Marker({ color: '#A8431F', draggable: true })
         .setLngLat(coordenadas)
         .addTo(mapa);
       marcador.on('dragend', () => {

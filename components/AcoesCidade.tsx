@@ -7,8 +7,8 @@ export default function AcoesCidade() {
 
   return (
     <div className="hero-acoes">
-      <a className="botao-principal" href="#bairros" onClick={aproximarCidade}>Explorar bairros</a>
-      <a className="botao-secundario" href="#destaques" onClick={aproximarCidade}>Ver pontos em destaque</a>
+      <a className="botao-principal" href="#bairros" onClick={aproximarCidade}>Escolher um bairro</a>
+      <a className="botao-secundario" href="#destaques" onClick={aproximarCidade}>Lugares para visitar</a>
     </div>
   );
 }

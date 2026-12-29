@@ -19,7 +19,7 @@ export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
     <li className={e.isFeatured ? 'cartao-empresa destaque' : 'cartao-empresa'}>
       <div className="empresa-foto">
         <FotoEmpresa empresa={e} />
-        {e.isFeatured && <span className="empresa-selo">★ Destaque</span>}
+        {e.isFeatured && <span className="empresa-selo">Destaque</span>}
       </div>
 
       <div className="empresa-corpo">

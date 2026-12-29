@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AcoesCidade from '@/components/AcoesCidade';
+import Destaques from '@/components/Destaques';
 import ListaBairros from '@/components/ListaBairros';
 import { lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
@@ -32,23 +32,22 @@ export default async function PaginaCidade({ params }: Props) {
   return (
     <section className="pagina-cidade surgir">
       <header className="hero-cidade">
-        <span className="hero-etiqueta">Guia local de {cidade.uf}</span>
-        <h1>Descubra {cidade.nome}</h1>
-        <p>Explore lugares, histórias e bairros com o mapa da cidade na palma da mão.</p>
+        <h1>{cidade.nome}, <em>bairro por bairro</em></h1>
+        <p>Praças, igrejas, praias e o comércio de perto. Abra um bairro no mapa para ver o que tem nele.</p>
         <AcoesCidade />
       </header>
 
       <div className="estatisticas" aria-label="Resumo da cidade">
-        <div><strong>{bairros.length}</strong><span>Bairros</span></div>
-        <div><strong>{pontos.length}</strong><span>Pontos cadastrados</span></div>
-        <div><strong>{zonas}</strong><span>Zonas</span></div>
+        <div><strong>{bairros.length}</strong><span>bairros</span></div>
+        <div><strong>{pontos.length}</strong><span>lugares mapeados</span></div>
+        {zonas > 0 && <div><strong>{zonas}</strong><span>zonas</span></div>}
       </div>
 
       <div className="secao-bairros" id="bairros">
         <div className="secao-cabecalho">
           <div>
-            <span className="secao-etiqueta">Navegue pela cidade</span>
-            <h2>Todos os bairros</h2>
+            <span className="secao-etiqueta">Índice</span>
+            <h2>Onde você está?</h2>
           </div>
         </div>
         <ListaBairros bairros={bairros} cidade={cidade.slug} />
@@ -56,22 +55,10 @@ export default async function PaginaCidade({ params }: Props) {
 
       {pontosReais.length > 0 && (
         <div className="secao-destaques" id="destaques">
-          <span className="secao-etiqueta">Explore mais</span>
-          <h2>Pontos em destaque</h2>
-          <div className="grade-destaques">
-            {pontosReais.slice(0, 6).map((ponto) => (
-              <Link
-                key={ponto.id}
-                className="cartao-destaque"
-                href={`/${cidade.slug}/${ponto.bairro}#${ponto.id}`}
-              >
-                <span className="cartao-categoria">{ponto.categoria}</span>
-                <h3>{ponto.nome}</h3>
-                <p>{ponto.descricao}</p>
-                <span className="cartao-link">Ver no bairro →</span>
-              </Link>
-            ))}
-          </div>
+          <span className="secao-etiqueta">Para sair de casa</span>
+          <h2>Vale a visita</h2>
+          <Destaques cidade={cidade.slug}
+            pontos={pontosReais.map(({ id, bairro, nome, categoria, descricao }) => ({ id, bairro, nome, categoria, descricao }))} />
         </div>
       )}
     </section>

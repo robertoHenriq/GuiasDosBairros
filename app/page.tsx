@@ -7,7 +7,7 @@ export default function Inicio() {
     return (
       <main>
         <h1>Guia dos Bairros</h1>
-        <p><Link href={`/${CIDADE_PADRAO.slug}`}>Acessar {CIDADE_PADRAO.nome} →</Link></p>
+        <p><Link href={`/${CIDADE_PADRAO.slug}`}>Abrir o guia de {CIDADE_PADRAO.nome}</Link></p>
       </main>
     );
   }

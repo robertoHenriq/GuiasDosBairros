@@ -19,7 +19,7 @@ export default function Busca({ itens }: { itens: ItemBusca[] }) {
     <div className="busca" role="search">
       <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)}
         onKeyDown={(e) => e.key === 'Escape' && setBusca('')}
-        placeholder="Buscar bairro, lugar ou palavra (ex.: pôr do sol)" aria-label="Buscar no guia" />
+        placeholder="Bairro, lugar ou assunto (ex.: pôr do sol)" aria-label="Buscar no guia" />
       {palavras.length > 0 && (
         <ul>
           {achados.map((i) => (
@@ -29,7 +29,7 @@ export default function Busca({ itens }: { itens: ItemBusca[] }) {
               </Link>
             </li>
           ))}
-          {!achados.length && <li className="vazio">Nada encontrado</li>}
+          {!achados.length && <li className="vazio">Nada com esse nome</li>}
         </ul>
       )}
     </div>

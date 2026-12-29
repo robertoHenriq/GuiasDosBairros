@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/manrope';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Guia dos Bairros', template: '%s | Guia dos Bairros' },
-  description: 'Conheça os bairros da sua cidade em um mapa interativo.',
+  description: 'Mapa dos bairros com praças, igrejas, praias, comércio e serviços.',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
