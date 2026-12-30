@@ -55,3 +55,28 @@ Provedores: `outscraper`, `serpapi`, `apify`, `brightdata`, `oxylabs`. Rode a mi
 
 Webhook (opcional): `POST /api/importar/<provedor>` com `Authorization: Bearer <IMPORT_WEBHOOK_SECRET>`
 (mínimo de 24 caracteres) e o JSON no corpo, até 4 MB.
+
+## Painel: locais, eventos e categorias
+
+No `/painel`, escolha a cidade e depois a área de edição:
+
+- **Estabelecimentos e locais:** cadastre comércio ou serviço público, marque o ponto no mapa,
+  complete contatos e escolha publicar ou deixar como rascunho. Abra um registro para editar.
+- **Eventos:** informe bairro, categoria, início e encerramento; endereço e marcador no mapa são
+  opcionais. Eventos aprovados e futuros aparecem no diretório da cidade.
+- **Destaques:** ative o destaque de locais ou pontos turísticos no cadastro, defina uma posição
+  opcional (menor aparece primeiro) e um selo. A lista resumida de locais no painel permite
+  reordenar destaques sem abrir cada cadastro.
+- **Categorias:** crie categorias separadas para locais, pontos turísticos e eventos. Renomear uma
+  categoria também atualiza os registros já associados.
+- **Bairros e pontos:** abra um bairro para editar o texto e gerenciar seus pontos turísticos.
+
+É necessário estar autenticado como `admin` ou `gestor` autorizado para a cidade. Para habilitar
+eventos, categorias e controles de destaque no painel, execute as migrações 008 e 009 depois das
+migrações 001–007 no mesmo projeto Supabase usado pelo site.
+
+## Zonas de João Pessoa
+
+Os bairros existentes são classificados por nome/slug normalizados em `lib/zonesConfig.ts`.
+Os filtros por zona combinam-se no navegador com busca e categoria; bairros sem mapeamento
+continuam visíveis em **Todas as Zonas** e não geram registros vazios no banco.

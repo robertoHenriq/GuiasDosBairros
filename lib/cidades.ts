@@ -8,7 +8,7 @@ export interface Cidade {
 }
 
 export const CIDADES: Cidade[] = [
-  { slug: 'joao-pessoa', nome: 'João Pessoa', uf: 'PB', codigoIbge: '2507507', corPrincipal: '#A8431F' },
+  { slug: 'joao-pessoa', nome: 'João Pessoa', uf: 'PB', codigoIbge: '2507507', corPrincipal: '#1B5FBF' },
 ];
 
 export const CIDADE_PADRAO = CIDADES[0];

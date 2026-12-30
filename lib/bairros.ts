@@ -59,6 +59,9 @@ export const lerPontos = cache(async (cidade: string): Promise<Ponto[]> => {
     ...data.map((p): Ponto => ({
       id: `ponto-${p.id}`, bairro: p.bairro, nome: p.nome, categoria: p.categoria, tags: p.tags,
       lat: p.lat, lon: p.lon, horario: p.horario ?? undefined, descricao: p.descricao,
+      isFeatured: Boolean(p.em_destaque),
+      featuredRank: p.ordem_destaque == null ? null : Number(p.ordem_destaque),
+      featuredLabel: p.rotulo_destaque ?? undefined,
       oficial: p.oficial, fonte: p.fonte ?? undefined, licenca: p.licenca ?? undefined,
     })),
   ];

@@ -7,6 +7,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { grupoDe } from '@/lib/grupos';
 import { normalizar } from '@/lib/texto';
+import { zonaDoBairro, type ZoneId } from '@/lib/zonesConfig';
 import type { ColecaoBairros, NormalizedCompany, Ponto } from '@/lib/tipos';
 import { mesclar } from '@/services/mergeService';
 import { buscarEmpresasExternas } from '@/services/placesService';
@@ -25,6 +26,8 @@ interface Guia {
   selecionados: ReadonlySet<string>;
   alternar: (grupo: string) => void;
   limpar: () => void;
+  zonaSelecionada: ZoneId | null;
+  selecionarZona: (zona: ZoneId | null) => void;
 }
 
 const Contexto = createContext<Guia | null>(null);
@@ -43,6 +46,7 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], comG
 }) {
   const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] }>();
   const [selecionados, setSelecionados] = useState<ReadonlySet<string>>(new Set());
+  const [zonaSelecionada, selecionarZona] = useState<ZoneId | null>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -56,6 +60,7 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], comG
     return mesclar(mesclar(parceiros, externas?.google ?? []), externas?.osm ?? []).map((e) => ({
       ...e,
       grupo: grupoDe(e.categoria),
+      zona: zonaDoBairro(e.bairro, nomes.get(e.bairro)) ?? undefined,
       busca: normalizar([e.nome, e.categoria, e.descricao, nomes.get(e.bairro), ...(e.palavrasChave ?? [])].join(' ')),
     }));
   }, [geo, parceiros, externas]);
@@ -71,7 +76,8 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], comG
 
   const valor = useMemo(() => ({
     cidade, geo, comGoogle, pontos: lugares, empresas, carregando: !externas, selecionados, alternar, limpar,
-  }), [cidade, geo, comGoogle, lugares, empresas, externas, selecionados, alternar, limpar]);
+    zonaSelecionada, selecionarZona,
+  }), [cidade, geo, comGoogle, lugares, empresas, externas, selecionados, alternar, limpar, zonaSelecionada]);
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

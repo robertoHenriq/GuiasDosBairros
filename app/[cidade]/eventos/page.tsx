@@ -50,6 +50,7 @@ export default async function Eventos({ params }: Props) {
             </time>
             <div>
               {evento.oficial && <span className="selo oficial">✓ Oficial</span>}
+              <span className="cartao-categoria">{evento.categoria}</span>
               <h2>{evento.nome}</h2>
               <p>{evento.descricao}</p>
               {evento.endereco && <address>{evento.endereco}</address>}

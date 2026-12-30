@@ -19,11 +19,12 @@ export default async function Editar({ params, searchParams }: Props) {
   const bairro = (await listarBairros(cidade)).find((b) => b.slug === slug);
   if (!bairro) notFound();
 
-  const [atual, { data: versoes }, pontos, { estado }] = await Promise.all([
+  const [atual, { data: versoes }, pontos, categorias, { estado }] = await Promise.all([
     lerConteudo(cidade, slug),
     supabase.from('historico_conteudo').select('id, editado_em, editado_por, dados')
       .eq('cidade', cidade).eq('slug', slug).order('id', { ascending: false }).limit(20),
     supabase.from('pontos').select('*').eq('cidade', cidade).eq('bairro', slug).order('nome'),
+    supabase.from('categorias').select('nome').eq('cidade', cidade).eq('entidade', 'ponto').order('nome'),
     searchParams,
   ]);
 
@@ -43,13 +44,17 @@ export default async function Editar({ params, searchParams }: Props) {
 
       <h2>Pontos turísticos e culturais</h2>
       {pontos.error && <p role="alert">Não li os pontos. Execute supabase/migrations/002_pontos.sql.</p>}
+      {categorias.error && <p role="alert">Não foi possível carregar as categorias. Execute a migração 008.</p>}
       {pontos.data?.map((p) => (
         <details key={p.id}>
           <summary>{p.nome} <small>({p.categoria})</small></summary>
           <FormPonto acao={salvarPonto.bind(null, cidade, slug, p.id)} botao="Salvar ponto" inicial={{
             nome: p.nome, categoria: p.categoria, tags: p.tags.join(', '), coordenadas: `${p.lat}, ${p.lon}`,
             horario: p.horario ?? '', descricao: p.descricao,
-          }} />
+            emDestaque: p.em_destaque ? 'true' : 'false',
+            posicaoDestaque: p.ordem_destaque?.toString() ?? '',
+            rotuloDestaque: p.rotulo_destaque ?? '',
+          }} categorias={(categorias.data ?? []).map((categoria) => categoria.nome)} />
           <form action={excluirPonto.bind(null, cidade, slug, p.id)}>
             <label className="linha"><input type="checkbox" required /> Confirmo a exclusão de {p.nome}</label>
             <button>Excluir</button>
@@ -58,7 +63,8 @@ export default async function Editar({ params, searchParams }: Props) {
       ))}
       <details>
         <summary>+ Adicionar ponto</summary>
-        <FormPonto acao={salvarPonto.bind(null, cidade, slug, null)} botao="Adicionar" key={pontos.data?.length} />
+        <FormPonto acao={salvarPonto.bind(null, cidade, slug, null)} botao="Adicionar" key={pontos.data?.length}
+          categorias={(categorias.data ?? []).map((categoria) => categoria.nome)} />
       </details>
 
       <h2>Versões salvas do texto</h2>

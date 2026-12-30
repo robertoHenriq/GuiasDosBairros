@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Filtravel, { AvisoFiltro } from '@/components/guia/Filtravel';
+import ListaLocais from '@/components/guia/ListaLocais';
 import { listarLocais } from '@/lib/comunidade';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
 
@@ -32,32 +32,7 @@ export default async function Locais({ params }: Props) {
         <p>Comércio e serviços de {cidade.nome}, com endereço e, quando houver, WhatsApp.</p>
       </header>
 
-      {!locais.length && (
-        <div className="estado-vazio">
-          <strong>Ainda não há locais publicados</strong>
-          <p>Quando um cadastro for aprovado, ele aparece aqui.</p>
-        </div>
-      )}
-
-      <AvisoFiltro categorias={locais.map((l) => l.categoria)} />
-      <div className="grade-listagem">
-        {locais.map((local) => (
-          <Filtravel como="article" categoria={local.categoria} className="cartao-local" key={local.id}>
-            <div className="cartao-local-topo">
-              <span className="cartao-categoria">{local.categoria}</span>
-              {local.oficial && <span className="selo oficial">✓ Oficial</span>}
-            </div>
-            <h2>{local.nome}</h2>
-            <p>{local.descricao}</p>
-            <address>{local.endereco}</address>
-            {local.whatsapp && (
-              <a href={`https://wa.me/55${local.whatsapp}`} target="_blank" rel="noopener">
-                Chamar no WhatsApp
-              </a>
-            )}
-          </Filtravel>
-        ))}
-      </div>
+      <ListaLocais locais={locais} />
 
       <Link className="voltar" href={`/${slug}`}>← Voltar aos bairros</Link>
     </section>

@@ -2,26 +2,49 @@ import { SUPABASE_ATIVO } from './supabase/config';
 import { clientePublico } from './supabase/publico';
 import type { EventoLocal, LocalComercial } from './tipos';
 
+interface DadosLocalPublico extends LocalComercial {
+  em_destaque?: boolean;
+  ordem_destaque?: number | null;
+  rotulo_destaque?: string | null;
+}
+
 export async function listarLocais(cidade: string): Promise<LocalComercial[]> {
   if (!SUPABASE_ATIVO) return [];
-  const { data, error } = await clientePublico()
-    .from('locais')
-    .select('id,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial')
-    .eq('cidade', cidade)
-    .eq('status', 'aprovado')
-    .order('nome');
+  const db = clientePublico();
+  let resultado = await db.from('locais')
+    .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial,em_destaque,ordem_destaque,rotulo_destaque')
+    .eq('cidade', cidade).eq('status', 'aprovado').order('nome');
+  if (resultado.error && ['42703', 'PGRST204'].includes(resultado.error.code ?? '')) {
+    console.warn('Aplique a migração 009 para ativar os destaques dos locais:', resultado.error.message);
+    const legado = await db.from('locais')
+      .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial')
+      .eq('cidade', cidade).eq('status', 'aprovado').order('nome');
+    if (legado.error) {
+      console.warn('Não li os locais do Supabase:', legado.error.message);
+      return [];
+    }
+    return (legado.data as LocalComercial[]).map((local) => ({
+      ...local, isFeatured: false, featuredRank: null, featuredLabel: undefined,
+    }));
+  }
+  const { data, error } = resultado;
   if (error) {
     console.warn('Não li os locais do Supabase:', error.message);
     return [];
   }
-  return data as LocalComercial[];
+  return (data as DadosLocalPublico[]).map((local) => ({
+    ...local,
+    isFeatured: Boolean(local.em_destaque),
+    featuredRank: local.ordem_destaque == null ? null : Number(local.ordem_destaque),
+    featuredLabel: local.rotulo_destaque ?? undefined,
+  }));
 }
 
 export async function listarEventos(cidade: string): Promise<EventoLocal[]> {
   if (!SUPABASE_ATIVO) return [];
   const { data, error } = await clientePublico()
     .from('eventos')
-    .select('id,bairro,nome,descricao,inicio,fim,endereco,lat,lon,oficial')
+    .select('id,bairro,nome,categoria,descricao,inicio,fim,endereco,lat,lon,oficial')
     .eq('cidade', cidade)
     .eq('status', 'aprovado')
     .gte('inicio', new Date().toISOString())

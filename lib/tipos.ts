@@ -38,6 +38,9 @@ export interface Foto { arquivo: string; legenda: string; credito: string; }
 export interface Ponto {
   id: string; nome: string; bairro: string; categoria: string; tags: string[];
   lat: number; lon: number; horario?: string; descricao: string;
+  isFeatured?: boolean;
+  featuredRank?: number | null;
+  featuredLabel?: string;
   exemplo?: boolean; // dado fictício, para mostrar o formato
   oficial?: boolean;
   fonte?: string;
@@ -48,6 +51,7 @@ export interface ItemBusca { titulo: string; detalhe: string; href: string; text
 
 export interface LocalComercial {
   id: number;
+  tipo: 'comercio' | 'servico_publico';
   bairro: string;
   nome: string;
   categoria: string;
@@ -62,12 +66,16 @@ export interface LocalComercial {
   dias: number[];
   aberto_24h: boolean;
   oficial: boolean;
+  isFeatured: boolean;
+  featuredRank: number | null;
+  featuredLabel?: string;
 }
 
 export interface EventoLocal {
   id: number;
   bairro: string;
   nome: string;
+  categoria: string;
   descricao: string;
   inicio: string;
   fim?: string;
@@ -103,4 +111,7 @@ export interface NormalizedCompany {
   instagram?: string;
   palavrasChave?: string[];
   isFeatured: boolean;
+  featuredRank?: number | null;
+  featuredLabel?: string;
+  zona?: import('./zonesConfig').ZoneId;
 }

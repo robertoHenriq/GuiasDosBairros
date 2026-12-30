@@ -58,7 +58,8 @@ export default async function PaginaCidade({ params }: Props) {
           <span className="secao-etiqueta">Para sair de casa</span>
           <h2>Vale a visita</h2>
           <Destaques cidade={cidade.slug}
-            pontos={pontosReais.map(({ id, bairro, nome, categoria, descricao }) => ({ id, bairro, nome, categoria, descricao }))} />
+            pontos={pontosReais.map(({ id, bairro, nome, categoria, descricao, isFeatured, featuredRank, featuredLabel }) =>
+              ({ id, bairro, nome, categoria, descricao, isFeatured, featuredRank, featuredLabel }))} />
         </div>
       )}
     </section>

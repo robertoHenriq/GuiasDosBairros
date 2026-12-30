@@ -1,6 +1,7 @@
 /** Junta os cadastros do guia (oficiais e pagos) com o que vem das APIs. */
 import { normalizar } from '../lib/texto.ts';
 import type { NormalizedCompany } from '../lib/tipos';
+import { compararDestaques } from '../lib/destaques';
 
 const GENERICAS = /\b(farmacia|drogaria|restaurante|supermercado|mercadinho|mercado|oficina|lanchonete|de|da|do|e)\b/g;
 const chave = (nome: string) => normalizar(nome).replace(GENERICAS, ' ').replace(/[^a-z0-9]+/g, '');
@@ -18,7 +19,7 @@ export function mesmaEmpresa(a: NormalizedCompany, b: NormalizedCompany) {
 }
 
 export const ordenar = (lista: NormalizedCompany[]) => lista.sort((a, b) =>
-  Number(b.isFeatured) - Number(a.isFeatured)
+  compararDestaques(a, b)
   || Number(b.fonte === 'guia') - Number(a.fonte === 'guia')
   || a.nome.localeCompare(b.nome, 'pt'));
 

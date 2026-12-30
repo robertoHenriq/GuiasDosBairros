@@ -9,6 +9,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ColecaoBairros, ColecaoMapa, GeometriaArea } from '@/lib/tipos';
+import { configurarZona, zonaDoBairro } from '@/lib/zonesConfig';
 import { useGuia } from './guia/ContextoGuia';
 import { registrarIcones, SEM_MARCAS, colecaoDeMarcas, conteudoDoBalao, type Marca } from './marcasMapa';
 
@@ -52,9 +53,9 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   const [erroMapa, setErroMapa] = useState('');
   const router = useRouter();
   const selecionado = useSelectedLayoutSegment() ?? '';
-  const { pontos, empresas, selecionados } = useGuia();
+  const { pontos, empresas, selecionados, zonaSelecionada } = useGuia();
   const filtrandoRef = useRef(false);
-  filtrandoRef.current = selecionados.size > 0;
+  filtrandoRef.current = selecionados.size > 0 || zonaSelecionada !== null;
   const balaoRef = useRef<Popup | null>(null);
   const nomeEstado = estados.features.find((f) => f.properties.id === cidadeUf)?.properties.nome ?? cidadeUf;
 
@@ -343,8 +344,35 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
 
   // escolheu uma categoria olhando o Brasil ou o estado: aproxima da cidade
   useEffect(() => {
-    if (selecionados.size && !selecionado && nivelRef.current !== 'bairros') void focarCidade();
-  }, [selecionados, selecionado, focarCidade]);
+    if ((selecionados.size || zonaSelecionada) && !selecionado && nivelRef.current !== 'bairros') void focarCidade();
+  }, [selecionados, zonaSelecionada, selecionado, focarCidade]);
+
+  useEffect(() => {
+    if (!mapa || navegacao.nivel !== 'bairros') return;
+    const css = getComputedStyle(document.documentElement);
+    const cor = (nome: string) => css.getPropertyValue(nome).trim();
+    const zona = zonaSelecionada ? configurarZona(zonaSelecionada) : null;
+    const bairrosZona = zona
+      ? geo.features.filter((feature) => zonaDoBairro(feature.properties.slug, feature.properties.nome) === zona.id)
+        .map((feature) => feature.properties.slug)
+      : [];
+    const bairroAberto = geo.features.some((feature) => feature.properties.slug === selecionado) ? selecionado : '';
+    const membros = ['in', ['get', 'slug'], ['literal', bairrosZona]];
+    const corArea = ['case',
+      ['==', ['get', 'slug'], bairroAberto], cor('--selecao'),
+      ['boolean', ['feature-state', 'sobre'], false], cor('--terra-sobre'),
+      ...(zona && bairrosZona.length ? [membros, zona.cor] : []),
+      cor('--terra'),
+    ];
+    const corBorda = zona && bairrosZona.length
+      ? ['case', membros, zona.cor, cor('--cartao')]
+      : cor('--cartao');
+    mapa.setPaintProperty('areas', 'fill-color', corArea);
+    mapa.setPaintProperty('bordas', 'line-color', corBorda);
+    mapa.setPaintProperty('bordas', 'line-width', zona && bairrosZona.length
+      ? ['case', membros, 2, 1.2]
+      : 1.2);
+  }, [mapa, navegacao.nivel, zonaSelecionada, geo, selecionado]);
 
   /*
    * Sem filtro: só os lugares do bairro aberto.
@@ -354,12 +382,18 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     if (!mapa) return;
     const marcas: Marca[] = [];
     if (navegacao.nivel === 'bairros') {
-      const cabe = (item: { bairro: string; grupo: string }) => selecionados.size
-        ? selecionados.has(item.grupo) && (!selecionado || item.bairro === selecionado
-          || selecionado === 'locais' || selecionado === 'eventos')
-        : item.bairro === selecionado;
+      const temFiltro = selecionados.size > 0 || zonaSelecionada !== null;
+      const cabe = (item: { bairro: string; grupo: string; zona?: string }) => {
+        const zona = 'zona' in item ? item.zona : zonaDoBairro(item.bairro);
+        const bairroCompativel = !selecionado || item.bairro === selecionado
+          || selecionado === 'locais' || selecionado === 'eventos';
+        return (!selecionados.size || selecionados.has(item.grupo))
+          && (!zonaSelecionada || zona === zonaSelecionada)
+          && bairroCompativel
+          && (temFiltro || item.bairro === selecionado);
+      };
       for (const p of pontos) if (cabe(p)) marcas.push({ ...p, tipo: 'lugar' });
-      if (selecionados.size) {
+      if (temFiltro) {
         for (const e of empresas) {
           if (cabe(e)) marcas.push({ id: e.id, bairro: e.bairro, nome: e.nome, lat: e.lat, lon: e.lon,
             categoria: e.categoria, grupo: e.grupo, tipo: 'empresa' });
@@ -370,7 +404,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     (mapa.getSource('marcas') as GeoJSONSource).setData(colecaoDeMarcas(marcas));
     // para leitores de tela e testes: quantos endereços estão desenhados
     caixa.current!.dataset.marcas = String(marcas.length);
-  }, [mapa, navegacao.nivel, selecionado, selecionados, pontos, empresas]);
+  }, [mapa, navegacao.nivel, selecionado, selecionados, zonaSelecionada, pontos, empresas]);
 
   function mostrarBrasil() {
     const atual = mapaRef.current;

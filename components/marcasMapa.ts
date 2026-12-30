@@ -12,7 +12,7 @@ export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
   const css = getComputedStyle(elemento);
   const cor = (nome: string, reserva: string) => css.getPropertyValue(nome).trim() || reserva;
   const escuro = cor('--texto', '#181612'), claro = cor('--fundo', '#f8f7f4');
-  const destaque = cor('--destaque', '#a8431f'), sobreDestaque = cor('--sobre-principal', '#fbf7f2');
+  const destaque = cor('--principal', '#1b5fbf'), sobreDestaque = cor('--sobre-principal', '#f8fbff');
 
   for (const tipo of ['lugar', 'empresa'] as const) {
     for (const grupo of GRUPOS) {

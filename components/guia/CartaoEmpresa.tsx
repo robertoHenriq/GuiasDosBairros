@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { miniMapa } from '@/lib/mini-mapa';
+import { configurarZona } from '@/lib/zonesConfig';
 import type { NormalizedCompany, GeometriaArea } from '@/lib/tipos';
 import FotoEmpresa from './FotoEmpresa';
 import { IconeInstagram, IconeRota, IconeSite } from './Icones';
@@ -14,17 +15,25 @@ export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
   const externo = { target: '_blank', rel: 'noopener noreferrer' };
   // conteúdo do Google não pode aparecer sobre um desenho de mapa que não seja dele
   const mapa = useMemo(() => area && e.fonte !== 'google' ? miniMapa(area, e.lon, e.lat) : undefined, [area, e]);
+  const zona = e.zona ? configurarZona(e.zona) : null;
 
   return (
-    <li className={e.isFeatured ? 'cartao-empresa destaque' : 'cartao-empresa'}>
+    <li className={e.isFeatured ? 'cartao-empresa destaque' : 'cartao-empresa'}
+      style={zona ? { '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as CSSProperties : undefined}>
       <div className="empresa-foto">
         <FotoEmpresa empresa={e} />
-        {e.isFeatured && <span className="empresa-selo">Destaque</span>}
+        {e.isFeatured && <span className="empresa-selo">
+          ★ {e.featuredLabel || 'Destaque'}{e.featuredRank ? ` #${e.featuredRank}` : ''}
+        </span>}
       </div>
 
       <div className="empresa-corpo">
         <div className="empresa-etiquetas">
           <span className="cartao-categoria">{e.categoria}</span>
+          {zona && <span className="badge-zona"
+            style={{ '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as CSSProperties}>
+            {zona.nome}
+          </span>}
           {e.nota !== undefined && <span className="empresa-nota">★ {e.nota.toFixed(1)}{e.avaliacoes ? ` (${e.avaliacoes})` : ''}</span>}
         </div>
         <h3>{e.nome}</h3>

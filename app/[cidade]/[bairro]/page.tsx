@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import Filtravel, { AvisoFiltro } from '@/components/guia/Filtravel';
 import { lerConteudo, lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
+import { ordenarDestaques } from '@/lib/destaques';
+import { configurarZona, zonaDoBairro } from '@/lib/zonesConfig';
 
 type Props = { params: Promise<{ cidade: string; bairro: string }> };
 
@@ -40,7 +42,9 @@ export default async function PaginaBairro({ params }: Props) {
   const [conteudo, todos] = await Promise.all([
     lerConteudo(cidade.slug, bairro.slug), lerPontos(cidade.slug),
   ]);
-  const pontos = todos.filter((p) => p.bairro === bairro.slug);
+  const pontos = ordenarDestaques(todos.filter((p) => p.bairro === bairro.slug));
+  const zonaId = zonaDoBairro(bairro.slug, bairro.nome);
+  const zona = zonaId ? configurarZona(zonaId) : null;
   const rota = (destino: string) =>
     'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino);
   const foto = (arquivo: string) => `/fotos/${cidade.slug}/${arquivo}`;
@@ -54,6 +58,10 @@ export default async function PaginaBairro({ params }: Props) {
           <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
         )}
         <div>
+          {zona && <span className="badge-zona"
+            style={{ '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as React.CSSProperties}>
+            {zona.nome}
+          </span>}
           {conteudo.zona && <span className="bairro-zona">{conteudo.zona}</span>}
           <h1>{bairro.nome}</h1>
         </div>
@@ -88,10 +96,15 @@ export default async function PaginaBairro({ params }: Props) {
 
       <h2>Lugares para conhecer</h2>
       {!pontos.length && <p>Ainda não cadastramos lugares neste bairro.</p>}
-      <AvisoFiltro categorias={pontos.map((p) => p.categoria)} />
+      <AvisoFiltro categorias={pontos.map((p) => p.categoria)} zonas={pontos.map(() => zonaId)} />
       {pontos.map((p) => (
-        <Filtravel como="section" categoria={p.categoria} key={p.id} id={p.id} className="ponto">
+        <Filtravel como="section" categoria={p.categoria} zonaBairro={zonaId}
+          key={p.id} id={p.id} className={`ponto${p.isFeatured ? ' ponto-em-destaque' : ''}`}
+          style={p.isFeatured && zona ? { '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as React.CSSProperties : undefined}>
           <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}
+            {p.isFeatured && <span className="selo-destaque">
+              ★ {p.featuredLabel || 'Destaque'}{p.featuredRank ? ` #${p.featuredRank}` : ''}
+            </span>}
             {p.oficial && <span className="selo oficial">✓ Oficial</span>}</h3>
           <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
           <p>{p.descricao}</p>

@@ -24,7 +24,10 @@ export const lerParceiros = cache(async (cidade: string): Promise<NormalizedComp
     id: `guia-${l.id}`, fonte: l.origem === 'importado' && !pagos.has(l.id) ? 'importado' : 'guia',
     placeId: l.place_id ?? undefined, facebook: linkSeguro(l.facebook),
     nota: l.nota == null ? undefined : Number(l.nota), avaliacoes: l.total_avaliacoes ?? undefined, nome: l.nome, categoria: l.categoria, descricao: l.descricao,
-    bairro: l.bairro, endereco: l.endereco, lat: l.lat, lon: l.lon, isFeatured: pagos.has(l.id),
+    bairro: l.bairro, endereco: l.endereco, lat: l.lat, lon: l.lon,
+    isFeatured: Boolean(l.em_destaque) || pagos.has(l.id),
+    featuredRank: l.ordem_destaque == null ? null : Number(l.ordem_destaque),
+    featuredLabel: l.rotulo_destaque ?? undefined,
     imagem: linkSeguro(l.imagem), site: linkSeguro(l.site), instagram: linkSeguro(l.instagram),
     telefone: l.telefone ?? undefined,
     horario: l.aberto_24h ? 'Aberto 24 horas'

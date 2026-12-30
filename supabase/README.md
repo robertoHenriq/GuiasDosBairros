@@ -16,6 +16,20 @@ Para publicar uma empresa de teste, no SQL Editor:
     values ('joao-pessoa', 'tambau', 'Nome da empresa', 'Farmácia', 'Rua e número',
             -7.1150, -34.8231, 'https://exemplo.com.br', 'aprovado');
 
-O selo de destaque vem de `locais_planos` (plano `destaque` ou `premium` ativo).
+O selo também pode ser controlado no painel (`em_destaque`, `ordem_destaque` e
+`rotulo_destaque`). Planos `destaque` e `premium` ativos continuam em destaque.
 
 De onde vêm as demais empresas: veja `docs/EMPRESAS.md`.
+
+## Eventos e categorias editáveis
+
+Depois das migrações 001–007, execute `migrations/008_painel_eventos_categorias.sql`.
+A migração adiciona categoria aos eventos, cria categorias separadas por cidade e tipo de
+conteúdo, importa os nomes que já existem e permite renomeá-los em uma operação protegida
+que também atualiza os registros relacionados. O painel oferece páginas para eventos, locais
+e categorias em `/painel`.
+
+Depois da 008, execute `migrations/009_zonas_destaques.sql` para habilitar o controle de
+destaques, selos e posição no ranking de locais e pontos turísticos. As cores e zonas geográficas
+dos bairros de João Pessoa são derivadas dos nomes/aliases em `lib/zonesConfig.ts`; não criam
+registros no banco.
