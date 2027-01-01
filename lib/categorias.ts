@@ -1,4 +1,5 @@
 export const CATEGORIAS = [
+  'Restaurante',
   'Praia',
   'Praça',
   'Igreja',
