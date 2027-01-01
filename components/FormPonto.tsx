@@ -22,6 +22,7 @@ export default function FormPonto({ acao, botao, inicial, categorias }: Props) {
     // a key recria os campos com o que voltou do servidor
     <form action={enviar} key={JSON.stringify(v ?? null)}>
       {estado.erro && <p role="alert">{estado.erro}</p>}
+      {estado.aviso && <p className="mensagem-painel aviso" role="status">{estado.aviso}</p>}
       {estado.ok && <p role="status">Ponto salvo.</p>}
       <label>Nome<input name="nome" required minLength={2} maxLength={120} defaultValue={v?.nome} /></label>
       <label>Categoria

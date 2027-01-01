@@ -158,6 +158,17 @@ figcaption { color: var(--suave); font-size: 12px; }
 .cartao-local, .cartao-evento { border-bottom: 1px solid var(--borda); padding: 18px 0; }
 .cartao-local.em-destaque { border: 1px solid var(--zona-cor, var(--destaque)); border-radius: var(--raio); box-shadow: 0 4px 18px #18161212; padding: 16px; }
 .selo-destaque { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--zona-cor, var(--destaque)); border-radius: 99px; background: var(--zona-cor, var(--destaque)); padding: 2px 8px; color: var(--zona-texto, #451a03); font-size: 11px; font-weight: 800; }
+
+.comercios-bairro { margin: 34px 0; border-top: 1px solid var(--texto); padding-top: 20px; }
+.grade-comercios { display: grid; gap: 14px; }
+.comercio-bairro { display: grid; overflow: hidden; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--cartao); }
+.comercio-bairro.comercio-destaque { border: 2px solid var(--destaque); box-shadow: 0 8px 24px #14243f12; }
+.comercio-bairro img { width: 100%; height: 180px; border-bottom: 1px solid var(--borda); object-fit: cover; }
+.comercio-bairro-corpo { display: grid; gap: 8px; padding: 14px; }
+.comercio-bairro-corpo h3 { margin: 0; }
+.comercio-bairro-corpo p { margin: 0; color: var(--suave); }
+.comercio-bairro-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.comercio-bairro-acoes a { border: 1px solid var(--borda); border-radius: 99px; padding: 5px 10px; text-decoration: none; }
 .cartao-local h2, .cartao-evento h2 { margin: 4px 0; font-size: 20px; }
 .cartao-local p, .cartao-evento p { margin: 4px 0; color: var(--suave); }
 address { margin: 8px 0; color: var(--suave); font-size: 13px; font-style: normal; }
@@ -268,6 +279,22 @@ summary { cursor: pointer; padding: 4px 0; }
 .form-categoria-editar .mensagem-painel { grid-column: 1 / -1; margin: 0; }
 .botao-excluir-categoria { flex: 0 0 auto; }
 .categoria-reservada { color: var(--suave); font-size: 12px; }
+
+.pagina-anuncie { max-width: 1080px; }
+.anuncie-hero { max-width: 760px; padding: 48px 0 28px; }
+.anuncie-hero h1 { font-size: clamp(38px, 6vw, 64px); }
+.anuncie-hero p { max-width: 58ch; color: var(--suave); font-size: 18px; }
+.planos-anuncie { display: grid; gap: 14px; }
+.plano { position: relative; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--cartao); padding: 22px; }
+.plano.destacado { border: 2px solid var(--destaque); box-shadow: 0 10px 30px #14243f16; }
+.plano-selo { position: absolute; right: 12px; top: 12px; border-radius: 99px; background: var(--destaque); padding: 3px 8px; color: #14243f; font-size: 11px; font-weight: 800; }
+.plano-preco { display: block; margin: 12px 0; color: var(--principal); font: 800 28px/1.2 var(--titulo); }
+.plano ul { display: grid; gap: 7px; margin: 18px 0; padding: 0; list: none; list-style: none; }
+.plano li { color: var(--suave); }
+.contato-anuncie { display: grid; gap: 24px; margin-top: 48px; border-top: 1px solid var(--texto); padding-top: 28px; }
+.form-anuncie { display: grid; gap: 12px; }
+.form-anuncie label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+.form-anuncie small { color: var(--suave); }
 .form-categoria-nova { display: grid; gap: 8px; max-width: 560px; border-top: 1px dashed var(--borda); margin-top: 14px; padding-top: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
@@ -279,6 +306,9 @@ summary { cursor: pointer; padding: 4px 0; }
 /* telas largas: fica no fim para vencer as regras base */
 @media (min-width: 800px) {
   .grade { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 36px; }
+  .grade-comercios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planos-anuncie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contato-anuncie { grid-template-columns: minmax(0, .8fr) minmax(320px, 1fr); }
   .mapa-caixa { height: 76vh; }
   aside { max-height: 76vh; overflow: auto; padding-right: 10px; }
   .mapa-instrucao { bottom: 10px; }

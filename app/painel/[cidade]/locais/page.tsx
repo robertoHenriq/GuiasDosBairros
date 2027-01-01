@@ -50,6 +50,7 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
     descricao: '', endereco: '', telefone: '', whatsapp: '', coordenadas: '', horario: '',
     site: '', instagram: '', imagem: '', status: 'pendente', emDestaque: 'false',
     posicaoDestaque: '', rotuloDestaque: '',
+    plano: 'basico', ativo: 'true',
   };
   const destaques = [...(comDestaque.data ?? [])]
     .sort((a, b) => (a.ordem_destaque ?? Number.POSITIVE_INFINITY) - (b.ordem_destaque ?? Number.POSITIVE_INFINITY)
@@ -143,6 +144,7 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
             status: local.status, emDestaque: local.em_destaque ? 'true' : 'false',
             posicaoDestaque: local.ordem_destaque?.toString() ?? '',
             rotuloDestaque: local.rotulo_destaque ?? '',
+            plano: 'basico', ativo: 'true',
           };
           const bairroNome = bairros.find((bairro) => bairro.slug === local.bairro)?.nome ?? local.bairro;
           return (

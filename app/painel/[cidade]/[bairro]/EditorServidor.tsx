@@ -44,9 +44,36 @@ export default async function Editar({ params, searchParams }: Props) {
       {estado === 'erro' && <p role="alert">Não foi possível salvar. Confira os tamanhos e tente de novo.</p>}
       <form action={salvar.bind(null, cidade, slug)} key={versoes?.[0]?.id}>
         <label>Descrição curta<textarea name="descricao" rows={3} maxLength={1000} defaultValue={atual.descricao} /></label>
-        <label>História<textarea name="historia" rows={10} maxLength={20000} defaultValue={atual.historia} /></label>
+        <fieldset className="grupo-form">
+          <legend>História completa do bairro</legend>
+          <small>Conte a origem, marcos históricos e mudanças da região em até 20.000 caracteres.</small>
+          <label>Texto da história<textarea name="historia" rows={12} maxLength={20000} defaultValue={atual.historia} /></label>
+        </fieldset>
         <label>Curiosidades (uma por linha)<textarea name="curiosidades" rows={4} defaultValue={atual.curiosidades?.join('\n')} /></label>
         <label>Zona<input name="zona" maxLength={40} defaultValue={atual.zona} /></label>
+        <fieldset className="grupo-form">
+          <legend>Bandeira e galeria de fotos</legend>
+          <input type="hidden" name="bandeira_atual" value={atual.bandeira ?? ''} />
+          <input type="hidden" name="fotos_existentes" value={JSON.stringify(atual.fotos ?? [])} />
+          {atual.bandeira && <p><strong>Bandeira atual:</strong> {atual.bandeira}</p>}
+          <label>Bandeira do bairro (JPG, PNG ou WebP, até 5 MB)
+            <input type="file" name="bandeira_upload" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          {[0, 1, 2].map((i) => (
+            <div className="campos-painel" key={i}>
+              <label>Nova foto {i + 1}
+                <input type="file" name={`foto_${i}`} accept="image/jpeg,image/png,image/webp" />
+              </label>
+              <label>Legenda da foto
+                <input name={`foto_legenda_${i}`} maxLength={300} />
+              </label>
+              <label>Crédito/fonte
+                <input name={`foto_credito_${i}`} maxLength={300} />
+              </label>
+            </div>
+          ))}
+          {atual.fotos?.length ? <p><strong>Galeria atual:</strong> {atual.fotos.map((foto) => foto.arquivo).join(', ')}</p> : null}
+        </fieldset>
         <button>Salvar e publicar</button>
       </form>
 

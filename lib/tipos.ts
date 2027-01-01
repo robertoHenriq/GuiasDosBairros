@@ -69,6 +69,12 @@ export interface LocalComercial {
   isFeatured: boolean;
   featuredRank: number | null;
   featuredLabel?: string;
+  destaque?: boolean;
+  plano?: 'basico' | 'destaque' | 'premium';
+  ativo?: boolean;
+  foto?: string;
+  instagram?: string;
+  site?: string;
 }
 
 export interface EventoLocal {
@@ -113,5 +119,9 @@ export interface NormalizedCompany {
   isFeatured: boolean;
   featuredRank?: number | null;
   featuredLabel?: string;
+  destaque?: boolean;
+  plano?: 'basico' | 'destaque' | 'premium';
+  ativo?: boolean;
+  foto?: string;
   zona?: import('./zonesConfig').ZoneId;
 }

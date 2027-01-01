@@ -2,13 +2,41 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { listarBairros } from '@/lib/bairros';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { lerGeometrias, listarBairros } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
 import { exigirLogin } from '@/lib/supabase/editor';
 import { clienteServidor } from '@/lib/supabase/servidor';
 
 const texto = (v: unknown) => String(v ?? '').trim() || null;
 const COORDENADAS = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/;
+const dentroDoAnel = ([lon, lat]: [number, number], anel: [number, number][]) =>
+  anel.reduce((dentro, [x1, y1], i) => {
+    const [x2, y2] = anel.at(i - 1) ?? anel[0];
+    return (y1 > lat) !== (y2 > lat)
+      && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1
+      ? !dentro : dentro;
+  }, false);
+const pontoNoBairro = (geometria: { type: 'Polygon'; coordinates: [number, number][][] }
+  | { type: 'MultiPolygon'; coordinates: [number, number][][][] }, ponto: [number, number]) =>
+  (geometria.type === 'Polygon' ? [geometria.coordinates] : geometria.coordinates)
+    .some(([fora, ...furos]) => dentroDoAnel(ponto, fora) && !furos.some((furo) => dentroDoAnel(ponto, furo)));
+const extensoesImagem: Record<string, string> = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp',
+};
+
+async function salvarUpload(cidade: string, arquivo: FormDataEntryValue | null, prefixo: string) {
+  if (!(arquivo instanceof File) || arquivo.size === 0) return null;
+  const extensao = extensoesImagem[arquivo.type];
+  if (!extensao) throw new Error('Use uma imagem JPG, PNG ou WebP.');
+  if (arquivo.size > 5 * 1024 * 1024) throw new Error('A imagem deve ter no máximo 5 MB.');
+  const nome = `${prefixo}-${Date.now()}-${crypto.randomUUID()}.${extensao}`;
+  const destino = path.join(process.cwd(), 'public', 'fotos', cidade);
+  await mkdir(destino, { recursive: true });
+  await writeFile(path.join(destino, nome), Buffer.from(await arquivo.arrayBuffer()));
+  return nome;
+}
 
 async function gravar(cidade: string, slug: string, dados: Record<string, unknown>) {
   const { supabase, pode } = await exigirLogin();
@@ -25,11 +53,33 @@ async function gravar(cidade: string, slug: string, dados: Record<string, unknow
 }
 
 export async function salvar(cidade: string, slug: string, form: FormData) {
+  let uploadBandeira: string | null = null;
+  const uploads: { arquivo: string; legenda: string; credito: string }[] = [];
+  try {
+    uploadBandeira = await salvarUpload(cidade, form.get('bandeira_upload'), `bandeira-${slug}`);
+    for (let i = 0; i < 6; i++) {
+      const arquivo = await salvarUpload(cidade, form.get(`foto_${i}`), `galeria-${slug}`);
+      if (!arquivo) continue;
+      uploads.push({
+        arquivo,
+        legenda: String(form.get(`foto_legenda_${i}`) ?? '').trim().slice(0, 300),
+        credito: String(form.get(`foto_credito_${i}`) ?? '').trim().slice(0, 300),
+      });
+    }
+  } catch (erro) {
+    console.error('Não foi possível processar imagens do bairro:', erro);
+    redirect(`/painel/${encodeURIComponent(cidade)}/${encodeURIComponent(slug)}?estado=erro-imagem`);
+  }
+  let fotosExistentes: { arquivo: string; legenda: string; credito: string }[] = [];
+  try { fotosExistentes = JSON.parse(String(form.get('fotos_existentes') ?? '[]')); }
+  catch { fotosExistentes = []; }
   await gravar(cidade, slug, {
     descricao: texto(form.get('descricao')),
     historia: texto(form.get('historia')),
     zona: texto(form.get('zona')),
     curiosidades: String(form.get('curiosidades') ?? '').split('\n').map((l) => l.trim()).filter(Boolean),
+    bandeira: uploadBandeira ?? texto(form.get('bandeira_atual')),
+    fotos: [...fotosExistentes, ...uploads],
   });
 }
 
@@ -38,14 +88,14 @@ export async function restaurar(cidade: string, slug: string, id: number) {
   const { data } = await supabase.from('historico_conteudo')
     .select('dados').eq('id', id).eq('cidade', cidade).eq('slug', slug).single();
   if (!data) redirect('/painel');
-  const { descricao, historia, curiosidades, zona } = data.dados;
-  await gravar(cidade, slug, { descricao, historia, curiosidades, zona });
+  const { descricao, historia, curiosidades, zona, bandeira, fotos } = data.dados;
+  await gravar(cidade, slug, { descricao, historia, curiosidades, zona, bandeira, fotos });
 }
 
 export type ValoresPonto = Record<
   'nome' | 'categoria' | 'tags' | 'coordenadas' | 'horario' | 'descricao'
   | 'emDestaque' | 'posicaoDestaque' | 'rotuloDestaque', string>;
-export interface EstadoPonto { erro?: string; ok?: boolean; valores?: ValoresPonto; }
+export interface EstadoPonto { erro?: string; aviso?: string; ok?: boolean; valores?: ValoresPonto; }
 
 export async function salvarPonto(
   cidade: string, slug: string, id: number | null, _anterior: EstadoPonto, form: FormData,
@@ -78,6 +128,12 @@ export async function salvarPonto(
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     return falha('Coordenadas fora dos limites geográficos. Confira o local.');
   }
+  let avisoPoligono: string | undefined;
+  const geo = await lerGeometrias(cidade);
+  const bairroGeo = geo.features.find((feature) => feature.properties.slug === slug)?.geometry;
+  if (bairroGeo && !pontoNoBairro(bairroGeo, [lon, lat])) {
+    avisoPoligono = 'A localização está fora do contorno aproximado deste bairro. Confira o ponto no mapa.';
+  }
 
   const dados = {
     cidade, bairro: slug, nome: valores.nome, categoria: valores.categoria, lat, lon,
@@ -96,7 +152,7 @@ export async function salvarPonto(
   }
   revalidatePath('/[cidade]', 'layout');
   revalidatePath(`/painel/${cidade}/${slug}`);
-  return { ok: true, valores: id === null ? undefined : valores };
+  return { ok: true, aviso: avisoPoligono, valores: id === null ? undefined : valores };
 }
 
 export async function excluirPonto(cidade: string, slug: string, id: number) {
@@ -167,7 +223,7 @@ export async function excluirCategoria(
 export type ValoresLocal = Record<
   'nome' | 'tipo' | 'bairro' | 'categoria' | 'descricao' | 'endereco' | 'telefone' | 'whatsapp'
   | 'coordenadas' | 'horario' | 'site' | 'instagram' | 'imagem' | 'status' | 'emDestaque'
-  | 'posicaoDestaque' | 'rotuloDestaque', string>;
+  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo', string>;
 export interface EstadoLocal { erro?: string; ok?: boolean; valores?: ValoresLocal; }
 
 export async function salvarLocal(
@@ -182,12 +238,14 @@ export async function salvarLocal(
     site: campo('site'), instagram: campo('instagram'), imagem: campo('imagem'), status: campo('status'),
     emDestaque: form.get('em_destaque') === 'on' ? 'true' : 'false',
     posicaoDestaque: campo('ordem_destaque'), rotuloDestaque: campo('rotulo_destaque'),
+    plano: campo('plano'), ativo: form.get('ativo') === 'on' ? 'true' : 'false',
   };
   const falha = (erro: string) => ({ erro, valores });
   if (!buscarCidade(cidade) || !pode(cidade)) return falha('Sem permissão para esta cidade.');
   if (id !== null && (!Number.isSafeInteger(id) || id < 1)) return falha('Local inválido.');
   if (valores.nome.length < 2 || valores.nome.length > 120) return falha('O nome deve ter de 2 a 120 caracteres.');
   if (!['comercio', 'servico_publico'].includes(valores.tipo)) return falha('Escolha o tipo de local.');
+  if (!['basico', 'destaque', 'premium'].includes(valores.plano)) valores.plano = 'basico';
   if (valores.categoria.length < 1 || valores.categoria.length > 40) return falha('Escolha uma categoria cadastrada.');
   if (valores.descricao.length > 2000) return falha('A descrição pode ter até 2.000 caracteres.');
   if (valores.endereco.length < 5 || valores.endereco.length > 200) return falha('Informe um endereço de 5 a 200 caracteres.');
@@ -228,6 +286,9 @@ export async function salvarLocal(
     descricao: valores.descricao, endereco: valores.endereco, telefone: valores.telefone || null,
     whatsapp: whatsapp || null, lat, lon, horario_texto: valores.horario || null,
     site, instagram, imagem, status: valores.status,
+    ativo: valores.ativo !== 'false',
+    plano: valores.plano || 'basico',
+    foto: imagem,
     em_destaque: valores.emDestaque === 'true',
     ordem_destaque: ordemDestaque,
     rotulo_destaque: valores.emDestaque === 'true' && valores.rotuloDestaque ? valores.rotuloDestaque : null,

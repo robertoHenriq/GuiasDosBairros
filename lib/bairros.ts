@@ -17,10 +17,17 @@ const lerTodoConteudo = cache(async (cidade: string) => {
   const tudo = await ler<Record<string, ConteudoBairro>>(cidade, 'conteudo.json');
   if (!SUPABASE_ATIVO) return tudo;
 
-  const { data, error } = await clientePublico()
+  let consulta: any = await clientePublico()
     .from('conteudo_bairro')
-    .select('slug, descricao, historia, curiosidades, zona, oficial')
+    .select('slug, descricao, historia, curiosidades, zona, oficial, bandeira, fotos')
     .eq('cidade', cidade);
+  if (consulta.error && ['42703', 'PGRST204'].includes(consulta.error.code ?? '')) {
+    consulta = await clientePublico()
+      .from('conteudo_bairro')
+      .select('slug, descricao, historia, curiosidades, zona, oficial')
+      .eq('cidade', cidade);
+  }
+  const { data, error } = consulta;
   if (error) console.warn('Supabase indisponível, usando só os arquivos:', error.message);
 
   for (const r of data ?? []) {
@@ -31,6 +38,8 @@ const lerTodoConteudo = cache(async (cidade: string) => {
       curiosidades: r.curiosidades?.length ? r.curiosidades : undefined,
       zona: r.zona || undefined,
       oficial: r.oficial,
+      bandeira: r.bandeira || undefined,
+      fotos: Array.isArray(r.fotos) ? r.fotos : undefined,
     };
   }
   return tudo;

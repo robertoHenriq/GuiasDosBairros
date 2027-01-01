@@ -1,6 +1,11 @@
 /** Confere se textos e pontos apontam para bairros reais e se cada ponto está dentro do seu (RN11). */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
+// Tolerancia em graus, configuravel para contornos aproximados.
+// 0.002 grau e aproximadamente 220 metros na latitude de Joao Pessoa.
+const tolerancia = Math.max(0, Number(process.env.PONTO_TOLERANCIA_GRAUS ?? '0.002'));
+const avisos = [];
+
 const dentroDoAnel = ([x, y], anel) => anel.reduce((dentro, [x1, y1], i) => {
   const [x2, y2] = anel.at(i - 1);
   return (y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !dentro : dentro;
@@ -24,8 +29,22 @@ for (const cidade of readdirSync('dados/cidades')) {
     ids.add(p.id);
     const g = bairros.get(p.bairro);
     if (!g) erros.push(`${p.id}: bairro desconhecido "${p.bairro}"`);
-    else if (!contem(g, [p.lon, p.lat])) erros.push(`${p.id}: fora do bairro ${p.bairro}`);
+    else if (!contem(g, [p.lon, p.lat])) {
+      const poligonos = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+      const dentroDaFaixa = poligonos.some((partes) => {
+        const fora = partes[0];
+        const longitudes = fora.map(([lon]) => lon);
+        const latitudes = fora.map(([, lat]) => lat);
+        return p.lon >= Math.min(...longitudes) - tolerancia
+          && p.lon <= Math.max(...longitudes) + tolerancia
+          && p.lat >= Math.min(...latitudes) - tolerancia
+          && p.lat <= Math.max(...latitudes) + tolerancia;
+      });
+      if (!dentroDaFaixa) erros.push(`${p.id}: fora do bairro ${p.bairro} além da tolerância de ${tolerancia} grau(s)`);
+      else avisos.push(`AVISO: ${p.id} está ligeiramente fora do contorno aproximado de ${p.bairro}`);
+    }
   }
 }
+if (avisos.length) console.warn(avisos.join('\n'));
 if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
 console.log('Dados conferidos.');

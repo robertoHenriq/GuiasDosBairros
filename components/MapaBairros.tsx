@@ -285,6 +285,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         layout: {
           'icon-image': ['get', 'icone'], 'icon-allow-overlap': true,
           'icon-size': ['case',
+            ['==', ['get', 'destaque'], true], 1.55,
             ['boolean', ['get', 'selecionado'], false], 1.45,
             ['==', ['get', 'tipo'], 'evento'], 1.15,
             1,
@@ -448,7 +449,8 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
       if (temFiltro || todaCidade || Boolean(selecionado)) {
         for (const e of empresas) {
           if (cabe(e)) marcas.push({ id: e.id, mapId: `empresa-${e.id}`, bairro: e.bairro, nome: e.nome,
-            lat: e.lat, lon: e.lon, categoria: e.categoria, grupo: e.grupo, tipo: 'empresa' });
+            lat: e.lat, lon: e.lon, categoria: e.categoria, grupo: e.grupo, tipo: 'empresa',
+            destaque: e.isFeatured });
         }
       }
       for (const evento of eventos) {

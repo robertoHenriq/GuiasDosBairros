@@ -28,6 +28,10 @@ export const lerParceiros = cache(async (cidade: string): Promise<NormalizedComp
     isFeatured: Boolean(l.em_destaque) || pagos.has(l.id),
     featuredRank: l.ordem_destaque == null ? null : Number(l.ordem_destaque),
     featuredLabel: l.rotulo_destaque ?? undefined,
+    destaque: Boolean(l.em_destaque) || pagos.has(l.id),
+    plano: l.plano ?? (pagos.has(l.id) ? 'destaque' : 'basico'),
+    ativo: l.ativo !== false,
+    foto: linkSeguro(l.foto) ?? linkSeguro(l.imagem),
     imagem: linkSeguro(l.imagem), site: linkSeguro(l.site), instagram: linkSeguro(l.instagram),
     telefone: l.telefone ?? undefined,
     horario: l.aberto_24h ? 'Aberto 24 horas'

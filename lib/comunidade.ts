@@ -6,16 +6,21 @@ interface DadosLocalPublico extends LocalComercial {
   em_destaque?: boolean;
   ordem_destaque?: number | null;
   rotulo_destaque?: string | null;
+  ativo?: boolean;
+  plano?: 'basico' | 'destaque' | 'premium';
+  foto?: string;
+  imagem?: string;
+  instagram?: string;
+  site?: string;
 }
 
 export async function listarLocais(cidade: string): Promise<LocalComercial[]> {
   if (!SUPABASE_ATIVO) return [];
   const db = clientePublico();
   let resultado = await db.from('locais')
-    .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial,em_destaque,ordem_destaque,rotulo_destaque')
+    .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial,em_destaque,ordem_destaque,rotulo_destaque,imagem,site,instagram')
     .eq('cidade', cidade).eq('status', 'aprovado').order('nome');
   if (resultado.error && ['42703', 'PGRST204'].includes(resultado.error.code ?? '')) {
-    console.warn('Aplique a migração 009 para ativar os destaques dos locais:', resultado.error.message);
     const legado = await db.from('locais')
       .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial')
       .eq('cidade', cidade).eq('status', 'aprovado').order('nome');
@@ -25,6 +30,7 @@ export async function listarLocais(cidade: string): Promise<LocalComercial[]> {
     }
     return (legado.data as LocalComercial[]).map((local) => ({
       ...local, isFeatured: false, featuredRank: null, featuredLabel: undefined,
+      destaque: false, plano: 'basico', ativo: true,
     }));
   }
   const { data, error } = resultado;
@@ -37,6 +43,12 @@ export async function listarLocais(cidade: string): Promise<LocalComercial[]> {
     isFeatured: Boolean(local.em_destaque),
     featuredRank: local.ordem_destaque == null ? null : Number(local.ordem_destaque),
     featuredLabel: local.rotulo_destaque ?? undefined,
+    destaque: Boolean(local.em_destaque),
+    plano: local.plano ?? 'basico',
+    ativo: local.ativo !== false,
+    foto: local.foto ?? local.imagem,
+    instagram: local.instagram,
+    site: local.site,
   }));
 }
 

@@ -13,9 +13,21 @@ export const generateStaticParams = () => CIDADES.map((c) => ({ cidade: c.slug }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cidade = buscarCidade((await params).cidade);
+  const url = `${(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guiadosbairros.com').replace(/\/$/, '')}/${cidade?.slug ?? ''}`;
   return cidade ? {
-    title: `Bairros de ${cidade.nome}`,
-    description: `Mapa interativo dos bairros de ${cidade.nome} (${cidade.uf}).`,
+    title: `Bairros de João Pessoa: mapa, lugares e comércios`,
+    description: `Explore os bairros de João Pessoa com mapa, praias, praças, igrejas, pontos turísticos e comércios locais. Informações para moradores e visitantes.`,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website', locale: 'pt_BR', url,
+      title: 'Guia dos Bairros de João Pessoa',
+      description: 'Praias, bairros, lugares e comércios em João Pessoa.',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Guia dos Bairros de João Pessoa',
+      description: 'Mapa, pontos turísticos e comércios da capital paraibana.',
+    },
   } : {};
 }
 
@@ -30,6 +42,14 @@ export default async function PaginaCidade({ params }: Props) {
 
   return (
     <section className="pagina-cidade surgir">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'City',
+        name: cidade.nome,
+        containedInPlace: { '@type': 'AdministrativeArea', name: 'Paraíba' },
+        description: 'Guia local de bairros, praias, atrações, comércios e serviços de João Pessoa.',
+        url: `${(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guiadosbairros.com').replace(/\/$/, '')}/${cidade.slug}`,
+      }) }} />
       <header className="hero-cidade">
         <h1>{cidade.nome}, <em>bairro por bairro</em></h1>
         <p>Praças, igrejas, praias e o comércio de perto. Abra um bairro no mapa para ver o que tem nele.</p>

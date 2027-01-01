@@ -5,6 +5,7 @@ import { buscarGrupo, GRUPOS } from '@/lib/grupos';
 export interface Marca {
   id: string; mapId: string; bairro: string; nome: string; categoria: string; grupo: string;
   lat: number; lon: number; tipo: 'lugar' | 'empresa' | 'evento'; inicio?: string; selecionado?: boolean;
+  destaque?: boolean;
 }
 
 /** Lugares: círculo escuro. Empresas: quadrado amarelo. O desenho diz a categoria. */
@@ -12,7 +13,7 @@ export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
   const css = getComputedStyle(elemento);
   const cor = (nome: string, reserva: string) => css.getPropertyValue(nome).trim() || reserva;
   const escuro = cor('--texto', '#14243f'), claro = cor('--fundo', '#faf6ec');
-  const destaque = cor('--principal', '#1b5fbf'), sobreDestaque = cor('--sobre-principal', '#f8fbff');
+  const corPrincipal = cor('--principal', '#1b5fbf'), sobreDestaque = cor('--sobre-principal', '#f8fbff');
 
   for (const tipo of ['lugar', 'empresa'] as const) {
     for (const grupo of GRUPOS) {
@@ -22,7 +23,7 @@ export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
       c.beginPath();
       if (tipo === 'lugar') c.arc(28, 28, 25, 0, 2 * Math.PI);
       else c.rect(5, 5, 46, 46);
-      c.fillStyle = tipo === 'lugar' ? escuro : destaque;
+      c.fillStyle = tipo === 'lugar' ? escuro : corPrincipal;
       c.fill();
       c.lineWidth = 4;
       c.strokeStyle = claro;
@@ -36,6 +37,29 @@ export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
       mapa.addImage(`${tipo}-${grupo.id}`, c.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
     }
   }
+
+  const comercioDestaque = document.createElement('canvas');
+  comercioDestaque.width = comercioDestaque.height = 56;
+  const desenhoDestaque = comercioDestaque.getContext('2d')!;
+  desenhoDestaque.beginPath();
+  desenhoDestaque.arc(28, 28, 25, 0, 2 * Math.PI);
+  desenhoDestaque.fillStyle = '#f2a33a';
+  desenhoDestaque.fill();
+  desenhoDestaque.lineWidth = 5;
+  desenhoDestaque.strokeStyle = '#fffdf7';
+  desenhoDestaque.stroke();
+  desenhoDestaque.beginPath();
+  desenhoDestaque.moveTo(28, 14);
+  for (let ponta = 0; ponta < 10; ponta++) {
+    const raio = ponta % 2 === 0 ? 11 : 5;
+    const angulo = -Math.PI / 2 + ponta * Math.PI / 5;
+    if (ponta === 0) desenhoDestaque.moveTo(28 + Math.cos(angulo) * raio, 28 + Math.sin(angulo) * raio);
+    else desenhoDestaque.lineTo(28 + Math.cos(angulo) * raio, 28 + Math.sin(angulo) * raio);
+  }
+  desenhoDestaque.closePath();
+  desenhoDestaque.fillStyle = '#14243f';
+  desenhoDestaque.fill();
+  mapa.addImage('empresa-destaque', desenhoDestaque.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
 
   const evento = document.createElement('canvas');
   evento.width = evento.height = 56;
@@ -70,7 +94,7 @@ export const colecaoDeMarcas = (marcas: Marca[]): Colecao => ({
   type: 'FeatureCollection',
   features: marcas.map((m) => ({
     type: 'Feature',
-    properties: { ...m, icone: m.tipo === 'evento' ? 'evento' : `${m.tipo}-${m.grupo}` },
+    properties: { ...m, icone: m.tipo === 'evento' ? 'evento' : m.tipo === 'empresa' && m.destaque ? 'empresa-destaque' : `${m.tipo}-${m.grupo}` },
     geometry: { type: 'Point', coordinates: [m.lon, m.lat] },
   })),
 });

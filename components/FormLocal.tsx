@@ -109,6 +109,17 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
       </fieldset>
 
       <div className="campos-painel">
+        <label>Plano comercial
+          <select name="plano" defaultValue={valores.plano || 'basico'}>
+            <option value="basico">Básico</option>
+            <option value="destaque">Destaque</option>
+            <option value="premium">Premium</option>
+          </select>
+        </label>
+        <label className="controle-destaque-ativo">
+          <input type="checkbox" name="ativo" defaultChecked={valores.ativo !== 'false'} />
+          Comércio ativo no guia
+        </label>
         <label>Status da publicação
           <select name="status" required defaultValue={valores.status}>
             <option value="aprovado">Publicado</option>

@@ -37,3 +37,6 @@ registros no banco.
 Depois da 009, execute `migrations/010_excluir_categoria.sql` para habilitar a exclusão protegida
 de categorias. Registros vinculados são mantidos e reclassificados automaticamente como “Outro”;
 essa categoria padrão não pode ser excluída.
+
+Execute `migrations/011_guia_profissional.sql` para adicionar bandeiras/histórico visual ao
+conteúdo dos bairros e os campos `ativo`, `plano`, `foto`, `instagram` e `site` aos comércios.
