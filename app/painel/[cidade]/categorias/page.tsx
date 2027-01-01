@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import GerenciarCategorias from '@/components/GerenciarCategorias';
 import { buscarCidade } from '@/lib/cidades';
 import { exigirLogin } from '@/lib/supabase/editor';
-import { gerenciarCategoria, type CategoriaEntidade } from '../../acoes';
+import { excluirCategoria, gerenciarCategoria, type CategoriaEntidade } from '../../acoes';
 
 export const metadata = { title: 'Categorias do guia', robots: { index: false } };
 
@@ -36,6 +36,12 @@ export default async function CategoriasPage({ params }: Props) {
         <h1>Categorias de {configuracaoCidade.nome}</h1>
         <p>Crie opções reutilizáveis nos formulários e renomeie categorias existentes sem editar cada registro.</p>
       </header>
+      <nav className="atalhos-painel" aria-label="Gestão da cidade">
+        <Link href={`/painel/${cidade}`}>Bairros e zonas</Link>
+        <Link href={`/painel/${cidade}/locais`}>Estabelecimentos e locais</Link>
+        <Link href={`/painel/${cidade}/eventos`}>Eventos</Link>
+        <Link href={`/painel/${cidade}/locais#ranking`}>Destaques e ranking</Link>
+      </nav>
       {consulta.error && (
         <p className="mensagem-painel erro" role="alert">
           Não foi possível carregar as categorias. Execute a migração
@@ -45,6 +51,7 @@ export default async function CategoriasPage({ params }: Props) {
       {!consulta.error && <GerenciarCategorias
         entidades={entidades}
         acao={gerenciarCategoria.bind(null, cidade)}
+        acaoExcluir={excluirCategoria.bind(null, cidade)}
       />}
     </main>
   );

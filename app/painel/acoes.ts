@@ -101,11 +101,12 @@ export async function salvarPonto(
 
 export async function excluirPonto(cidade: string, slug: string, id: number) {
   const { supabase, pode } = await exigirLogin();
-  if (!pode(cidade)) redirect('/painel');
-  const { error } = await supabase.from('pontos').delete().eq('id', id).eq('cidade', cidade);
-  if (error) console.error(error.message);
+  if (!buscarCidade(cidade) || !pode(cidade)) redirect('/painel');
+  const { data, error } = await supabase.from('pontos').delete()
+    .eq('id', id).eq('cidade', cidade).eq('bairro', slug).select('id');
+  if (error || !data?.length) console.error('Não foi possível excluir o ponto:', error?.message ?? 'registro não encontrado');
   revalidatePath('/[cidade]', 'layout');
-  redirect(`/painel/${encodeURIComponent(cidade)}/${encodeURIComponent(slug)}?estado=${error ? 'erro' : 'salvo'}`);
+  redirect(`/painel/${encodeURIComponent(cidade)}/${encodeURIComponent(slug)}?estado=${error || !data?.length ? 'erro' : 'salvo'}`);
 }
 
 export type CategoriaEntidade = 'local' | 'ponto' | 'evento';
@@ -129,6 +130,33 @@ export async function gerenciarCategoria(
       : 'Não foi possível salvar. Confirme se a migração 008 está aplicada e tente novamente.' };
   }
   revalidatePath('/[cidade]', 'layout');
+  revalidatePath(`/empresas/${cidade}`);
+  revalidatePath(`/painel/${cidade}/categorias`);
+  revalidatePath(`/painel/${cidade}/locais`);
+  revalidatePath(`/painel/${cidade}/eventos`);
+  revalidatePath(`/painel/${cidade}`);
+  return { ok: true };
+}
+
+export async function excluirCategoria(
+  cidade: string, entidade: CategoriaEntidade, nome: string,
+): Promise<EstadoCategoria> {
+  const { supabase, pode } = await exigirLogin();
+  if (!buscarCidade(cidade) || !pode(cidade)) return { erro: 'Sem permissão para esta cidade.' };
+  if (!['local', 'ponto', 'evento'].includes(entidade)) return { erro: 'Tipo de categoria inválido.' };
+  if (!nome.trim() || nome.length > 40) return { erro: 'Categoria inválida.' };
+
+  const { error } = await supabase.rpc('excluir_categoria', {
+    p_cidade: cidade, p_entidade: entidade, p_nome: nome,
+  });
+  if (error) {
+    console.error('Não foi possível excluir categoria:', error.message);
+    return { erro: error.code === 'P0002' ? 'Esta categoria não existe mais.'
+      : error.code === '22023' ? 'A categoria "Outro" é reservada e não pode ser excluída.'
+        : 'Não foi possível excluir. Confirme se a migração 010 está aplicada e tente novamente.' };
+  }
+  revalidatePath('/[cidade]', 'layout');
+  revalidatePath(`/empresas/${cidade}`);
   revalidatePath(`/painel/${cidade}/categorias`);
   revalidatePath(`/painel/${cidade}/locais`);
   revalidatePath(`/painel/${cidade}/eventos`);
@@ -212,6 +240,7 @@ export async function salvarLocal(
     return falha('Não foi possível salvar. Confira os campos e suas permissões.');
   }
   revalidatePath('/[cidade]', 'layout');
+  revalidatePath(`/empresas/${cidade}`);
   revalidatePath(`/painel/${cidade}/locais`);
   return { ok: true, valores };
 }
@@ -236,6 +265,7 @@ export async function salvarOrdemDestaque(
     return { erro: 'Não foi possível atualizar a posição. Confira se o local continua em destaque.' };
   }
   revalidatePath('/[cidade]', 'layout');
+  revalidatePath(`/empresas/${cidade}`);
   revalidatePath(`/painel/${cidade}/locais`);
   return { ok: true, posicao: ordem };
 }
@@ -301,13 +331,29 @@ export async function salvarEvento(
 
 export async function excluirEvento(cidade: string, id: number) {
   const { supabase, pode } = await exigirLogin();
-  if (!buscarCidade(cidade) || !pode(cidade)) redirect('/painel');
-  const { error } = await supabase.from('eventos').delete().eq('cidade', cidade).eq('id', id);
-  if (error) console.error('Não foi possível excluir o evento:', error.message);
+  if (!buscarCidade(cidade) || !pode(cidade) || !Number.isSafeInteger(id) || id < 1) redirect('/painel');
+  const { data, error } = await supabase.from('eventos').delete()
+    .eq('cidade', cidade).eq('id', id).select('id');
+  if (error || !data?.length) console.error('Não foi possível excluir o evento:', error?.message ?? 'registro não encontrado');
   revalidatePath('/[cidade]', 'layout');
   revalidatePath(`/${cidade}/eventos`);
   revalidatePath(`/painel/${cidade}/eventos`);
-  redirect(`/painel/${cidade}/eventos?estado=${error ? 'erro' : 'excluido'}`);
+  redirect(`/painel/${cidade}/eventos?estado=${error || !data?.length ? 'erro' : 'excluido'}`);
+}
+
+export async function excluirLocal(cidade: string, id: number) {
+  const { supabase, pode } = await exigirLogin();
+  if (!buscarCidade(cidade) || !pode(cidade) || !Number.isSafeInteger(id) || id < 1) redirect('/painel');
+  const { data, error } = await supabase.from('locais').delete()
+    .eq('cidade', cidade).eq('id', id).select('id');
+  if (error || !data?.length) {
+    console.error('Não foi possível excluir o local:', error?.message ?? 'registro não encontrado');
+  }
+  revalidatePath('/[cidade]', 'layout');
+  revalidatePath(`/empresas/${cidade}`);
+  revalidatePath(`/${cidade}/locais`);
+  revalidatePath(`/painel/${cidade}/locais`);
+  redirect(`/painel/${cidade}/locais?estado=${error || !data?.length ? 'erro' : 'local-excluido'}`);
 }
 
 export async function sair() {

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import ConfirmarExclusao from '@/components/ConfirmarExclusao';
 import FormEvento from '@/components/FormEvento';
 import { listarBairros } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
@@ -54,11 +55,13 @@ export default async function EventosPainel({ params, searchParams }: Props) {
         <p>Cadastre, revise e atualize eventos. Rascunhos e itens rejeitados não aparecem na agenda pública.</p>
       </header>
       <nav className="atalhos-painel" aria-label="Gestão da cidade">
+        <Link href={`/painel/${cidade}`}>Bairros e zonas</Link>
         <Link href={`/painel/${cidade}/locais`}>Gerenciar locais</Link>
         <Link href={`/painel/${cidade}/categorias`}>Gerenciar categorias</Link>
+        <Link href={`/painel/${cidade}/locais#ranking`}>Destaques e ranking</Link>
       </nav>
       {estado === 'excluido' && <p className="mensagem-painel sucesso" role="status">Evento excluído.</p>}
-      {estado === 'erro' && <p className="mensagem-painel erro" role="alert">Não foi possível excluir o evento.</p>}
+      {estado === 'erro' && <p className="mensagem-painel erro" role="alert">Não foi possível concluir a operação. Confira suas permissões e tente novamente.</p>}
       {(consulta.error || categorias.error) && (
         <p className="mensagem-painel erro" role="alert">
           {explicarErroSupabase(consulta.error ?? categorias.error!, 'carregar os eventos')}
@@ -97,10 +100,9 @@ export default async function EventosPainel({ params, searchParams }: Props) {
               </summary>
               <FormEvento acao={salvarEvento.bind(null, cidade, evento.id)} bairros={bairros}
                 categorias={opcoes.map((categoria) => categoria.nome)} inicial={valores} modo="editar" />
-              <form action={excluirEvento.bind(null, cidade, evento.id)} className="form-excluir">
-                <label><input type="checkbox" required /> Confirmo a exclusão de {evento.nome}</label>
-                <button className="botao-perigo">Excluir evento</button>
-              </form>
+              <div className="form-excluir">
+                <ConfirmarExclusao acao={excluirEvento.bind(null, cidade, evento.id)} item="evento" />
+              </div>
             </details>
           );
         })}

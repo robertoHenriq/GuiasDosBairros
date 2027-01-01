@@ -1,7 +1,7 @@
 'use client';
 
 import { useSelectedLayoutSegment } from 'next/navigation';
-import { GRUPOS } from '@/lib/grupos';
+import { GRUPOS, grupoDe } from '@/lib/grupos';
 import { configurarZona, zonaDoBairro, type ZoneId } from '@/lib/zonesConfig';
 import BotoesZona from './BotoesZona';
 import BotoesCategoria from './BotoesCategoria';
@@ -9,14 +9,20 @@ import { useGuia } from './ContextoGuia';
 
 /** Barra acima do mapa: escolhe quais lugares e empresas aparecem nele. */
 export default function FiltroMapa() {
-  const { pontos, empresas, selecionados, carregando, zonaSelecionada } = useGuia();
+  const { pontos, empresas, eventos, selecionados, carregando, zonaSelecionada } = useGuia();
   const segmento = useSelectedLayoutSegment();
   const bairro = segmento && segmento !== 'locais' && segmento !== 'eventos' ? segmento : undefined;
 
   const contagem = new Map<string, number>();
   const contagemZonas = new Map<ZoneId, number>();
   let quantidadeNoEscopo = 0;
-  for (const item of [...pontos, ...empresas]) {
+  const itens = [
+    ...pontos,
+    ...empresas,
+    ...eventos.filter((evento) => evento.lat != null && evento.lon != null)
+      .map((evento) => ({ bairro: evento.bairro, grupo: grupoDe(evento.categoria) })),
+  ];
+  for (const item of itens) {
     if (!bairro || item.bairro === bairro) {
       quantidadeNoEscopo++;
       const zona = zonaDoBairro(item.bairro);
@@ -35,8 +41,10 @@ export default function FiltroMapa() {
         <h2 id="filtro-mapa-titulo">O que mostrar no mapa</h2>
         <p role="status">
           {zonaSelecionada
-            ? `${configurarZona(zonaSelecionada).nome}: escolha categorias para filtrar os lugares no mapa.`
-            : !selecionados.size ? 'Marque uma ou mais categorias.'
+            ? `${configurarZona(zonaSelecionada).nome}: ${selecionados.size
+              ? `${total} endereços marcados`
+              : 'todos os endereços estão visíveis; escolha categorias para filtrar'}.`
+            : !selecionados.size ? `${quantidadeNoEscopo} endereços disponíveis no mapa.`
             : `${total} ${total === 1 ? 'endereço marcado' : 'endereços marcados'}${carregando ? ', ainda carregando' : ''}`}
         </p>
       </header>

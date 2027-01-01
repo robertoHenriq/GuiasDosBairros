@@ -3,8 +3,8 @@ import type { Map as MapaGL } from 'maplibre-gl';
 import { buscarGrupo, GRUPOS } from '@/lib/grupos';
 
 export interface Marca {
-  id: string; bairro: string; nome: string; categoria: string; grupo: string;
-  lat: number; lon: number; tipo: 'lugar' | 'empresa';
+  id: string; mapId: string; bairro: string; nome: string; categoria: string; grupo: string;
+  lat: number; lon: number; tipo: 'lugar' | 'empresa' | 'evento'; inicio?: string; selecionado?: boolean;
 }
 
 /** Lugares: círculo escuro. Empresas: quadrado amarelo. O desenho diz a categoria. */
@@ -36,6 +36,30 @@ export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
       mapa.addImage(`${tipo}-${grupo.id}`, c.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
     }
   }
+
+  const evento = document.createElement('canvas');
+  evento.width = evento.height = 56;
+  const desenho = evento.getContext('2d')!;
+  desenho.beginPath();
+  desenho.arc(28, 28, 25, 0, 2 * Math.PI);
+  desenho.fillStyle = '#c45b32';
+  desenho.fill();
+  desenho.lineWidth = 4;
+  desenho.strokeStyle = claro;
+  desenho.stroke();
+  desenho.beginPath();
+  for (let ponta = 0; ponta < 10; ponta++) {
+    const raio = ponta % 2 === 0 ? 18 : 8;
+    const angulo = -Math.PI / 2 + ponta * Math.PI / 5;
+    const x = 28 + Math.cos(angulo) * raio;
+    const y = 28 + Math.sin(angulo) * raio;
+    if (ponta === 0) desenho.moveTo(x, y);
+    else desenho.lineTo(x, y);
+  }
+  desenho.closePath();
+  desenho.fillStyle = '#fff';
+  desenho.fill();
+  mapa.addImage('evento', desenho.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
 }
 
 type Colecao = { type: 'FeatureCollection'; features: {
@@ -46,20 +70,27 @@ export const colecaoDeMarcas = (marcas: Marca[]): Colecao => ({
   type: 'FeatureCollection',
   features: marcas.map((m) => ({
     type: 'Feature',
-    properties: { ...m, icone: `${m.tipo}-${m.grupo}` },
+    properties: { ...m, icone: m.tipo === 'evento' ? 'evento' : `${m.tipo}-${m.grupo}` },
     geometry: { type: 'Point', coordinates: [m.lon, m.lat] },
   })),
 });
 export const SEM_MARCAS = colecaoDeMarcas([]);
 
 /** textContent em tudo: nomes vêm de fontes externas. */
-export function conteudoDoBalao(m: Marca, abrirNoBairro: () => void) {
+export function conteudoDoBalao(m: Marca, abrirNoBairro: () => void, abrirAgenda: () => void) {
   const caixa = document.createElement('div');
   caixa.className = 'balao';
   const nome = caixa.appendChild(document.createElement('strong'));
   nome.textContent = m.nome;
   const tipo = caixa.appendChild(document.createElement('span'));
   tipo.textContent = m.categoria || buscarGrupo(m.grupo).nome;
+  if (m.tipo === 'evento' && m.inicio) {
+    const data = caixa.appendChild(document.createElement('span'));
+    data.className = 'balao-evento-selo';
+    data.textContent = `Evento · ${new Intl.DateTimeFormat('pt-BR', {
+      dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Fortaleza',
+    }).format(new Date(m.inicio))}`;
+  }
   const rota = caixa.appendChild(document.createElement('a'));
   rota.href = `https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}`;
   rota.target = '_blank';
@@ -70,6 +101,11 @@ export function conteudoDoBalao(m: Marca, abrirNoBairro: () => void) {
     detalhe.type = 'button';
     detalhe.textContent = 'Ler sobre o lugar';
     detalhe.onclick = abrirNoBairro;
+  } else if (m.tipo === 'evento') {
+    const detalhe = caixa.appendChild(document.createElement('button'));
+    detalhe.type = 'button';
+    detalhe.textContent = 'Ver agenda de eventos';
+    detalhe.onclick = abrirAgenda;
   }
   return caixa;
 }

@@ -1,18 +1,19 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import EditarRankingRapido from '@/components/EditarRankingRapido';
+import ConfirmarExclusao from '@/components/ConfirmarExclusao';
 import FormLocal from '@/components/FormLocal';
 import { listarBairros } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
 import { explicarErroSupabase } from '@/lib/supabase/diagnostico';
 import { exigirLogin } from '@/lib/supabase/editor';
-import { salvarLocal, salvarOrdemDestaque, type ValoresLocal } from '../../acoes';
+import { excluirLocal, salvarLocal, salvarOrdemDestaque, type ValoresLocal } from '../../acoes';
 
 export const metadata = { title: 'Gerenciar locais', robots: { index: false } };
 
 interface Props {
   params: Promise<{ cidade: string }>;
-  searchParams: Promise<{ dias?: string; qtd?: string; busca?: string }>;
+  searchParams: Promise<{ dias?: string; qtd?: string; busca?: string; estado?: string }>;
 }
 
 /** Quanto tempo e quantos cadastros a lista de recentes mostra. */
@@ -63,9 +64,14 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
         <p>Cadastre um local, marque sua localização no mapa e publique quando estiver pronto.</p>
       </header>
       <nav className="atalhos-painel" aria-label="Gestão da cidade">
+        <Link href={`/painel/${cidade}`}>Bairros e zonas</Link>
         <Link href={`/painel/${cidade}/eventos`}>Gerenciar eventos</Link>
         <Link href={`/painel/${cidade}/categorias`}>Gerenciar categorias</Link>
+        <Link href="#ranking">Destaques e ranking</Link>
+        <Link href="#cadastros">{busca ? 'Resultados da busca' : 'Cadastros recentes'}</Link>
       </nav>
+      {filtro.estado === 'local-excluido' && <p className="mensagem-painel sucesso" role="status">Local excluído.</p>}
+      {filtro.estado === 'erro' && <p className="mensagem-painel erro" role="alert">Não foi possível concluir a operação. Confira suas permissões e tente novamente.</p>}
       {(consulta.error || categorias.error) && (
         <p className="mensagem-painel erro" role="alert">
           {explicarErroSupabase(consulta.error ?? categorias.error!, 'carregar formulário e locais')}
@@ -78,7 +84,7 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
         </p>
       )}
       {destaques.length > 0 && (
-        <section className="editor-painel">
+        <section className="editor-painel" id="ranking">
           <div className="painel-destaques">
             <h3>Destaques ativos <span className="contador-painel">{destaques.length}</span></h3>
             <ol className="lista-destaques-admin">
@@ -96,6 +102,7 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
           </div>
         </section>
       )}
+      {!destaques.length && <p className="ajuda-form" id="ranking">Ainda não há locais em destaque no ranking.</p>}
       <section className="editor-painel">
         <h2>Novo cadastro</h2>
         {!categorias.error && opcoes.length > 0 && (
@@ -103,7 +110,7 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
             categorias={opcoes.map((categoria) => categoria.nome)} inicial={inicial} modo="criar" />
         )}
       </section>
-      <section className="editor-painel">
+      <section className="editor-painel" id="cadastros">
         <h2>{busca ? 'Resultado da busca' : 'Adicionados ou editados recentemente'}
           {' '}<span className="contador-painel">{consulta.data?.length ?? '—'}</span></h2>
         <form className="filtro-recentes" method="get">
@@ -149,6 +156,10 @@ export default async function LocaisPainel({ params, searchParams }: Props) {
               </summary>
               <FormLocal acao={salvarLocal.bind(null, cidade, local.id)} bairros={bairros}
                 categorias={opcoes.map((categoria) => categoria.nome)} inicial={valores} modo="editar" />
+              <div className="form-excluir">
+                <ConfirmarExclusao acao={excluirLocal.bind(null, cidade, local.id)} item="local"
+                  aviso="Os favoritos, avaliações e outros registros vinculados também serão removidos." />
+              </div>
             </details>
           );
         })}

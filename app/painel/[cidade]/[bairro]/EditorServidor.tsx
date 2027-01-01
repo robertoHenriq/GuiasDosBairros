@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { lerConteudo, listarBairros } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
 import { exigirLogin } from '@/lib/supabase/editor';
+import ConfirmarExclusao from '@/components/ConfirmarExclusao';
 import FormPonto from '@/components/FormPonto';
 import { excluirPonto, restaurar, salvar, salvarPonto } from '../../acoes';
 
@@ -32,6 +33,13 @@ export default async function Editar({ params, searchParams }: Props) {
     <main className="formulario">
       <Link href="/painel">← Painel</Link>
       <h1>{bairro.nome}</h1>
+      <nav className="atalhos-painel" aria-label="Gestão da cidade">
+        <Link href={`/painel/${cidade}`}>Bairros e zonas</Link>
+        <Link href={`/painel/${cidade}/locais`}>Estabelecimentos e locais</Link>
+        <Link href={`/painel/${cidade}/eventos`}>Eventos</Link>
+        <Link href={`/painel/${cidade}/categorias`}>Categorias</Link>
+        <Link href={`/painel/${cidade}/locais#ranking`}>Destaques e ranking</Link>
+      </nav>
       {estado === 'salvo' && <p role="status">Alterações salvas.</p>}
       {estado === 'erro' && <p role="alert">Não foi possível salvar. Confira os tamanhos e tente de novo.</p>}
       <form action={salvar.bind(null, cidade, slug)} key={versoes?.[0]?.id}>
@@ -55,10 +63,9 @@ export default async function Editar({ params, searchParams }: Props) {
             posicaoDestaque: p.ordem_destaque?.toString() ?? '',
             rotuloDestaque: p.rotulo_destaque ?? '',
           }} categorias={(categorias.data ?? []).map((categoria) => categoria.nome)} />
-          <form action={excluirPonto.bind(null, cidade, slug, p.id)}>
-            <label className="linha"><input type="checkbox" required /> Confirmo a exclusão de {p.nome}</label>
-            <button>Excluir</button>
-          </form>
+          <div className="form-excluir">
+            <ConfirmarExclusao acao={excluirPonto.bind(null, cidade, slug, p.id)} item="ponto" />
+          </div>
         </details>
       ))}
       <details>

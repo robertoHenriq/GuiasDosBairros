@@ -8,6 +8,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { grupoDe } from '@/lib/grupos';
 import type { ColecaoBairros, ColecaoMapa, GeometriaArea } from '@/lib/tipos';
 import { configurarZona, zonaDoBairro } from '@/lib/zonesConfig';
 import { useGuia } from './guia/ContextoGuia';
@@ -43,6 +44,8 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   const mapaRef = useRef<MapaGL | null>(null);
   const municipiosRef = useRef<ColecaoMapa | null>(null);
   const estadoRef = useRef<ColecaoMapa['features'][number] | null>(null);
+  const marcasRef = useRef<Marca[]>([]);
+  const localizacaoAnteriorRef = useRef(false);
   const nivelRef = useRef<Nivel>('brasil');
   const pedidoRef = useRef(0);
   const zoomPendenteRef = useRef(false);
@@ -53,10 +56,16 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   const [erroMapa, setErroMapa] = useState('');
   const router = useRouter();
   const selecionado = useSelectedLayoutSegment() ?? '';
-  const { pontos, empresas, selecionados, zonaSelecionada } = useGuia();
+  const selecionadoRef = useRef(selecionado);
+  selecionadoRef.current = selecionado;
+  const {
+    pontos, empresas, eventos, localizacao, marcadorSelecionado, marcadorParaCentralizar,
+    selecionarMarcador, limparCentralizacao, selecionados, zonaSelecionada,
+  } = useGuia();
   const filtrandoRef = useRef(false);
   filtrandoRef.current = selecionados.size > 0 || zonaSelecionada !== null;
   const balaoRef = useRef<Popup | null>(null);
+  const marcadorDoBalaoRef = useRef<string | null>(null);
   const nomeEstado = estados.features.find((f) => f.properties.id === cidadeUf)?.properties.nome ?? cidadeUf;
 
   const focarCidade = useCallback(async () => {
@@ -131,6 +140,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
           },
           administrativo: { type: 'geojson', data: estados, promoteId: 'id' },
           bairros: { type: 'geojson', data: geo, promoteId: 'slug' },
+          usuario: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         },
         layers: [
           { id: 'mar', type: 'background', paint: { 'background-color': cor('--mar') } },
@@ -149,6 +159,11 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
             paint: { 'fill-color': cor('--terra'), 'fill-opacity': 0.55 } },
           { id: 'admin-line', type: 'line', source: 'administrativo',
             paint: { 'line-color': cor('--cartao'), 'line-width': 1.2 } },
+          { id: 'usuario-halo', type: 'circle', source: 'usuario',
+            paint: { 'circle-radius': 14, 'circle-color': '#1684ed', 'circle-opacity': 0.2 } },
+          { id: 'usuario-ponto', type: 'circle', source: 'usuario',
+            paint: { 'circle-radius': 7, 'circle-color': '#1684ed', 'circle-stroke-width': 3,
+              'circle-stroke-color': '#ffffff' } },
         ],
       },
       bounds: limites(estados.features),
@@ -269,23 +284,39 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         id: 'marcas', type: 'symbol', source: 'marcas',
         layout: {
           'icon-image': ['get', 'icone'], 'icon-allow-overlap': true,
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.65, 14, 1],
+          'icon-size': ['case',
+            ['boolean', ['get', 'selecionado'], false], 1.45,
+            ['==', ['get', 'tipo'], 'evento'], 1.15,
+            1,
+          ],
         },
       });
-      m.on('mouseenter', 'marcas', () => { m.getCanvas().style.cursor = 'pointer'; });
+      m.on('mouseenter', 'marcas', (e) => {
+        m.getCanvas().style.cursor = 'pointer';
+        const marca = e.features?.[0]?.properties as Marca | undefined;
+        if (marca) selecionarMarcador(marca.mapId);
+      });
       m.on('mouseleave', 'marcas', () => { m.getCanvas().style.cursor = ''; });
       m.on('click', 'marcas', (e) => {
         const marca = e.features?.[0]?.properties as Marca | undefined;
         if (!marca) return;
+        selecionarMarcador(marca.mapId);
         balaoRef.current?.remove();
+        marcadorDoBalaoRef.current = marca.mapId;
         balaoRef.current = new Popup({ offset: 14 })
           .setLngLat([marca.lon, marca.lat])
-          .setDOMContent(conteudoDoBalao(marca, () => router.push(`/${cidade}/${marca.bairro}#${marca.id}`)))
+          .setDOMContent(conteudoDoBalao(
+            marca,
+            () => router.push(`/${cidade}/${marca.bairro}#${marca.id}`),
+            () => router.push(`/${cidade}/eventos`),
+          ))
           .addTo(m);
       });
       mapaRef.current = m;
       setMapa(m);
-      if (zoomPendenteRef.current || ['#bairros', '#destaques'].includes(window.location.hash)) {
+      const segmentoAtual = selecionadoRef.current;
+      const paginaDaCidade = !segmentoAtual || segmentoAtual === 'locais' || segmentoAtual === 'eventos';
+      if (zoomPendenteRef.current || paginaDaCidade || ['#bairros', '#destaques'].includes(window.location.hash)) {
         zoomPendenteRef.current = false;
         void focarCidade();
       }
@@ -297,7 +328,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
       setMapa(null);
       m.remove();
     };
-  }, [geo, estados, cidade, focarCidade, router]);
+  }, [geo, estados, cidade, focarCidade, router, selecionarMarcador]);
 
   useEffect(() => {
     if (!mapa) return;
@@ -374,6 +405,24 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
       : 1.2);
   }, [mapa, navegacao.nivel, zonaSelecionada, geo, selecionado]);
 
+  useEffect(() => {
+    if (!mapa) return;
+    const dados = localizacao
+      ? { type: 'FeatureCollection' as const, features: [{
+        type: 'Feature' as const, properties: {},
+        geometry: { type: 'Point' as const, coordinates: [localizacao.lon, localizacao.lat] as [number, number] },
+      }] }
+      : { type: 'FeatureCollection' as const, features: [] };
+    (mapa.getSource('usuario') as GeoJSONSource).setData(dados);
+    if (localizacao && !localizacaoAnteriorRef.current) {
+      mapa.flyTo({
+        center: [localizacao.lon, localizacao.lat],
+        zoom: Math.max(mapa.getZoom(), 13),
+      });
+    }
+    localizacaoAnteriorRef.current = Boolean(localizacao);
+  }, [mapa, localizacao]);
+
   /*
    * Sem filtro: só os lugares do bairro aberto.
    * Com filtro: lugares e empresas das categorias marcadas (na cidade ou no bairro aberto).
@@ -383,6 +432,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     const marcas: Marca[] = [];
     if (navegacao.nivel === 'bairros') {
       const temFiltro = selecionados.size > 0 || zonaSelecionada !== null;
+      const todaCidade = !selecionado || selecionado === 'locais' || selecionado === 'eventos';
       const cabe = (item: { bairro: string; grupo: string; zona?: string }) => {
         const zona = 'zona' in item ? item.zona : zonaDoBairro(item.bairro);
         const bairroCompativel = !selecionado || item.bairro === selecionado
@@ -390,21 +440,60 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         return (!selecionados.size || selecionados.has(item.grupo))
           && (!zonaSelecionada || zona === zonaSelecionada)
           && bairroCompativel
-          && (temFiltro || item.bairro === selecionado);
+          && (temFiltro || todaCidade || item.bairro === selecionado);
       };
-      for (const p of pontos) if (cabe(p)) marcas.push({ ...p, tipo: 'lugar' });
-      if (temFiltro) {
+      for (const p of pontos) if (cabe(p)) {
+        marcas.push({ ...p, mapId: `lugar-${p.id}`, tipo: 'lugar' });
+      }
+      if (temFiltro || todaCidade || Boolean(selecionado)) {
         for (const e of empresas) {
-          if (cabe(e)) marcas.push({ id: e.id, bairro: e.bairro, nome: e.nome, lat: e.lat, lon: e.lon,
-            categoria: e.categoria, grupo: e.grupo, tipo: 'empresa' });
+          if (cabe(e)) marcas.push({ id: e.id, mapId: `empresa-${e.id}`, bairro: e.bairro, nome: e.nome,
+            lat: e.lat, lon: e.lon, categoria: e.categoria, grupo: e.grupo, tipo: 'empresa' });
         }
       }
+      for (const evento of eventos) {
+        const grupo = grupoDe(evento.categoria);
+        const bairroCompativel = todaCidade || evento.bairro === selecionado;
+        if (evento.lat == null || evento.lon == null || !bairroCompativel
+          || (selecionados.size > 0 && !selecionados.has(grupo))
+          || (zonaSelecionada && zonaDoBairro(evento.bairro) !== zonaSelecionada)) continue;
+        marcas.push({
+          id: String(evento.id), mapId: `evento-${evento.id}`, bairro: evento.bairro, nome: evento.nome,
+          categoria: evento.categoria, grupo, lat: evento.lat, lon: evento.lon, inicio: evento.inicio, tipo: 'evento',
+        });
+      }
     }
-    balaoRef.current?.remove();
-    (mapa.getSource('marcas') as GeoJSONSource).setData(colecaoDeMarcas(marcas));
+    if (marcadorDoBalaoRef.current && !marcas.some((marca) => marca.mapId === marcadorDoBalaoRef.current)) {
+      balaoRef.current?.remove();
+      balaoRef.current = null;
+      marcadorDoBalaoRef.current = null;
+    }
+    marcasRef.current = marcas.map((marca) => ({
+      ...marca, selecionado: marca.mapId === marcadorSelecionado,
+    }));
+    (mapa.getSource('marcas') as GeoJSONSource).setData(colecaoDeMarcas(marcasRef.current));
     // para leitores de tela e testes: quantos endereços estão desenhados
     caixa.current!.dataset.marcas = String(marcas.length);
-  }, [mapa, navegacao.nivel, selecionado, selecionados, zonaSelecionada, pontos, empresas]);
+  }, [mapa, navegacao.nivel, selecionado, selecionados, zonaSelecionada, pontos, empresas, eventos,
+    marcadorSelecionado]);
+
+  useEffect(() => {
+    if (!mapa || !mapa.getSource('marcas')) return;
+    marcasRef.current = marcasRef.current.map((marca) => ({
+      ...marca, selecionado: marca.mapId === marcadorSelecionado,
+    }));
+    (mapa.getSource('marcas') as GeoJSONSource).setData(colecaoDeMarcas(marcasRef.current));
+  }, [mapa, marcadorSelecionado]);
+
+  useEffect(() => {
+    if (!mapa || !marcadorParaCentralizar) return;
+    const marca = marcasRef.current.find((item) => item.mapId === marcadorParaCentralizar);
+    if (marca) {
+      mapa.flyTo({ center: [marca.lon, marca.lat], zoom: Math.max(mapa.getZoom(), 13) });
+      caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }
+    limparCentralizacao();
+  }, [mapa, marcadorParaCentralizar, limparCentralizacao]);
 
   function mostrarBrasil() {
     const atual = mapaRef.current;

@@ -33,3 +33,7 @@ Depois da 008, execute `migrations/009_zonas_destaques.sql` para habilitar o con
 destaques, selos e posição no ranking de locais e pontos turísticos. As cores e zonas geográficas
 dos bairros de João Pessoa são derivadas dos nomes/aliases em `lib/zonesConfig.ts`; não criam
 registros no banco.
+
+Depois da 009, execute `migrations/010_excluir_categoria.sql` para habilitar a exclusão protegida
+de categorias. Registros vinculados são mantidos e reclassificados automaticamente como “Outro”;
+essa categoria padrão não pode ser excluída.

@@ -5,9 +5,11 @@ import { useDeferredValue, useEffect, useState } from 'react';
 import { normalizar } from '@/lib/texto';
 import { GRUPOS, grupoDe } from '@/lib/grupos';
 import { configurarZona, type ZoneId } from '@/lib/zonesConfig';
+import { distanciaEmKm } from '@/lib/distancia';
 import BotoesZona from './BotoesZona';
 import BotoesCategoria from './BotoesCategoria';
 import CartaoEmpresa from './CartaoEmpresa';
+import ControleLocalizacao from './ControleLocalizacao';
 import { useGuia } from './ContextoGuia';
 import './guia.css';
 
@@ -15,21 +17,48 @@ const FIXAS = ['Farmácia', 'Restaurante', 'Oficina', 'Mercado'].map(grupoDe);
 const POR_VEZ = 12;
 
 export default function GuiaComercial({ bairro }: { bairro?: string }) {
-  const { cidade, geo, comGoogle, empresas, carregando, selecionados, limpar, zonaSelecionada } = useGuia();
+  const {
+    cidade, geo, comGoogle, empresas, carregando, selecionados, limpar, zonaSelecionada,
+    localizacao, marcadorSelecionado,
+  } = useGuia();
   const [busca, setBusca] = useState('');
   const [limite, setLimite] = useState(POR_VEZ);
+  const [ordem, setOrdem] = useState<'destaques' | 'proximos'>('destaques');
   const palavras = normalizar(useDeferredValue(busca)).split(/\s+/).filter(Boolean);
-  useEffect(() => setLimite(POR_VEZ), [selecionados, zonaSelecionada]);
+  useEffect(() => setLimite(POR_VEZ), [selecionados, zonaSelecionada, ordem]);
 
   const areas = new Map(geo.features.map((f) => [f.properties.slug, f]));
   const doLugar = bairro ? empresas.filter((e) => e.bairro === bairro) : empresas;
   const naZona = zonaSelecionada ? doLugar.filter((e) => e.zona === zonaSelecionada) : doLugar;
   const achadas = naZona.filter((e) =>
     (!selecionados.size || selecionados.has(e.grupo)) && palavras.every((p) => e.busca.includes(p)));
-  const destaques = achadas.filter((e) => e.isFeatured);
-  const normais = achadas.filter((e) => !e.isFeatured);
+  const ordenadas = [...achadas].sort((a, b) => {
+    if (ordem === 'proximos' && localizacao) {
+      const distancia = distanciaEmKm(localizacao, a) - distanciaEmKm(localizacao, b);
+      if (distancia !== 0) return distancia;
+    }
+    if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
+    return (a.featuredRank ?? Number.MAX_SAFE_INTEGER) - (b.featuredRank ?? Number.MAX_SAFE_INTEGER)
+      || a.nome.localeCompare(b.nome, 'pt-BR');
+  });
+  const destaques = ordem === 'destaques' ? ordenadas.filter((e) => e.isFeatured) : [];
+  const normais = ordem === 'destaques' ? ordenadas.filter((e) => !e.isFeatured) : ordenadas;
   const destaquesVisiveis = destaques.slice(0, limite);
   const normaisVisiveis = normais.slice(0, Math.max(0, limite - destaquesVisiveis.length));
+  useEffect(() => {
+    if (!marcadorSelecionado?.startsWith('empresa-')) return;
+    const indice = achadas.findIndex((empresa) => `empresa-${empresa.id}` === marcadorSelecionado);
+    if (indice >= limite) setLimite(indice + 1);
+    const id = `cartao-${encodeURIComponent(marcadorSelecionado)}`;
+    requestAnimationFrame(() => {
+      const cartao = document.getElementById(id);
+      if (!cartao) return;
+      const caixa = cartao.getBoundingClientRect();
+      if (caixa.top < 0 || caixa.bottom > window.innerHeight) {
+        cartao.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }
+    });
+  }, [marcadorSelecionado, achadas, limite]);
 
   const contagem = new Map<string, number>();
   for (const e of naZona) contagem.set(e.grupo, (contagem.get(e.grupo) ?? 0) + 1);
@@ -51,8 +80,20 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
         )}
       </header>
 
-      <input type="search" value={busca} placeholder="Nome, tipo ou o que você precisa"
-        aria-label="Buscar empresas" onChange={(e) => { setBusca(e.target.value); setLimite(POR_VEZ); }} />
+      <div className="guia-controles">
+        <label className="guia-busca">Buscar
+          <input type="search" value={busca} placeholder="Nome, tipo ou o que você precisa"
+            aria-label="Buscar empresas" onChange={(e) => { setBusca(e.target.value); setLimite(POR_VEZ); }} />
+        </label>
+        <label className="guia-ordem">Ordenar por
+          <select value={ordem} onChange={(evento) => setOrdem(evento.target.value as 'destaques' | 'proximos')}
+            disabled={!localizacao} aria-label="Ordenar empresas">
+            <option value="destaques">Destaques</option>
+            <option value="proximos">Mais próximos de mim</option>
+          </select>
+        </label>
+        <ControleLocalizacao />
+      </div>
       <BotoesZona contagem={contagemZonas} totalGeral={doLugar.length} />
       <BotoesCategoria grupos={grupos} contagem={contagem} rotulo="Filtrar empresas por categoria" />
 
@@ -67,7 +108,7 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
           </header>
           <ul className="guia-grade guia-grade-destaques">
             {destaquesVisiveis.map((e) => (
-              <CartaoEmpresa key={e.id} empresa={e} area={comGoogle ? undefined : areas.get(e.bairro)?.geometry}
+              <CartaoEmpresa key={e.id} empresa={e}
                 bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
             ))}
           </ul>
@@ -78,7 +119,7 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
           {destaques.length > 0 && <h3 className="guia-outros-titulo">Outros estabelecimentos</h3>}
           <ul className="guia-grade" aria-busy={carregando}>
           {normaisVisiveis.map((e) => (
-            <CartaoEmpresa key={e.id} empresa={e} area={comGoogle ? undefined : areas.get(e.bairro)?.geometry}
+            <CartaoEmpresa key={e.id} empresa={e}
               bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
           ))}
           {carregando && [1, 2, 3].map((n) => (

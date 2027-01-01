@@ -1,24 +1,42 @@
 'use client';
 
 import { useMemo, type CSSProperties } from 'react';
-import { miniMapa } from '@/lib/mini-mapa';
 import { configurarZona } from '@/lib/zonesConfig';
-import type { NormalizedCompany, GeometriaArea } from '@/lib/tipos';
+import { distanciaEmKm, formatarDistancia } from '@/lib/distancia';
+import type { NormalizedCompany } from '@/lib/tipos';
 import FotoEmpresa from './FotoEmpresa';
 import { IconeInstagram, IconeRota, IconeSite } from './Icones';
-import MiniMapaBairro from './MiniMapaBairro';
+import { useGuia } from './ContextoGuia';
 
-export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
-  empresa: NormalizedCompany; area?: GeometriaArea; bairroNome: string;
+export default function CartaoEmpresa({ empresa: e, bairroNome }: {
+  empresa: NormalizedCompany; bairroNome: string;
 }) {
   const maps = `https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lon}`;
   const externo = { target: '_blank', rel: 'noopener noreferrer' };
-  // conteúdo do Google não pode aparecer sobre um desenho de mapa que não seja dele
-  const mapa = useMemo(() => area && e.fonte !== 'google' ? miniMapa(area, e.lon, e.lat) : undefined, [area, e]);
+  const { localizacao, marcadorSelecionado, selecionarMarcador, verNoMapa } = useGuia();
+  const mapId = `empresa-${e.id}`;
+  const selecionado = marcadorSelecionado === mapId;
   const zona = e.zona ? configurarZona(e.zona) : null;
+  const distancia = localizacao ? distanciaEmKm(localizacao, e) : null;
+  const funcionamento = useMemo(() => {
+    if (!e.horario) return null;
+    if (/24\s*h(?:oras?)?|24\/7/i.test(e.horario)) return 'Aberto';
+    const faixa = e.horario.trim().match(/^(\d{1,2}):(\d{2})\s*(?:às|[-–])\s*(\d{1,2}):(\d{2})$/i);
+    if (!faixa) return null;
+    const [, horaAbre, minutoAbre, horaFecha, minutoFecha] = faixa;
+    const agora = new Date();
+    const atual = agora.getHours() * 60 + agora.getMinutes();
+    const abre = Number(horaAbre) * 60 + Number(minutoAbre);
+    const fecha = Number(horaFecha) * 60 + Number(minutoFecha);
+    const aberto = fecha > abre ? atual >= abre && atual < fecha : atual >= abre || atual < fecha;
+    return aberto ? 'Aberto agora' : 'Fechado agora';
+  }, [e.horario]);
 
   return (
-    <li className={e.isFeatured ? 'cartao-empresa destaque' : 'cartao-empresa'}
+    <li id={`cartao-${encodeURIComponent(mapId)}`}
+      className={`cartao-empresa${e.isFeatured ? ' destaque' : ''}${selecionado ? ' selecionado' : ''}`}
+      onMouseEnter={() => selecionarMarcador(mapId)}
+      onFocusCapture={() => selecionarMarcador(mapId)}
       style={zona ? { '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as CSSProperties : undefined}>
       <div className="empresa-foto">
         <FotoEmpresa empresa={e} />
@@ -39,14 +57,16 @@ export default function CartaoEmpresa({ empresa: e, area, bairroNome }: {
         <h3>{e.nome}</h3>
         <p>{e.endereco}</p>
         {e.horario && <p className="empresa-horario">{e.horario}</p>}
+        {funcionamento && <span className={`empresa-status ${funcionamento === 'Aberto' || funcionamento === 'Aberto agora' ? 'aberto' : 'fechado'}`}>
+          {funcionamento}
+        </span>}
+        {distancia !== null && <p className="empresa-distancia">{formatarDistancia(distancia)} de você</p>}
         {e.telefone && <p><a href={`tel:${e.telefone.replace(/[^\d+]/g, '')}`}>{e.telefone}</a></p>}
 
-        <a className="empresa-mapa acao" href={maps} {...externo} aria-label={`Ver ${e.nome} no Google Maps`}>
-          {mapa && <MiniMapaBairro mapa={mapa} />}
-          <span>{bairroNome}</span>
-        </a>
+        <span className="empresa-bairro">{bairroNome}</span>
 
         <div className="empresa-acoes">
+          <button type="button" className="acao principal" onClick={() => verNoMapa(mapId)}>Ver no mapa</button>
           <a className="acao principal" href={maps} {...externo}><IconeRota /> Como chegar</a>
           {e.site && <a className="acao" href={e.site} {...externo} aria-label={`Site de ${e.nome}`}><IconeSite /> Site</a>}
           {e.facebook && <a className="acao" href={e.facebook} {...externo} aria-label={`Facebook de ${e.nome}`}><IconeSite /> Facebook</a>}

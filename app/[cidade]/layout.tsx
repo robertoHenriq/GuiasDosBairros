@@ -7,6 +7,7 @@ import GuiaNaCidade from '@/components/guia/GuiaNaCidade';
 import MapaBairros from '@/components/MapaBairros';
 import { indiceDeBusca, lerGeometrias, lerPontos } from '@/lib/bairros';
 import { buscarCidade } from '@/lib/cidades';
+import { listarEventos } from '@/lib/comunidade';
 import { lerParceiros } from '@/services/partnersService';
 import { lerEstadosMapa } from '@/lib/mapa';
 
@@ -18,13 +19,14 @@ export default async function LayoutCidade({ children, params }: {
 }) {
   const cidade = buscarCidade((await params).cidade);
   if (!cidade) notFound();
-  const [geo, pontos, itens, estados, parceiros] = await Promise.all([
+  const [geo, pontos, itens, estados, parceiros, eventos] = await Promise.all([
     lerGeometrias(cidade.slug), lerPontos(cidade.slug), indiceDeBusca(cidade.slug), lerEstadosMapa(), lerParceiros(cidade.slug),
+    listarEventos(cidade.slug),
   ]);
 
   return (
     <main style={{ '--cor-cidade': cidade.corPrincipal } as React.CSSProperties}>
-      <ProvedorGuia cidade={cidade.slug} geo={geo} parceiros={parceiros}
+      <ProvedorGuia cidade={cidade.slug} geo={geo} parceiros={parceiros} eventos={eventos}
         pontos={pontos.map(({ id, bairro, nome, lat, lon, categoria }) => ({ id, bairro, nome, lat, lon, categoria }))}>
         <header className="topo">
           <Link href={`/${cidade.slug}`} className="marca" aria-label={`Início de ${cidade.nome}`}>
