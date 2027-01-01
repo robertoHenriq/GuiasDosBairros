@@ -1,0 +1,72 @@
+/* Página de abertura: vitrine de João Pessoa. Escopo próprio (.pagina-inicial),
+   cores mais vivas que o resto do site — aqui é a exceção de propósito. */
+.pagina-inicial { --onda-atraso: 9s; }
+.pagina-inicial .corpo-inicial { max-width: 1160px; margin: auto; padding: 0 clamp(16px, 4vw, 40px) 72px; }
+
+.herói-inicial {
+  position: relative;
+  display: flex;
+  min-height: min(92vh, 760px);
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+}
+.cena-amanhecer { position: absolute; inset: 0; }
+.cena-amanhecer svg { display: block; width: 100%; height: 100%; }
+.cena-amanhecer .camada-nuvens { transform: translateY(calc(var(--avanco, 0) * -30px)); }
+.cena-amanhecer .camada-aves { transform: translateX(calc(var(--avanco, 0) * 60px)); }
+.cena-amanhecer .camada-farol { transform: translateY(calc(var(--avanco, 0) * 14px)); }
+.cena-amanhecer .camada-coqueiros { transform: translateY(calc(var(--avanco, 0) * 22px)); }
+.cena-amanhecer .sol { transform-origin: 600px 430px; animation: pulsar-sol 6s ease-in-out infinite; }
+.cena-amanhecer .luz-farol { animation: girar-farol 5s linear infinite; transform-origin: 900px 450px; }
+.cena-amanhecer .camada-ondas path { animation: andar-onda var(--onda-atraso) linear infinite; }
+.cena-amanhecer .camada-ondas path:last-child { animation-duration: 13s; animation-direction: reverse; }
+@keyframes pulsar-sol { 50% { transform: scale(1.04); } }
+@keyframes girar-farol { from { opacity: .15; } 50% { opacity: .6; } to { opacity: .15; } }
+@keyframes andar-onda { from { transform: translateX(0); } to { transform: translateX(-150px); } }
+@media (prefers-reduced-motion: reduce) {
+  .cena-amanhecer .sol, .cena-amanhecer .luz-farol, .cena-amanhecer .camada-ondas path { animation: none; }
+}
+
+.herói-conteudo { position: relative; z-index: 1; max-width: 640px; padding: 0 clamp(16px, 4vw, 48px) 86px; }
+.herói-selo { display: inline-block; margin-bottom: 14px; border: 1px solid #fff8; border-radius: 99px;
+  padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: .02em; backdrop-filter: blur(3px); }
+.herói-conteudo h1 { margin: 0 0 12px; color: #fff; font-size: clamp(52px, 10vw, 104px); line-height: .92;
+  letter-spacing: -.03em; text-shadow: 0 2px 30px #00000055; }
+.herói-conteudo p { max-width: 46ch; margin: 0 0 26px; color: #fff; font-size: clamp(16px, 2vw, 19px);
+  text-shadow: 0 1px 12px #00000055; }
+.botao-vamos-conferir { display: inline-flex; align-items: center; gap: 10px; border: none; border-radius: 99px;
+  background: var(--destaque); padding: 15px 28px; color: #14243f; font-size: 17px; font-weight: 800;
+  text-decoration: none; box-shadow: 0 10px 30px -8px #00000066; transition: transform .18s ease, box-shadow .18s ease; }
+.botao-vamos-conferir svg { transition: transform .18s ease; }
+.botao-vamos-conferir:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -8px #00000077; }
+.botao-vamos-conferir:hover svg { transform: translateX(4px); }
+.herói-onda { position: absolute; z-index: 1; right: 0; bottom: -1px; left: 0; width: 100%; height: 56px; }
+
+.revelar { opacity: 0; transform: translateY(18px); transition: opacity .55s ease var(--atraso, 0ms), transform .55s ease var(--atraso, 0ms); }
+.revelar.visivel { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .revelar { opacity: 1; transform: none; transition: none; } }
+
+.secao-momentos { margin-top: 56px; }
+.grade-momentos { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.grade-momentos li { border: 1px solid var(--borda); border-radius: 14px; background: var(--cartao); padding: 20px; }
+.grade-momentos svg { color: var(--principal); }
+.grade-momentos h2 { margin: 12px 0 6px; font-size: 19px; }
+.grade-momentos p { margin: 0; color: var(--suave); font-size: 14px; line-height: 1.55; }
+
+.secao-retrato { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 56px; }
+.secao-retrato figure { margin: 0; }
+.secao-retrato img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.secao-retrato figcaption { margin-top: 6px; color: var(--suave); font-size: 11px; }
+.retrato-texto { display: flex; flex-direction: column; justify-content: center; }
+.retrato-texto h2 { margin: 6px 0 10px; font-size: clamp(24px, 3vw, 30px); }
+.retrato-texto p { color: var(--suave); font-size: 15px; line-height: 1.65; }
+.retrato-texto .botao-secundario { margin-top: 8px; font-size: 15px; }
+
+@media (min-width: 720px) {
+  .grade-momentos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .grade-momentos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .secao-retrato { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; }
+}
