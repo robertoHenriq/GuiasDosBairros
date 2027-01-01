@@ -1,1 +1,278 @@
-{}
+{
+  "centro": {
+    "descricao": "O coração histórico de João Pessoa. O Centro reúne o comércio tradicional, casarões coloniais, igrejas do século XVIII e a vida cultural da capital paraibana. É onde a cidade começou, com o calçadão do Comércio e a Praça Pedro Américo como pontos de encontro.",
+    "historia": "Fundado no início da colonização da Paraíba, o Centro de João Pessoa preserva casarões coloniais, igrejas do século XVIII e o calçadão do Comércio. Foi aqui que se estabeleceu o primeiro núcleo urbano da cidade, então chamada de Nossa Senhora das Neves, em 1585. A região concentra os principais bancos, cartórios e órgãos públicos da Paraíba, além de ser um polo de comércio popular e cultural.",
+    "curiosidades": [
+      "O Centro abriga o Complexo Cultural São Francisco, um dos conjuntos barrocos mais importantes do Nordeste.",
+      "O calçadão da Rua da Princesa é um dos mais tradicionais pontos de comércio popular da cidade.",
+      "A Praça Pedro Américo leva o nome do pintor paraibano autor da famosa obra 'Iracema'.",
+      "O pôr do sol visto do Centro, sobre o Rio Sanhauá, é um dos mais fotografados da cidade."
+    ],
+    "zona": "Comercial",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Fundação", "valor": "Século XVI" },
+      { "rotulo": "Tipo", "valor": "Comercial e histórico" },
+      { "rotulo": "Destaque", "valor": "Arquitetura colonial e comércio tradicional" }
+    ],
+    "bandeira": "centro-bandeira.jpg",
+    "fotos": [
+      { "arquivo": "centro-praca.jpg", "legenda": "Praça Pedro Américo no Centro de João Pessoa", "credito": "Prefeitura de João Pessoa" },
+      { "arquivo": "centro-saofrancisco.jpg", "legenda": "Complexo São Francisco, patrimônio histórico", "credito": "Turismo PB" }
+    ]
+  },
+  "tambau": {
+    "descricao": "Um dos bairros mais nobres e conhecidos de João Pessoa, Tambaú combina praia urbana, vida noturna, gastronomia e a famosa feirinha de artesanato na orla. É o principal ponto turístico da cidade.",
+    "historia": "Tambaú se desenvolveu a partir da ocupação da orla sul de João Pessoa. Tornou-se símbolo do turismo urbano da cidade com sua praia de águas calmas e sua feirinha de artesanato, uma das maiores do Nordeste, que funciona diariamente na orla.",
+    "curiosidades": [
+      "A feirinha de Tambaú reúne centenas de artesãos e funciona diariamente na orla.",
+      "O bairro concentra grande parte da rede hoteleira e de bares e restaurantes de João Pessoa.",
+      "O nome 'Tambaú' tem origem indígena e significa 'rio de pedras'.",
+      "O pôr do sol na Praia de Tambaú é um dos cartões-postais da cidade."
+    ],
+    "zona": "Praia",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Praia urbana e turística" },
+      { "rotulo": "Destaque", "valor": "Calçadão, feirinha de artesanato e vida noturna" },
+      { "rotulo": "Onde comer", "valor": "Litoral, ruas paralelas à praia" }
+    ],
+    "bandeira": "tambau-bandeira.jpg",
+    "fotos": [
+      { "arquivo": "tambau-praia.jpg", "legenda": "Praia de Tambaú ao pôr do sol", "credito": "Turismo PB" },
+      { "arquivo": "tambau-feirinha.jpg", "legenda": "Feirinha de artesanato na orla de Tambaú", "credito": "Prefeitura de JP" }
+    ]
+  },
+  "bessa": {
+    "descricao": "Bairro residencial e turístico de classe alta, o Bessa reúne praias tranquilas, restaurantes sofisticados e uma das orlas mais preservadas de João Pessoa. É ideal para quem busca tranquilidade perto do centro urbano.",
+    "historia": "O Bessa surgiu como bairro de veraneio e evoluiu para uma das áreas mais nobres da cidade. Mantém o equilíbrio entre residências de alto padrão, comércio local e preservação ambiental, com destaque para o calçadão arborizado da Praia do Bessa.",
+    "curiosidades": [
+      "A Praia do Bessa é conhecida por suas águas tranquilas e pelo calçadão arborizado.",
+      "O bairro concentra diversos restaurantes com culinária regional e internacional.",
+      "O Bessa faz divisa com o bairro de Manaíra e com o litoral norte de João Pessoa.",
+      "A região é procurada por quem busca tranquilidade perto do centro urbano."
+    ],
+    "zona": "Praia",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial e praia" },
+      { "rotulo": "Destaque", "valor": "Praia do Bessa e gastronomia" },
+      { "rotulo": "Onde comer", "valor": "Ruas paralelas à orla do Bessa" }
+    ],
+    "bandeira": "bessa-bandeira.jpg",
+    "fotos": [
+      { "arquivo": "bessa-praia.jpg", "legenda": "Orla da Praia do Bessa", "credito": "Turismo PB" }
+    ]
+  },
+  "manaira": {
+    "descricao": "Bairro nobre e comercial de João Pessoa, Manaíra é conhecido pelo shopping, centros empresariais, restaurantes e uma vida urbana agitada próxima à praia. É um dos principais polos comerciais da cidade.",
+    "historia": "Manaíra cresceu rapidamente nas últimas décadas com a construção do Shopping Manaíra e de centros corporativos. Hoje é um dos principais polos comerciais da Paraíba, reunindo clínicas, escritórios, academias e uma ampla rede de serviços.",
+    "curiosidades": [
+      "O Shopping Manaíra é um dos maiores do Nordeste e referência de consumo na cidade.",
+      "O bairro concentra clínicas, escritórios, academias e uma ampla rede de serviços.",
+      "A Praia de Manaíra oferece quiosques e calçadão para caminhadas.",
+      "Manaíra faz a ligação entre as zonas sul e leste de João Pessoa."
+    ],
+    "zona": "Comercial",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Comercial e residencial nobre" },
+      { "rotulo": "Destaque", "valor": "Shopping Manaíra e polo de serviços" },
+      { "rotulo": "Onde comer", "valor": "Shopping e restaurantes da região" }
+    ],
+    "bandeira": "manaira-bandeira.jpg",
+    "fotos": [
+      { "arquivo": "manaira-shopping.jpg", "legenda": "Shopping Manaíra, polo comercial", "credito": "Divulgação" }
+    ]
+  },
+  "cabo-branco": {
+    "descricao": "Bairro nobre localizado na região da Ponta do Seixas, o ponto mais oriental das Américas. Cabo Branco combina natureza, cultura e tecnologia com o Centro de Ciências e o novo Centro de Convenções.",
+    "historia": "Cabo Branco se destaca por estar localizado na Ponta do Seixas, onde o sol nasce primeiro nas Américas continental. O bairro abriga o Centro de Ciências Cabo Branco, projetado por Oscar Niemeyer, e o novo Centro de Convenções de João Pessoa, além do Farol do Cabo Branco, um dos símbolos da cidade.",
+    "curiosidades": [
+      "A Ponta do Seixas é o ponto mais oriental das Américas continental.",
+      "O Centro de Ciências Cabo Branco tem projeto assinado por Oscar Niemeyer.",
+      "O novo Centro de Convenções de João Pessoa está localizado na região.",
+      "O Farol do Cabo Branco tem formato de plantação de sisal e é um dos símbolos da cidade."
+    ],
+    "zona": "Praia",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Nobre, cultural e turístico" },
+      { "rotulo": "Destaque", "valor": "Ponta do Seixas e Centro de Ciências" },
+      { "rotulo": "Onde comer", "valor": "Restaurantes da região da ponta" }
+    ],
+    "bandeira": "cabo-branco-bandeira.jpg",
+    "fotos": [
+      { "arquivo": "cabobranco-ponta.jpg", "legenda": "Ponta do Seixas, ponto mais oriental das Américas", "credito": "Turismo PB" },
+      { "arquivo": "cabobranco-ciencias.jpg", "legenda": "Centro de Ciências Cabo Branco, projeto Niemeyer", "credito": "Turismo PB" }
+    ]
+  },
+  "jardim-oceania": {
+    "descricao": "Bairro planejado e nobre de João Pessoa, Jardim Oceania reúne condomínios de alto padrão, comércio local e proximidade com as praias de Manaíra e Cabo Branco. É um dos bairros mais jovens e planejados da cidade.",
+    "historia": "Desenvolvido como bairro planejado, Jardim Oceania destaca-se pelo urbanismo organizado, ruas arborizadas e alta qualidade de vida. Reúne condomínios fechados de alto padrão e comércio de conveniência.",
+    "curiosidades": [
+      "É um dos bairros mais jovens e planejados de João Pessoa.",
+      "Reúne condomínios fechados de alto padrão e comércio de conveniência.",
+      "Fica próximo às praias de Manaíra e ao novo Centro de Convenções.",
+      "Possui praças, ciclovias e espaços de convivência planejados."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial nobre planejado" },
+      { "rotulo": "Destaque", "valor": "Urbanismo planejado e condomínios" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "jardimoceania-bandeira.jpg",
+    "fotos": []
+  },
+  "miramar": {
+    "descricao": "Bairro residencial próximo ao centro e às praias do leste de João Pessoa. Miramar é conhecido por suas ruas tranquilas e fácil acesso à orla, com clima de bairro tradicional e arborizado.",
+    "historia": "Miramar se desenvolveu como bairro residencial de classe média, com fácil acesso ao Centro de João Pessoa e às praias da região leste. Possui praças, escolas e comércio de vizinhança.",
+    "curiosidades": [
+      "Bairro residencial tradicional com fácil acesso ao centro da cidade.",
+      "Possui praças, escolas e comércio de vizinhança.",
+      "Fica próximo à orla e às principais vias de acesso às praias.",
+      "Conhecido pelo clima tranquilo e arborizado."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial tradicional" },
+      { "rotulo": "Destaque", "valor": "Tranquilidade e proximidade com a orla" },
+      { "rotulo": "Onde comer", "valor": "Comércio local e restaurantes próximos" }
+    ],
+    "bandeira": "miramar-bandeira.jpg",
+    "fotos": []
+  },
+  "bancarios": {
+    "descricao": "Bairro residencial próximo ao centro, conhecido pelo comércio de rua, clínicas e fácil acesso a diversas regiões de João Pessoa. É um bairro tradicional de classe média da capital paraibana.",
+    "historia": "Bancários se desenvolveu como bairro residencial e comercial próximo ao centro da cidade, com concentração de serviços e comércio local. Conhecido pelo comércio de rua diversificado e acessível.",
+    "curiosidades": [
+      "Conhecido pelo comércio de rua diversificado e acessível.",
+      "Concentra clínicas, consultórios e serviços de saúde.",
+      "Possui fácil acesso ao centro e aos bairros vizinhos.",
+      "Bairro tradicional de classe média de João Pessoa."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial e comercial" },
+      { "rotulo": "Destaque", "valor": "Comércio de rua e serviços" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "bancarios-bandeira.jpg",
+    "fotos": []
+  },
+  "mangabeira": {
+    "descricao": "Um dos maiores e mais populosos bairros de João Pessoa, Mangabeira reúne grande variedade de comércios, serviços, escolas e uma vida comunitária intensa. É um polo importante na zona sul da cidade.",
+    "historia": "Mangabeira surgiu como grande conjunto habitacional e cresceu para se tornar um dos bairros mais populosos da Paraíba, com forte comércio local e serviços. Possui praças, centros comunitários e espaços de convivência.",
+    "curiosidades": [
+      "É um dos maiores bairros de João Pessoa em população e extensão.",
+      "Reúne grande variedade de comércios, serviços e escolas.",
+      "Possui praças, centros comunitários e espaços de convivência.",
+      "O bairro conta com forte comércio local e vida comunitária ativa."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial populoso" },
+      { "rotulo": "Destaque", "valor": "Grande comércio local e serviços" },
+      { "rotulo": "Onde comer", "valor": "Comércio local e restaurantes" }
+    ],
+    "bandeira": "mangabeira-bandeira.jpg",
+    "fotos": []
+  },
+  "varjao": {
+    "descricao": "Bairro tradicional de classe média de João Pessoa, Varjão reúne comércio local, escolas e fácil acesso às principais vias da cidade. É conhecido pelo clima de bairro residencial familiar.",
+    "historia": "Varjão se desenvolveu como bairro residencial tradicional, com comércio de vizinhança e boa localização na zona sul de João Pessoa. Possui escolas, creches e serviços para a comunidade.",
+    "curiosidades": [
+      "Bairro tradicional com comércio de rua acessível.",
+      "Concentra escolas, creches e serviços para a comunidade.",
+      "Possui boa localização na zona sul de João Pessoa.",
+      "Conhecido pelo clima de bairro residencial familiar."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial tradicional" },
+      { "rotulo": "Destaque", "valor": "Comércio local e escolas" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "varjao-bandeira.jpg",
+    "fotos": []
+  },
+  "cristo-redentor": {
+    "descricao": "Bairro residencial de João Pessoa, Cristo Redentor é conhecido pela Espaço Cultural José Lins do Rego, um grande complexo com teatros, auditórios e espaços para exposições, shows e convenções.",
+    "historia": "Cristo Redentor se desenvolveu como bairro residencial próximo ao Espaço Cultural José Lins do Rego, que é um dos principais equipamentos culturais da Paraíba.",
+    "curiosidades": [
+      "O Espaço Cultural José Lins do Rego abriga teatros, auditórios e espaços para exposições.",
+      "O bairro é residencial e tranquilo, com fácil acesso ao centro da cidade.",
+      "A região concentra moradias e alguns comércios locais."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial e cultural" },
+      { "rotulo": "Destaque", "valor": "Espaço Cultural José Lins do Rego" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "cristoredentor-bandeira.jpg",
+    "fotos": []
+  },
+  "castelo-branco": {
+    "descricao": "Bairro residencial de João Pessoa, Castelo Branco é conhecido por suas ruas tranquilas e fácil acesso às principais vias da cidade. É um bairro tradicional com comércio local e serviços para a comunidade.",
+    "historia": "Castelo Branco se desenvolveu como bairro residencial tradicional, com comércio de vizinhança e boa localização na zona sul de João Pessoa.",
+    "curiosidades": [
+      "Bairro residencial tradicional com comércio de rua acessível.",
+      "Possui fácil acesso ao centro e aos bairros vizinhos.",
+      "Conhecido pelo clima tranquilo e arborizado."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial tradicional" },
+      { "rotulo": "Destaque", "valor": "Comércio local e tranquilidade" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "castelobranco-bandeira.jpg",
+    "fotos": []
+  },
+  "ponta-do-seixas": {
+    "descricao": "O ponto mais oriental das Américas continental, onde o sol nasce primeiro. Ponta do Seixas é um destino obrigatório para quem visita João Pessoa, com águas claras, areia branca e vista para o oceano Atlântico.",
+    "historia": "A Ponta do Seixas é o ponto mais oriental das Américas continental, onde o sol nasce primeiro no continente americano. É um marco geográfico e turístico de João Pessoa, atraindo visitantes que querem registrar o momento do nascer do sol.",
+    "curiosidades": [
+      "O ponto mais oriental das Américas continental.",
+      "Onde o sol nasce primeiro no continente americano.",
+      "Águas claras e areia branca, ideal para banho e contemplação.",
+      "Perto do Farol do Cabo Branco e do Centro de Ciências."
+    ],
+    "zona": "Praia",
+    "oficial": true,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Praia e ponto turístico" },
+      { "rotulo": "Destaque", "valor": "Ponto mais oriental das Américas" },
+      { "rotulo": "Onde comer", "valor": "Restaurantes da região da ponta" }
+    ],
+    "bandeira": "pontadoseixas-bandeira.jpg",
+    "fotos": []
+  },
+  "roger": {
+    "descricao": "Bairro residencial de João Pessoa, Róger é conhecido pela Igreja de São Francisco e pelo Complexo Cultural São Francisco, um dos conjuntos barrocos mais importantes do Nordeste.",
+    "historia": "Róger se desenvolveu próximo ao Complexo Cultural São Francisco, que abriga a Igreja de São Francisco e é um dos principais patrimônios históricos da Paraíba.",
+    "curiosidades": [
+      "O Complexo Cultural São Francisco é um dos conjuntos barrocos mais importantes do Nordeste.",
+      "A Igreja de São Francisco tem rica decoração interna e valor histórico.",
+      "O bairro é residencial e tranquilo, próximo ao Centro Histórico."
+    ],
+    "zona": "Residencial",
+    "oficial": false,
+    "resumo": [
+      { "rotulo": "Tipo", "valor": "Residencial e histórico" },
+      { "rotulo": "Destaque", "valor": "Complexo Cultural São Francisco" },
+      { "rotulo": "Onde comer", "valor": "Comércio local do bairro" }
+    ],
+    "bandeira": "roger-bandeira.jpg",
+    "fotos": []
+  }
+}

@@ -35,18 +35,65 @@ Em `dados/cidades/joao-pessoa/conteudo.json`, usando o final do endereço como c
 
 Depois de editar em produção, gere o site de novo (`npm run build`).
 
+## Textos dos bairros (conteúdo)
+
+Em `dados/cidades/joao-pessoa/conteudo.json`, usando o slug do bairro como chave. Cada bairro
+pode ter `descricao`, `historia`, `curiosidades`, `zona`, `resumo`, `bandeira` e `fotos`.
+Atualmente preenchido para: centro, tambau, bessa, manaira, cabo-branco, jardim-oceania,
+miramar, bancarios, mangabeira, varjao, cristo-redentor, castelo-branco, ponta-do-seixas e roger.
+
+Exemplo:
+
+```json
+{ "tambau": { "descricao": "Texto...", "curiosidades": ["..."] } }
+```
+
+Depois de editar em produção, gere o site de novo (`npm run build`).
+
 ## Pontos turísticos
 
-Em `dados/cidades/joao-pessoa/pontos.json`. A versão atual contém pontos reais relevantes de João
-Pessoa, sem registros marcados como exemplos. `npm run validar` confere se cada ponto está dentro
-do bairro informado e aplica tolerância configurável para contornos aproximados.
+Em `dados/cidades/joao-pessoa/pontos.json`. Contém 85 pontos reais de João Pessoa
+(praias, praças, igrejas, museus, mirantes, centros culturais, shoppings, universidades,
+hospitais, mercados e feiras), sem registros marcados como exemplos. `npm run validar`
+confere se cada ponto está dentro do bairro informado e aplica tolerância configurável para
+contornos aproximados.
 
 Os contornos dos bairros ainda são aproximados; veja `docs/POLIGONOS.md` antes de decisões de
 geolocalização comercial ou uso administrativo.
 
-Outros campos de `conteudo.json`: `historia`, `resumo` (lista de `rotulo`/`valor`), `zona`
-(ativa o filtro por zona), `bandeira` e `fotos` (`arquivo`, `legenda`, `credito`), com os
-arquivos em `public/fotos/joao-pessoa/`.
+## Comércios locais (monetização)
+
+Em `dados/cidades/joao-pessoa/locais.json` (fallback quando o Supabase não está ativo) ou na
+tabela `locais` do Supabase. Cada comércio pode ter:
+
+- `destaque` (boolean): aparece em evidência no topo da lista do bairro
+- `plano` (`basico` | `destaque` | `premium`): plano de destaque pago
+- `ativo` (boolean): comércio ativo para exibição
+- `foto`, `instagram`, `site`: campos de contato e divulgação
+- `whatsapp`, `telefone`, `endereco`: dados de contato
+
+A página `/anuncie` apresenta os planos de destaque e abre o WhatsApp comercial para contato.
+
+## Scripts disponíveis
+
+```bash
+npm run dev          # Iniciar servidor de desenvolvimento
+npm run build        # Build de produção (executa validar antes)
+npm run checar       # Verificação de tipos TypeScript
+npm run validar      # Validação de dados dos bairros e pontos
+npm run importar     # Importar empresas (requer .env.local com Supabase)
+```
+
+## Publicação e monetização
+
+- Configure `NEXT_PUBLIC_SITE_URL=https://guiadosbairros.com` no ambiente de produção.
+- Execute as migrações `009_zonas_destaques.sql`, `010_excluir_categoria.sql` e
+  `011_guia_profissional.sql` no Supabase.
+- A página `/anuncie` oferece planos sugeridos e abre o WhatsApp. Substitua o número de exemplo
+  em `components/FormAnuncie.tsx` pelo WhatsApp comercial antes da publicação.
+- Comércios pagos usam `ativo`, `plano`, `destaque`, `foto`, `instagram` e `site`. O destaque
+  continua controlado por editor/admin no painel.
+- Domínio personalizado: aponte o DNS de `guiadosbairros.com` para a hospedagem e configure HTTPS.
 
 ## Painel de conteúdo
 

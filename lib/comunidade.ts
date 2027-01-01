@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { cache } from 'react';
 import { SUPABASE_ATIVO } from './supabase/config';
 import { clientePublico } from './supabase/publico';
 import type { EventoLocal, LocalComercial } from './tipos';
@@ -14,8 +17,17 @@ interface DadosLocalPublico extends LocalComercial {
   site?: string;
 }
 
+const lerLocaisExemplo = cache(async (cidade: string): Promise<LocalComercial[]> => {
+  try {
+    const dados = await readFile(path.join(process.cwd(), 'dados', 'cidades', cidade, 'locais.json'), 'utf8');
+    return JSON.parse(dados) as LocalComercial[];
+  } catch {
+    return [];
+  }
+});
+
 export async function listarLocais(cidade: string): Promise<LocalComercial[]> {
-  if (!SUPABASE_ATIVO) return [];
+  if (!SUPABASE_ATIVO) return lerLocaisExemplo(cidade);
   const db = clientePublico();
   let resultado = await db.from('locais')
     .select('id,tipo,bairro,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,dias,aberto_24h,oficial,em_destaque,ordem_destaque,rotulo_destaque,imagem,site,instagram')
