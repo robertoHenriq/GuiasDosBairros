@@ -141,7 +141,6 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
             <input
               name="categoria"
               required
-              defaultValue={valores.categoria}
               value={categoriaInput}
               onChange={lidarCategoriaInput}
               list="categorias-sugeridas"
