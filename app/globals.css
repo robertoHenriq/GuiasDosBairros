@@ -443,6 +443,10 @@ button, input, select, textarea, a, label, summary {
   .atalhos-painel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .campos-painel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .campo-largo { grid-column: 1 / -1; }
+  .grade-empresas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .grade-empresas > .mapa-caixa { height: 80vh; min-height: 600px; }
+  .grade-empresas > main, .grade-empresas > section, .grade-empresas > div:last-child { min-height: 80vh; }
+}
 }
 @media (min-width: 1000px) {
   .topo { grid-template-columns: auto 1fr minmax(240px, 340px); gap: 32px; }
