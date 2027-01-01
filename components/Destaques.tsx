@@ -15,7 +15,7 @@ export default function Destaques({ pontos, cidade }: { pontos: Destaque[]; cida
   const { selecionados, zonaSelecionada } = useGuia();
   const visiveis = ordenarDestaques(pontos.filter((p) =>
     (!selecionados.size || selecionados.has(grupoDe(p.categoria)))
-      && (!zonaSelecionada || zonaDoBairro(p.bairro) === zonaSelecionada))).slice(0, 6);
+      && (!zonaSelecionada || zonaDoBairro(p.bairro) === zonaSelecionada))).slice(0, 3);
 
   if (!visiveis.length) return <p className="aviso-filtro">Nenhum lugar nas categorias marcadas.</p>;
   return (
