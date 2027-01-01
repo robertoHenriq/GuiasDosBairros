@@ -7,11 +7,11 @@ export interface Marca {
   lat: number; lon: number; tipo: 'lugar' | 'empresa';
 }
 
-/** Lugares: círculo escuro. Empresas: quadrado na cor de destaque. O desenho diz a categoria. */
+/** Lugares: círculo escuro. Empresas: quadrado amarelo. O desenho diz a categoria. */
 export function registrarIcones(mapa: MapaGL, elemento: HTMLElement) {
   const css = getComputedStyle(elemento);
   const cor = (nome: string, reserva: string) => css.getPropertyValue(nome).trim() || reserva;
-  const escuro = cor('--texto', '#181612'), claro = cor('--fundo', '#f8f7f4');
+  const escuro = cor('--texto', '#14243f'), claro = cor('--fundo', '#faf6ec');
   const destaque = cor('--principal', '#1b5fbf'), sobreDestaque = cor('--sobre-principal', '#f8fbff');
 
   for (const tipo of ['lugar', 'empresa'] as const) {

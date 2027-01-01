@@ -10,19 +10,37 @@ import { salvarLocal, salvarOrdemDestaque, type ValoresLocal } from '../../acoes
 
 export const metadata = { title: 'Gerenciar locais', robots: { index: false } };
 
-interface Props { params: Promise<{ cidade: string }> }
+interface Props {
+  params: Promise<{ cidade: string }>;
+  searchParams: Promise<{ dias?: string; qtd?: string; busca?: string }>;
+}
 
-export default async function LocaisPainel({ params }: Props) {
+/** Quanto tempo e quantos cadastros a lista de recentes mostra. */
+const PERIODOS = [7, 30, 90];
+const QUANTIDADES = [5, 10, 20];
+const COLUNAS = 'id,bairro,tipo,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,aberto_24h,horario_texto,site,instagram,imagem,status,em_destaque,ordem_destaque,rotulo_destaque,atualizado_em';
+const UM_DIA = 86_400_000;
+
+export default async function LocaisPainel({ params, searchParams }: Props) {
   const { cidade } = await params;
   const configuracaoCidade = buscarCidade(cidade);
   if (!configuracaoCidade) notFound();
   const { supabase, pode } = await exigirLogin();
   if (!pode(cidade)) redirect('/painel');
-  const [bairros, consulta, categorias] = await Promise.all([
+  const filtro = await searchParams;
+  const dias = PERIODOS.includes(Number(filtro.dias)) ? Number(filtro.dias) : 30;
+  const quantidade = QUANTIDADES.includes(Number(filtro.qtd)) ? Number(filtro.qtd) : 10;
+  const busca = (filtro.busca ?? '').trim().slice(0, 120);
+  const locais = () => supabase.from('locais').select(COLUNAS).eq('cidade', cidade);
+  // sem busca: só o que mudou no período; com busca: qualquer cadastro pelo nome
+  const lista = busca
+    ? locais().ilike('nome', `%${busca.replace(/[\\%_]/g, '\\$&')}%`).order('nome').limit(quantidade)
+    : locais().gte('atualizado_em', new Date(Date.now() - dias * UM_DIA).toISOString())
+      .order('atualizado_em', { ascending: false }).limit(quantidade);
+  const [bairros, consulta, comDestaque, categorias] = await Promise.all([
     listarBairros(cidade),
-    supabase.from('locais')
-      .select('id,bairro,tipo,nome,categoria,descricao,endereco,telefone,whatsapp,lat,lon,abre,fecha,aberto_24h,horario_texto,site,instagram,imagem,status,em_destaque,ordem_destaque,rotulo_destaque')
-      .eq('cidade', cidade).order('nome'),
+    lista,
+    locais().eq('em_destaque', true).order('nome'),
     supabase.from('categorias').select('id,nome').eq('cidade', cidade).eq('entidade', 'local').order('nome'),
   ]);
   const opcoes = categorias.data ?? [];
@@ -32,7 +50,7 @@ export default async function LocaisPainel({ params }: Props) {
     site: '', instagram: '', imagem: '', status: 'pendente', emDestaque: 'false',
     posicaoDestaque: '', rotuloDestaque: '',
   };
-  const destaques = [...(consulta.data ?? [])].filter((local) => local.em_destaque)
+  const destaques = [...(comDestaque.data ?? [])]
     .sort((a, b) => (a.ordem_destaque ?? Number.POSITIVE_INFINITY) - (b.ordem_destaque ?? Number.POSITIVE_INFINITY)
       || a.nome.localeCompare(b.nome, 'pt'));
 
@@ -86,8 +104,27 @@ export default async function LocaisPainel({ params }: Props) {
         )}
       </section>
       <section className="editor-painel">
-        <h2>Cadastros existentes <span className="contador-painel">{consulta.data?.length ?? '—'}</span></h2>
-        {!consulta.error && !consulta.data?.length && <p>Nenhum local cadastrado nesta cidade.</p>}
+        <h2>{busca ? 'Resultado da busca' : 'Adicionados ou editados recentemente'}
+          {' '}<span className="contador-painel">{consulta.data?.length ?? '—'}</span></h2>
+        <form className="filtro-recentes" method="get">
+          <label>Período
+            <select name="dias" defaultValue={dias} key={`d${dias}`}>
+              {PERIODOS.map((d) => <option key={d} value={d}>Últimos {d} dias</option>)}
+            </select>
+          </label>
+          <label>Mostrar até
+            <select name="qtd" defaultValue={quantidade} key={`q${quantidade}`}>
+              {QUANTIDADES.map((q) => <option key={q} value={q}>{q} cadastros</option>)}
+            </select>
+          </label>
+          <label className="campo-busca">Procurar um cadastro mais antigo
+            <input type="search" name="busca" defaultValue={busca} key={busca} placeholder="Nome do local" />
+          </label>
+          <button>Atualizar lista</button>
+        </form>
+        {!consulta.error && !consulta.data?.length && (
+          <p>{busca ? 'Nenhum cadastro com esse nome.' : `Nada foi adicionado ou editado nos últimos ${dias} dias.`}</p>
+        )}
         {consulta.data?.map((local) => {
           const valores: ValoresLocal = {
             nome: local.nome, tipo: local.tipo, bairro: local.bairro, categoria: local.categoria,
@@ -105,6 +142,7 @@ export default async function LocaisPainel({ params }: Props) {
             <details className="registro-painel" key={local.id}>
               <summary>
                 <span><strong>{local.nome}</strong><small>{bairroNome} · {local.categoria}
+                  {` · ${new Date(local.atualizado_em).toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' })}`}
                   {local.em_destaque && ` · ${local.rotulo_destaque || 'Destaque'}${local.ordem_destaque ? ` #${local.ordem_destaque}` : ''}`}
                 </small></span>
                 <span className={`status-painel ${local.status}`}>{local.status}</span>

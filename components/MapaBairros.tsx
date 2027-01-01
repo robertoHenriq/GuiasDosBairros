@@ -135,7 +135,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         layers: [
           { id: 'mar', type: 'background', paint: { 'background-color': cor('--mar') } },
           { id: 'ruas', type: 'raster', source: 'ruas', paint: {
-            'raster-saturation': -0.85,
+            'raster-saturation': -0.35,
             'raster-brightness-max': matchMedia('(prefers-color-scheme: dark)').matches ? 0.5 : 1,
           } },
           {

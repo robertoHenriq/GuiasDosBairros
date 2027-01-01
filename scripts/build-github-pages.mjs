@@ -27,8 +27,13 @@ export default function Painel() {
 }
 `],
 ]);
-const rotasDeServidor = ['empresas/[cidade]', 'google/[cidade]', 'google-foto', 'importar/[provedor]']
-  .map((r) => path.join(raiz, 'app', 'api', ...r.split('/'), 'route.ts'));
+const rotasDeServidor = [
+  ...['empresas/[cidade]', 'google/[cidade]', 'google-foto', 'importar/[provedor]']
+    .map((r) => path.join(raiz, 'app', 'api', ...r.split('/'), 'route.ts')),
+  // páginas do painel que precisam de servidor (ficam fora da versão estática)
+  ...['', 'categorias', 'eventos', 'locais']
+    .map((r) => path.join(raiz, 'app', 'painel', '[cidade]', r, 'page.tsx')),
+];
 const rotasMovidas = [];
 const originais = new Map();
 let proxyMovido = false;

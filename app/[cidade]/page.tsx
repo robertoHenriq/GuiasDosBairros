@@ -27,7 +27,6 @@ export default async function PaginaCidade({ params }: Props) {
     lerPontos(cidade.slug),
   ]);
   const pontosReais = pontos.filter((ponto) => !ponto.exemplo);
-  const zonas = new Set(bairros.map((bairro) => bairro.zona).filter(Boolean)).size;
 
   return (
     <section className="pagina-cidade surgir">
@@ -40,7 +39,6 @@ export default async function PaginaCidade({ params }: Props) {
       <div className="estatisticas" aria-label="Resumo da cidade">
         <div><strong>{bairros.length}</strong><span>bairros</span></div>
         <div><strong>{pontos.length}</strong><span>lugares mapeados</span></div>
-        {zonas > 0 && <div><strong>{zonas}</strong><span>zonas</span></div>}
       </div>
 
       <div className="secao-bairros" id="bairros">
