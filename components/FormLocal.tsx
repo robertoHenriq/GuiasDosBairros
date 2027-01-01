@@ -1,8 +1,42 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, useCallback } from 'react';
 import type { EstadoLocal, ValoresLocal } from '@/app/painel/acoes';
 import SeletorLocalizacao from './SeletorLocalizacao';
+
+// Categorias sugeridas para autocompletar (em ordem de uso comum)
+const CATEGORIAS_SUGERIDAS = [
+  'Restaurante', 'Café', 'Padaria', 'Mercado', 'Farmácia', 'Roupa', 'Eletrônicos',
+  'Móveis', 'Automotivo', 'Beleza', 'Saúde', 'Educação', 'Serviços', 'Outro',
+  'Posto de combustível', 'Posto de gasolina', 'Posto Shell', 'Posto Petrobras',
+  'Posto Ipiranga', 'Posto BR', 'Posto Raízen', 'Posto de gasolina', 'Posto diesel',
+  'Supermercado', 'Hipermercado', 'Minimercado', 'Mercearia', 'Lanchonete',
+  'Hamburgueria', 'Pizzaria', 'Sushi', 'Japonês', 'Italiano', 'Mexicano',
+  'Academia', 'Clínica', 'Hospital', 'Consultório', 'Dentista', 'Veterinário',
+  'Advogado', 'Contador', 'Engenheiro', 'Arquiteto', 'Psicólogo',
+  'Escola', 'Creche', 'Universidade', 'Curso', 'Idiomas',
+  'Hotel', 'Pousada', 'Hostel', 'Motéis', 'Alojamento',
+  'Banco', 'Lotérica', 'Correios', 'Cartório', 'Prefeitura',
+  'Salão', 'Barbearia', 'Estética', 'Massagem', 'Spa',
+  'Academia', 'Crossfit', 'Yoga', 'Pilates', 'Personal trainer',
+  'Mecânica', 'Elétrica', 'Funilaria', 'Pneus', 'Lavagem',
+  'Pet shop', 'Agropecuária', 'Jardinagem', 'Construção',
+  'Ferragens', 'Tinta', 'Elétrica', 'Hidráulica', 'Moveis',
+  'Decoração', 'Iluminação', 'Eletrodomésticos', 'Celulares',
+  'Informática', 'Games', 'Livraria', 'Papelaria', 'Presentes',
+  'Flores', 'Velas', 'Artesanato', 'Brinquedos', 'Roupas infantis',
+  'Sapatos', 'Bolsas', 'Acessórios', 'Joias', 'Relógios',
+  'Ótica', 'Auditiva', 'Ortopedia', 'Fisioterapia', 'Fonoaudiólogo',
+  'Terapeuta', 'Nutricionista', 'Personal', 'Massoterapeuta',
+  'Advocacia', 'Contabilidade', 'Seguros', 'Corretora', 'Imobiliária',
+  'Taxis', 'Motorista', 'Transporte', 'Mudança', 'Frete',
+  'Delivery', 'Motoboy', 'Encomendas', 'Logística',
+  'Eventos', 'Buffet', 'Decorador', 'Fotógrafo', 'Filmagem',
+  'Música', 'DJ', 'Banda', 'Sonorização', 'Iluminação',
+  'Limpeza', 'Dedetização', 'Desentupimento', 'Vigilância',
+  'Segurança', 'Portaria', 'Limpeza pública', 'Jardinagem pública',
+  'Outro',
+];
 
 interface Props {
   acao: (anterior: EstadoLocal, form: FormData) => Promise<EstadoLocal>;
@@ -19,35 +53,117 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
   const [mostrarMapa, setMostrarMapa] = useState(false);
   const [emDestaque, setEmDestaque] = useState(inicial.emDestaque === 'true');
 
+  // Categorias filtradas para sugestão
+  const [categoriaInput, setCategoriaInput] = useState(valores.categoria);
+  const categoriasFiltradas = CATEGORIAS_SUGERIDAS.filter((c) =>
+    c.toLowerCase().includes(categoriaInput.toLowerCase())
+  ).slice(0, 8);
+
+  // Campos obrigatórios para verificar progresso
+  const camposObrigatorios = [
+    { chave: 'nome', label: 'Nome do local', preenchido: !!valores.nome?.trim() },
+    { chave: 'tipo', label: 'Tipo (Estabelecimento/Serviço)', preenchido: !!valores.tipo },
+    { chave: 'bairro', label: 'Bairro', preenchido: !!valores.bairro?.trim() },
+    { chave: 'categoria', label: 'Categoria', preenchido: !!valores.categoria?.trim() },
+    { chave: 'endereco', label: 'Endereço', preenchido: !!valores.endereco?.trim() },
+    { chave: 'coordenadas', label: 'Localização no mapa', preenchido: !!valores.coordenadas?.trim() },
+  ];
+
+  const preenchidos = camposObrigatorios.filter((c) => c.preenchido).length;
+  const progresso = Math.round((preenchidos / camposObrigatorios.length) * 100);
+  const camposFaltando = camposObrigatorios.filter((c) => !c.preenchido).map((c) => c.label);
+
+  const lidarCategoriaInput = useCallback((evento: React.ChangeEvent<HTMLInputElement>) => {
+    setCategoriaInput(evento.target.value);
+  }, []);
+
+  const selecionarCategoria = useCallback((categoria: string) => {
+    setCategoriaInput(categoria);
+  }, []);
+
   return (
-    <form action={enviar} className="form-painel">
+    <form action={enviar} className="form-painel" noValidate>
       {estado.erro && <p className="mensagem-painel erro" role="alert">{estado.erro}</p>}
       {estado.ok && <p className="mensagem-painel sucesso" role="status">Local salvo com sucesso.</p>}
-      <p className="ajuda-form">Preencha os dados principais e marque o ponto no mapa. Você pode editar tudo depois.</p>
+
+      {/* Indicador de progresso */}
+      <div className="progresso-cadastro">
+        <div className="progresso-titulo">
+          <span>Preenchimento do cadastro</span>
+          <span className="progresso-numero">{progresso}%</span>
+        </div>
+        <div className="progresso-barra">
+          <div
+            className="progresso-preenchido"
+            style={{ width: `${progresso}%` }}
+            role="progressbar"
+            aria-valuenow={progresso}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          />
+        </div>
+        {camposFaltando.length > 0 && (
+          <div className="progresso-faltando">
+            <span>⚠️ Ainda falta: </span>
+            <span>{camposFaltando.join(', ')}</span>
+          </div>
+        )}
+      </div>
+
+      <p className="ajuda-form">Preencha os campos abaixo. Campos obrigatórios são marcados com <span className="obrigatorio">*</span>.</p>
+
       <div className="campos-painel">
-        <label className="campo-largo">Nome do local
+        <label className="campo-largo">
+          <span className="label-com-obrigatorio">Nome do local <span className="obrigatorio">*</span></span>
           <input name="nome" required minLength={2} maxLength={120} defaultValue={valores.nome}
             placeholder="Ex.: Unidade de Saúde da Família" />
         </label>
-        <label>O que você está cadastrando?
+
+        <label>
+          <span className="label-com-obrigatorio">O que você está cadastrando? <span className="obrigatorio">*</span></span>
           <select name="tipo" required defaultValue={valores.tipo}>
-            <option value="comercio">Estabelecimento</option>
+            <option value="comercio">Estabelecimento (comércio, empresa)</option>
             <option value="servico_publico">Serviço ou espaço público</option>
           </select>
         </label>
-        <label>Bairro
+
+        <label>
+          <span className="label-com-obrigatorio">Bairro <span className="obrigatorio">*</span></span>
           <select name="bairro" required defaultValue={valores.bairro}>
             <option value="" disabled>Selecione o bairro</option>
             {bairros.map((bairro) => <option key={bairro.slug} value={bairro.slug}>{bairro.nome}</option>)}
           </select>
         </label>
-        <label>Categoria
-          <select name="categoria" required defaultValue={valores.categoria}>
-            <option value="" disabled>Selecione a categoria</option>
-            {categorias.map((categoria) => <option key={categoria} value={categoria}>{categoria}</option>)}
-          </select>
+
+        <label>
+          <span className="label-com-obrigatorio">Categoria <span className="obrigatorio">*</span></span>
+          <div className="campo-categoria-com-sugestao">
+            <input
+              name="categoria"
+              required
+              defaultValue={valores.categoria}
+              value={categoriaInput}
+              onChange={lidarCategoriaInput}
+              list="categorias-sugeridas"
+              placeholder="Ex.: Posto de combustível, Restaurante, Escola..."
+              autoComplete="off"
+            />
+            <datalist id="categorias-sugeridas">
+              {categoriasFiltradas.map((cat) => (
+                <option key={cat} value={cat} onClick={() => selecionarCategoria(cat)} />
+              ))}
+              {categorias.map((cat) => (
+                <option key={`existente-${cat}`} value={cat} />
+              ))}
+            </datalist>
+            <small className="dica-categoria">
+              Digite para sugerir (ex.: "Posto" → Posto de combustível)
+            </small>
+          </div>
         </label>
-        <label className="campo-largo">Endereço
+
+        <label className="campo-largo">
+          <span className="label-com-obrigatorio">Endereço <span className="obrigatorio">*</span></span>
           <input name="endereco" required minLength={5} maxLength={200} defaultValue={valores.endereco}
             placeholder="Rua, número e complemento" />
         </label>
@@ -55,7 +171,8 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
 
       <fieldset className="grupo-form">
         <legend>Localização</legend>
-        <label>Latitude, longitude
+        <label>
+          <span className="label-com-obrigatorio">Latitude, longitude <span className="obrigatorio">*</span></span>
           <input name="coordenadas" required placeholder="-7.11510, -34.82310" value={coordenadas}
             onChange={(evento) => setCoordenadas(evento.target.value)} />
         </label>
@@ -128,6 +245,7 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
           </select>
         </label>
       </div>
+
       <button className="botao-principal" disabled={enviando}>
         {enviando ? 'Salvando…' : modo === 'criar' ? 'Cadastrar local' : 'Salvar alterações'}
       </button>

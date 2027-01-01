@@ -303,6 +303,94 @@ summary { cursor: pointer; padding: 4px 0; }
 .filtro-recentes label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
 .filtro-recentes .campo-busca { flex: 1 1 220px; }
 
+/* ===== Progresso do cadastro ===== */
+.progresso-cadastro {
+  margin: 12px 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  padding: 12px 16px;
+}
+.progresso-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.progresso-titulo span:first-child {
+  font-weight: 700;
+  color: var(--texto);
+}
+.progresso-numero {
+  font: 700 14px var(--titulo);
+  color: var(--principal);
+}
+.progresso-barra {
+  height: 8px;
+  background: var(--mar);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progresso-preenchido {
+  height: 100%;
+  background: var(--principal);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.progresso-faltando {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--texto);
+}
+.progresso-faltando span:first-child {
+  color: #bd4141;
+  font-weight: 700;
+}
+
+/* ===== Campo obrigatório ===== */
+.obrigatorio {
+  color: #bd4141;
+  font-weight: 800;
+}
+.label-com-obrigatorio {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+/* ===== Categoria com sugestão ===== */
+.campo-categoria-com-sugestao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dica-categoria {
+  font-size: 11px;
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* ===== Prevenir tela seguindo o mouse ===== */
+* {
+  touch-action: manipulation;
+}
+button, input, select, textarea, a, label, summary {
+  cursor: inherit;
+}
+.mapa-ponto, .mapa-caixa {
+  touch-action: none;
+}
+
+/* ===== Formulário painel ===== */
+.form-painel {
+  position: static;
+}
+.form-painel * {
+  position: static;
+}
+
 /* telas largas: fica no fim para vencer as regras base */
 @media (min-width: 800px) {
   .grade { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 36px; }
