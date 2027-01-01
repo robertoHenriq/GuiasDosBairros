@@ -17,10 +17,17 @@ const lerTodoConteudo = cache(async (cidade: string) => {
   const tudo = await ler<Record<string, ConteudoBairro>>(cidade, 'conteudo.json');
   if (!SUPABASE_ATIVO) return tudo;
 
-  const { data, error } = await clientePublico()
+  let consulta: any = await clientePublico()
     .from('conteudo_bairro')
-    .select('slug, descricao, historia, curiosidades, zona, oficial')
+    .select('slug, descricao, historia, curiosidades, zona, oficial, bandeira, fotos')
     .eq('cidade', cidade);
+  if (consulta.error && ['42703', 'PGRST204'].includes(consulta.error.code ?? '')) {
+    consulta = await clientePublico()
+      .from('conteudo_bairro')
+      .select('slug, descricao, historia, curiosidades, zona, oficial')
+      .eq('cidade', cidade);
+  }
+  const { data, error } = consulta;
   if (error) console.warn('Supabase indisponível, usando só os arquivos:', error.message);
 
   for (const r of data ?? []) {
@@ -31,6 +38,8 @@ const lerTodoConteudo = cache(async (cidade: string) => {
       curiosidades: r.curiosidades?.length ? r.curiosidades : undefined,
       zona: r.zona || undefined,
       oficial: r.oficial,
+      bandeira: r.bandeira || undefined,
+      fotos: Array.isArray(r.fotos) ? r.fotos : undefined,
     };
   }
   return tudo;
@@ -45,16 +54,25 @@ export const lerPontos = cache(async (cidade: string): Promise<Ponto[]> => {
 
   const { data, error } = await clientePublico()
     .from('pontos')
-    .select('id, bairro, nome, categoria, tags, lat, lon, horario, descricao, oficial')
+    .select('*') // inclui "fonte" quando a 005 já foi aplicada
     .eq('cidade', cidade)
     .order('nome');
   if (error) {
     console.warn('Não li os pontos do Supabase:', error.message);
     return arquivo;
   }
+  // um ponto importado para o banco (seed-pontos.sql) não pode aparecer duas vezes
+  const noBanco = new Set(data.map((p) => p.fonte).filter(Boolean));
   return [
-    ...arquivo.filter((p) => !p.exemplo),
-    ...data.map((p) => ({ ...p, id: `ponto-${p.id}`, horario: p.horario ?? undefined })),
+    ...arquivo.filter((p) => !p.exemplo && !(p.fonte && noBanco.has(p.fonte))),
+    ...data.map((p): Ponto => ({
+      id: `ponto-${p.id}`, bairro: p.bairro, nome: p.nome, categoria: p.categoria, tags: p.tags,
+      lat: p.lat, lon: p.lon, horario: p.horario ?? undefined, descricao: p.descricao,
+      isFeatured: Boolean(p.em_destaque),
+      featuredRank: p.ordem_destaque == null ? null : Number(p.ordem_destaque),
+      featuredLabel: p.rotulo_destaque ?? undefined,
+      oficial: p.oficial, fonte: p.fonte ?? undefined, licenca: p.licenca ?? undefined,
+    })),
   ];
 });
 

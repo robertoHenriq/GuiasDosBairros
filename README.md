@@ -37,9 +37,12 @@ Depois de editar em produção, gere o site de novo (`npm run build`).
 
 ## Pontos turísticos
 
-Em `dados/cidades/joao-pessoa/pontos.json`. Os três que vêm no arquivo são **exemplos fictícios**
-(`"exemplo": true`): troque por lugares reais antes de publicar. `npm run validar` confere se cada
-ponto está dentro do bairro informado.
+Em `dados/cidades/joao-pessoa/pontos.json`. A versão atual contém pontos reais relevantes de João
+Pessoa, sem registros marcados como exemplos. `npm run validar` confere se cada ponto está dentro
+do bairro informado e aplica tolerância configurável para contornos aproximados.
+
+Os contornos dos bairros ainda são aproximados; veja `docs/POLIGONOS.md` antes de decisões de
+geolocalização comercial ou uso administrativo.
 
 Outros campos de `conteudo.json`: `historia`, `resumo` (lista de `rotulo`/`valor`), `zona`
 (ativa o filtro por zona), `bandeira` e `fotos` (`arquivo`, `legenda`, `credito`), com os
@@ -53,3 +56,22 @@ Veja `docs/SUPABASE.md`. Teste das permissões (PostgreSQL local): `sh supabase/
 
 Vêm de https://github.com/paulovitorweb/geodata-jp, que não tem arquivo de licença.
 Peça permissão ao autor ou à Prefeitura antes de uso comercial.
+
+## Publicação e monetização
+
+- Configure `NEXT_PUBLIC_SITE_URL=https://guiadosbairros.com` no ambiente de produção.
+- Execute as migrações `009_zonas_destaques.sql`, `010_excluir_categoria.sql` e
+  `011_guia_profissional.sql` no Supabase.
+- A página `/anuncie` oferece planos sugeridos e abre o WhatsApp. Substitua o número de exemplo
+  em `components/FormAnuncie.tsx` pelo WhatsApp comercial antes da publicação.
+- Comércios pagos usam `ativo`, `plano`, `destaque`, `foto`, `instagram` e `site`. O destaque
+  continua controlado por editor/admin no painel.
+- Domínio personalizado: aponte o DNS de `guiadosbairros.com` para a hospedagem e configure HTTPS.
+
+## Google Business Profile
+
+- Cadastre a entidade como “Guia e mapa de bairros” somente se a plataforma tiver endereço
+  físico atendido; não use endereço particular para ocultar a atividade.
+- Mantenha nome, endereço, telefone, horário e site iguais aos dados da página `/anuncie`.
+- Solicite avaliações após atendimento real e não ofereça contrapartida por avaliações positivas.
+- Atualize fotos reais, responda perguntas e use posts para divulgar anúncios e eventos.

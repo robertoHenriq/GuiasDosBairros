@@ -38,6 +38,9 @@ export interface Foto { arquivo: string; legenda: string; credito: string; }
 export interface Ponto {
   id: string; nome: string; bairro: string; categoria: string; tags: string[];
   lat: number; lon: number; horario?: string; descricao: string;
+  isFeatured?: boolean;
+  featuredRank?: number | null;
+  featuredLabel?: string;
   exemplo?: boolean; // dado fictício, para mostrar o formato
   oficial?: boolean;
   fonte?: string;
@@ -48,6 +51,7 @@ export interface ItemBusca { titulo: string; detalhe: string; href: string; text
 
 export interface LocalComercial {
   id: number;
+  tipo: 'comercio' | 'servico_publico';
   bairro: string;
   nome: string;
   categoria: string;
@@ -62,12 +66,22 @@ export interface LocalComercial {
   dias: number[];
   aberto_24h: boolean;
   oficial: boolean;
+  isFeatured: boolean;
+  featuredRank: number | null;
+  featuredLabel?: string;
+  destaque?: boolean;
+  plano?: 'basico' | 'destaque' | 'premium';
+  ativo?: boolean;
+  foto?: string;
+  instagram?: string;
+  site?: string;
 }
 
 export interface EventoLocal {
   id: number;
   bairro: string;
   nome: string;
+  categoria: string;
   descricao: string;
   inicio: string;
   fim?: string;
@@ -75,4 +89,39 @@ export interface EventoLocal {
   lat?: number;
   lon?: number;
   oficial: boolean;
+}
+
+/** Formato único de empresa: banco, OpenStreetMap, Google e importações. */
+export interface NormalizedCompany {
+  id: string;
+  nome: string;
+  categoria: string;
+  descricao: string;
+  bairro: string; // slug
+  endereco: string;
+  lat: number;
+  lon: number;
+  /** Foto vinda de uma API de lugares (OSM, Wikimedia ou Google). */
+  fotoApi?: string;
+  /** Imagem cadastrada no nosso banco. */
+  imagem?: string;
+  creditoFoto?: { texto: string; url?: string };
+  telefone?: string;
+  horario?: string;
+  nota?: number;
+  avaliacoes?: number;
+  fonte: 'guia' | 'importado' | 'osm' | 'google';
+  placeId?: string;
+  facebook?: string;
+  site?: string;
+  instagram?: string;
+  palavrasChave?: string[];
+  isFeatured: boolean;
+  featuredRank?: number | null;
+  featuredLabel?: string;
+  destaque?: boolean;
+  plano?: 'basico' | 'destaque' | 'premium';
+  ativo?: boolean;
+  foto?: string;
+  zona?: import('./zonesConfig').ZoneId;
 }

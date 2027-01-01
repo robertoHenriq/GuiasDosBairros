@@ -27,6 +27,14 @@ export default function Painel() {
 }
 `],
 ]);
+const rotasDeServidor = [
+  ...['empresas/[cidade]', 'google/[cidade]', 'google-foto', 'importar/[provedor]']
+    .map((r) => path.join(raiz, 'app', 'api', ...r.split('/'), 'route.ts')),
+  // páginas do painel que precisam de servidor (ficam fora da versão estática)
+  ...['', 'categorias', 'eventos', 'locais']
+    .map((r) => path.join(raiz, 'app', 'painel', '[cidade]', r, 'page.tsx')),
+];
+const rotasMovidas = [];
 const originais = new Map();
 let proxyMovido = false;
 let editorMovido = false;
@@ -40,11 +48,17 @@ const ambiente = {
     ?? `https://${proprietario}.github.io/${repositorio}`,
   NEXT_PUBLIC_SUPABASE_URL: '',
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '',
+  NEXT_PUBLIC_ESTATICO: 'true',
+  NEXT_PUBLIC_GOOGLE_PLACES: '',
 };
 
 try {
   await rename(proxy, proxyDesativado);
   proxyMovido = true;
+  for (const rota of rotasDeServidor) {
+    await rename(rota, `${rota}.pages-disabled`);
+    rotasMovidas.push(rota);
+  }
   for (const [arquivo, substituto] of substitutos) {
     originais.set(arquivo, await readFile(arquivo));
     await writeFile(arquivo, substituto);
@@ -83,5 +97,6 @@ try {
       await writeFile(arquivo, conteudo);
     }
   }
+  for (const rota of rotasMovidas) await rename(`${rota}.pages-disabled`, rota);
   if (proxyMovido) await rename(proxyDesativado, proxy);
 }

@@ -1,0 +1,30 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+import type { NormalizedCompany } from '@/lib/tipos';
+import { imagensDaEmpresa } from '@/services/mergeService';
+
+/** Tenta as imagens em ordem; se uma quebrar, passa para a próxima. */
+export default function FotoEmpresa({ empresa: e }: { empresa: NormalizedCompany }) {
+  const opcoes = imagensDaEmpresa(e);
+  const [falhas, setFalhas] = useState(0);
+  const atual = opcoes[Math.min(falhas, opcoes.length - 1)];
+  const ilustrativa = falhas >= opcoes.length - 1;
+  const proxima = useCallback(() => setFalhas((n) => n + 1), []);
+
+  return (
+    <>
+      {/* <img> simples: as fotos vêm de endereços externos variados */}
+      <img key={atual} src={atual} alt={ilustrativa ? '' : `Fachada de ${e.nome}`} width={640} height={400}
+        loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={ilustrativa ? undefined : proxima}
+        // a imagem pode ter falhado antes de o JavaScript carregar
+        ref={(img) => { if (!ilustrativa && img?.complete && !img.naturalWidth) proxima(); }} />
+      {ilustrativa ? <span className="empresa-credito">Imagem ilustrativa</span>
+        : atual === e.fotoApi && e.creditoFoto && (
+          e.creditoFoto.url
+            ? <a className="empresa-credito acao" href={e.creditoFoto.url} target="_blank" rel="noopener noreferrer">Foto: {e.creditoFoto.texto}</a>
+            : <span className="empresa-credito">Foto: {e.creditoFoto.texto}</span>
+        )}
+    </>
+  );
+}

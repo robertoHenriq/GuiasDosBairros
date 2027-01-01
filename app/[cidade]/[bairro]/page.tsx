@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Filtravel, { AvisoFiltro } from '@/components/guia/Filtravel';
 import { lerConteudo, lerPontos, listarBairros } from '@/lib/bairros';
 import { buscarCidade, CIDADES } from '@/lib/cidades';
+import { ordenarDestaques } from '@/lib/destaques';
+import { configurarZona, zonaDoBairro } from '@/lib/zonesConfig';
+import ComerciosBairro from '@/components/ComerciosBairro';
+import { listarLocais } from '@/lib/comunidade';
 
 type Props = { params: Promise<{ cidade: string; bairro: string }> };
 
@@ -26,9 +31,21 @@ async function carregar(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await carregar(params);
+  const url = `${(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guiadosbairros.com').replace(/\/$/, '')}/${d?.cidade.slug}/${d?.bairro.slug}`;
   return d ? {
-    title: `${d.bairro.nome}, ${d.cidade.nome}`,
-    description: `Pontos turísticos, localização e informações do bairro ${d.bairro.nome}, em ${d.cidade.nome} (${d.cidade.uf}).`,
+    title: `Bairro ${d.bairro.nome}, João Pessoa - mapa e comércios`,
+    description: `Descubra pontos turísticos, história, lugares e comércios do bairro ${d.bairro.nome} em ${d.cidade.nome}, ${d.cidade.uf}. Veja mapa e como chegar.`,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website', locale: 'pt_BR', url,
+      title: `Bairro ${d.bairro.nome} | Guia dos Bairros`,
+      description: `Lugares, história e comércios em ${d.bairro.nome}, ${d.cidade.nome}.`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `Bairro ${d.bairro.nome} | Guia dos Bairros`,
+      description: `Explore ${d.bairro.nome} em João Pessoa.`,
+    },
   } : {};
 }
 
@@ -36,16 +53,49 @@ export default async function PaginaBairro({ params }: Props) {
   const d = await carregar(params);
   if (!d) notFound();
   const { cidade, bairro } = d;
-  const [conteudo, todos] = await Promise.all([
-    lerConteudo(cidade.slug, bairro.slug), lerPontos(cidade.slug),
+  const [conteudo, todos, locais] = await Promise.all([
+    lerConteudo(cidade.slug, bairro.slug), lerPontos(cidade.slug), listarLocais(cidade.slug),
   ]);
-  const pontos = todos.filter((p) => p.bairro === bairro.slug);
+  const pontos = ordenarDestaques(todos.filter((p) => p.bairro === bairro.slug));
+  const zonaId = zonaDoBairro(bairro.slug, bairro.nome);
+  const zona = zonaId ? configurarZona(zonaId) : null;
   const rota = (destino: string) =>
     'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino);
   const foto = (arquivo: string) => `/fotos/${cidade.slug}/${arquivo}`;
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://guiadosbairros.com').replace(/\/$/, '');
+  const localBusiness = locais.filter((local) => local.bairro === bairro.slug).map((local) => ({
+    '@type': 'LocalBusiness',
+    name: local.nome,
+    description: local.descricao,
+    address: { '@type': 'PostalAddress', addressLocality: cidade.nome, addressRegion: cidade.uf,
+      streetAddress: local.endereco, addressCountry: 'BR' },
+    geo: { '@type': 'GeoCoordinates', latitude: local.lat, longitude: local.lon },
+    telephone: local.telefone,
+    url: local.site,
+  }));
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Place',
+        name: bairro.nome,
+        description: conteudo.descricao,
+        url: `${base}/${cidade.slug}/${bairro.slug}`,
+        containedInPlace: { '@type': 'City', name: cidade.nome },
+      },
+      ...pontos.filter((p) => p.oficial).map((p) => ({
+        '@type': 'TouristAttraction',
+        name: p.nome,
+        description: p.descricao,
+        geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon },
+      })),
+      ...localBusiness,
+    ],
+  };
 
   return (
     <article className="pagina-bairro surgir" key={bairro.slug}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Link className="voltar" href={`/${cidade.slug}`}>← Todos os bairros</Link>
 
       <header className="cabecalho-bairro">
@@ -53,6 +103,10 @@ export default async function PaginaBairro({ params }: Props) {
           <Image src={foto(conteudo.bandeira)} alt={`Bandeira de ${bairro.nome}`} width={96} height={64} />
         )}
         <div>
+          {zona && <span className="badge-zona"
+            style={{ '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as React.CSSProperties}>
+            {zona.nome}
+          </span>}
           {conteudo.zona && <span className="bairro-zona">{conteudo.zona}</span>}
           <h1>{bairro.nome}</h1>
         </div>
@@ -60,10 +114,10 @@ export default async function PaginaBairro({ params }: Props) {
       </header>
 
       <p className="descricao-bairro">
-        {conteudo.descricao ?? 'O texto deste bairro ainda está sendo preparado.'}
+        {conteudo.descricao ?? 'Ainda não escrevemos sobre este bairro.'}
       </p>
       <a className="botao-como-chegar" href={rota(`${bairro.nome}, ${cidade.nome}, ${cidade.uf}`)} target="_blank" rel="noopener">
-        Como chegar ↗
+        Como chegar
       </a>
 
       {conteudo.historia && <><h2>História</h2><p className="longo">{conteudo.historia}</p></>}
@@ -85,11 +139,19 @@ export default async function PaginaBairro({ params }: Props) {
           ))}</>
       )}
 
-      <h2>Pontos turísticos e culturais</h2>
-      {!pontos.length && <p>Nenhum ponto cadastrado ainda.</p>}
+      <ComerciosBairro locais={locais} bairro={bairro.slug} />
+
+      <h2>Lugares para conhecer</h2>
+      {!pontos.length && <p>Ainda não cadastramos lugares neste bairro.</p>}
+      <AvisoFiltro categorias={pontos.map((p) => p.categoria)} zonas={pontos.map(() => zonaId)} />
       {pontos.map((p) => (
-        <section key={p.id} id={p.id} className="ponto">
+        <Filtravel como="section" categoria={p.categoria} zonaBairro={zonaId}
+          key={p.id} id={p.id} className={`ponto${p.isFeatured ? ' ponto-em-destaque' : ''}`}
+          style={p.isFeatured && zona ? { '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as React.CSSProperties : undefined}>
           <h3>{p.nome} {p.exemplo && <span className="selo">Exemplo</span>}
+            {p.isFeatured && <span className="selo-destaque">
+              ★ {p.featuredLabel || 'Destaque'}{p.featuredRank ? ` #${p.featuredRank}` : ''}
+            </span>}
             {p.oficial && <span className="selo oficial">✓ Oficial</span>}</h3>
           <small>{p.categoria}{p.horario && ` · ${p.horario}`}</small>
           <p>{p.descricao}</p>
@@ -99,8 +161,8 @@ export default async function PaginaBairro({ params }: Props) {
               {' · ODbL 1.0'}
             </p>
           )}
-          {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Rota ↗</a>}
-        </section>
+          {!p.exemplo && <a href={rota(`${p.lat},${p.lon}`)} target="_blank" rel="noopener">Traçar rota</a>}
+        </Filtravel>
       ))}
     </article>
   );

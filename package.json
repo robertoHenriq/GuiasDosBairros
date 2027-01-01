@@ -14,9 +14,11 @@
     "checar": "tsc --noEmit",
     "validar": "node scripts/validar-dados.mjs",
     "alimentar-dados": "node scripts/alimentar-dados.mjs",
-    "gerar-seed-pontos": "node scripts/gerar-seed-pontos.mjs"
+    "gerar-seed-pontos": "node scripts/gerar-seed-pontos.mjs",
+    "importar": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/importar-empresas.ts"
   },
   "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "maplibre-gl": "^5.24.2",

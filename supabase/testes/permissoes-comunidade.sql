@@ -58,9 +58,21 @@ update public.locais
 set status = 'aprovado'
 where id = :id;
 
+-- o dono não pode se dar um plano; só o administrador
 set teste.uid = '00000000-0000-0000-0000-000000000003';
+select set_config('teste.local', :'id', false) \g /dev/null
+call public.deve_falhar($c$
+  insert into public.locais_planos (local_id, plano_id, status)
+  values (current_setting('teste.local')::bigint, 'premium', 'ativo')
+$c$);
+call public.deve_falhar($c$
+  insert into public.avaliacoes (local_id, usuario, nota)
+  values (current_setting('teste.local')::bigint, '00000000-0000-0000-0000-000000000003', 5)
+$c$);
+set teste.uid = '00000000-0000-0000-0000-000000000001';
 insert into public.locais_planos (local_id, plano_id, status)
 values (:id, 'premium', 'ativo');
+set teste.uid = '00000000-0000-0000-0000-000000000003';
 
 insert into public.cupons (local_id, titulo, codigo, valido_ate)
 values (:id, 'Almoco', 'ALMOCO10', now() + interval '7 days');

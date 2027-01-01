@@ -26,6 +26,7 @@
       ]
     },
     "allowJs": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true
   },
   "include": ["proxy.ts", 
@@ -33,6 +34,8 @@
     "app",
     "components",
     "lib",
+    "services",
+    "scripts/importar-empresas.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
