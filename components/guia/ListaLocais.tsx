@@ -38,6 +38,13 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
   const destaques = filtrados.filter((local) => local.isFeatured);
   const normais = filtrados.filter((local) => !local.isFeatured);
 
+  // Quando não há busca ativa, mostra apenas 5 empresas.
+  // Quando o usuário pesquisa, mostra todos os resultados.
+  const buscaAtiva = palavras.length > 0;
+  const LIMIT_SEM_BUSCA = 5;
+  const destaquesParaMostrar = buscaAtiva ? destaques : destaques.slice(0, LIMIT_SEM_BUSCA);
+  const normaisParaMostrar = buscaAtiva ? normais : normais.slice(0, Math.max(0, LIMIT_SEM_BUSCA - destaquesParaMostrar.length));
+
   function cartao(local: LocalComercial) {
     const zonaId = zonaDe(local);
     const zona = zonaId ? configurarZona(zonaId) : null;
@@ -77,7 +84,7 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
         <BotoesCategoria grupos={grupos} contagem={contagemCategorias} rotulo="Filtrar locais por categoria" />
       </div>
       <p className="guia-total" role="status">{filtrados.length} {filtrados.length === 1 ? 'local encontrado' : 'locais encontrados'}</p>
-      {destaques.length > 0 && (
+      {destaquesParaMostrar.length > 0 && (
         <section className="secao-destaques-listagem" aria-labelledby="destaques-locais">
           <header className="cabecalho-destaques">
             <span className="secao-etiqueta">Setor de destaque</span>
@@ -85,16 +92,21 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
               Destaques{zonaSelecionada ? ` — ${configurarZona(zonaSelecionada).nome}` : ''}
             </h2>
           </header>
-          <div className="grade-listagem">{destaques.map(cartao)}</div>
+          <div className="grade-listagem">{destaquesParaMostrar.map(cartao)}</div>
         </section>
       )}
-      {normais.length > 0 && (
+      {normaisParaMostrar.length > 0 && (
         <>
-          {destaques.length > 0 && <h2 className="guia-outros-titulo">Outros estabelecimentos</h2>}
-          <div className="grade-listagem">{normais.map(cartao)}</div>
+          {destaquesParaMostrar.length > 0 && <h2 className="guia-outros-titulo">Outros estabelecimentos</h2>}
+          <div className="grade-listagem">{normaisParaMostrar.map(cartao)}</div>
         </>
       )}
-      {!filtrados.length && (
+      {!buscaAtiva && filtrados.length > LIMIT_SEM_BUSCA && (
+        <div className="estado-vazio" style={{ textAlign: 'center', marginTop: 16px }}>
+          <p>Mostrando os {LIMIT_SEM_BUSCA} primeiros resultados. <strong>Digite algo na busca acima para ver todos.</strong></p>
+        </div>
+      )}
+      {!buscaAtiva && filtrados.length === 0 && (
         <div className="estado-vazio">
           <strong>{locais.length ? 'Nenhum local corresponde aos filtros' : 'Ainda não há locais publicados'}</strong>
           <p>{locais.length ? 'Tente outra zona, categoria ou busca.' : 'Quando um cadastro for aprovado, ele aparece aqui.'}</p>
