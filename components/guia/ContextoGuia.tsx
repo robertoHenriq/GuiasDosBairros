@@ -68,7 +68,14 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], even
 
   useEffect(() => {
     let vivo = true;
-    void buscarEmpresasExternas(cidade, geo, comGoogle).then((r) => { if (vivo) setExternas(r); });
+    void buscarEmpresasExternas(cidade, geo, comGoogle)
+      .then((r) => { if (vivo) setExternas(r); })
+      .catch((erro) => {
+        if (vivo) {
+          console.error('Não foi possível carregar empresas externas:', erro);
+          setExternas({ osm: [], google: [] });
+        }
+      });
     return () => { vivo = false; };
   }, [cidade, geo, comGoogle]);
 

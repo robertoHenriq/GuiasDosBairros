@@ -489,13 +489,26 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
 
   useEffect(() => {
     if (!mapa || !marcadorParaCentralizar) return;
+    
     const marca = marcasRef.current.find((item) => item.mapId === marcadorParaCentralizar);
-    if (marca) {
-      mapa.flyTo({ center: [marca.lon, marca.lat], zoom: Math.max(mapa.getZoom(), 13) });
-      caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    
+    // Se o marcador não está carregado no mapa, precisamos garantir que ele seja adicionado
+    // Isso acontece quando o mapa está em outro nível de zoom ou o filtro está ativo
+    if (!marca) {
+      // Se não estamos no nível de bairros, vamos para lá primeiro
+      if (nivelRef.current !== 'bairros') {
+        void focarCidade();
+      }
+      // O marcador será adicionado no próximo ciclo quando os filtros forem reaplicados
+      // O limparCentralizacao será chamado no próximo effect cycle
+      return;
     }
+    
+    // Se o marcador está visível, faz zoom para ele
+    mapa.flyTo({ center: [marca.lon, marca.lat], zoom: Math.max(mapa.getZoom(), 13) });
+    caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     limparCentralizacao();
-  }, [mapa, marcadorParaCentralizar, limparCentralizacao]);
+  }, [mapa, marcadorParaCentralizar, limparCentralizacao, focarCidade, nivelRef.current]);
 
   function mostrarBrasil() {
     const atual = mapaRef.current;

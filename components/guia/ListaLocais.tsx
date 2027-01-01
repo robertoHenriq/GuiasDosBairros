@@ -13,6 +13,7 @@ import { useGuia } from './ContextoGuia';
 export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
   const { geo, selecionados, zonaSelecionada } = useGuia();
   const [busca, setBusca] = useState('');
+  const [limite, setLimite] = useState(5);
   const palavras = normalizar(useDeferredValue(busca)).split(/\s+/).filter(Boolean);
   const bairros = new Map(geo.features.map((feature) => [feature.properties.slug, feature.properties.nome]));
   const zonaDe = (local: LocalComercial) => zonaDoBairro(local.bairro, bairros.get(local.bairro));
@@ -42,8 +43,10 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
   // Quando o usuário pesquisa, mostra todos os resultados.
   const buscaAtiva = palavras.length > 0;
   const LIMITE_SEM_BUSCA = 5;
-  const destaquesParaMostrar = buscaAtiva ? destaques : destaques.slice(0, LIMITE_SEM_BUSCA);
-  const normaisParaMostrar = buscaAtiva ? normais : normais.slice(0, Math.max(0, LIMITE_SEM_BUSCA - destaquesParaMostrar.length));
+  const mostraTodos = buscaAtiva || filtrados.length <= LIMITE_SEM_BUSCA;
+  const destaquesParaMostrar = mostraTodos ? destaques : destaques.slice(0, LIMITE_SEM_BUSCA);
+  const normaisParaMostrar = mostraTodos ? normais : normais.slice(0, Math.max(0, LIMITE_SEM_BUSCA - destaquesParaMostrar.length));
+  const temMaisParaMostrar = !mostraTodos && filtrados.length > (destaquesParaMostrar.length + normaisParaMostrar.length);
 
   function cartao(local: LocalComercial) {
     const zonaId = zonaDe(local);
@@ -104,7 +107,8 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
       {!buscaAtiva && filtrados.length > LIMITE_SEM_BUSCA && (
         <div className="estado-vazio">
           <p style={{ textAlign: 'center', marginTop: 16 }}>
-            Mostrando os {LIMITE_SEM_BUSCA} primeiros resultados. <strong>Digite algo na busca acima para ver todos.</strong>
+            Mostrando os {destaquesParaMostrar.length + normaisParaMostrar.length} de {filtrados.length} resultados.
+            <button type="button" onClick={() => setLimite(limite + LIMITE_SEM_BUSCA)}>Ver mais →</button>
           </p>
         </div>
       )}

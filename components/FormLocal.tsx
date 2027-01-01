@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState, useCallback } from 'react';
+import { useActionState, useState, useCallback, useEffect } from 'react';
 import type { EstadoLocal, ValoresLocal } from '@/app/painel/acoes';
 import SeletorLocalizacao from './SeletorLocalizacao';
 
@@ -54,7 +54,13 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
   const [emDestaque, setEmDestaque] = useState(inicial.emDestaque === 'true');
 
   // Categorias filtradas para sugestão
-  const [categoriaInput, setCategoriaInput] = useState(valores.categoria);
+  const [categoriaInput, setCategoriaInput] = useState(valores.categoria ?? '');
+
+  // Sincroniza categoriaInput quando os valores mudam (ex: ao editar um ponto existente)
+  useEffect(() => {
+    setCategoriaInput(valores.categoria ?? '');
+  }, [valores.categoria]);
+
   const categoriasFiltradas = CATEGORIAS_SUGERIDAS.filter((c) =>
     c.toLowerCase().includes(categoriaInput.toLowerCase())
   ).slice(0, 8);
@@ -142,14 +148,26 @@ export default function FormLocal({ acao, bairros, categorias, inicial, modo }: 
               name="categoria"
               required
               value={categoriaInput}
-              onChange={lidarCategoriaInput}
+              onChange={(e) => {
+                lidarCategoriaInput(e);
+                // Quando o usuário seleciona uma opção do datalist, o valor do input muda
+                // e o onChange já captura. Para garantir a seleção correta, também
+                // verificamos se o valor digitado corresponde a uma categoria existente.
+                const valorDigitado = e.target.value;
+                const categoriaEncontrada = categoriasFiltradas.find(
+                  (c) => c.toLowerCase() === valorDigitado.toLowerCase()
+                );
+                if (categoriaEncontrada) {
+                  setCategoriaInput(categoriaEncontrada);
+                }
+              }}
               list="categorias-sugeridas"
               placeholder="Ex.: Posto de combustível, Restaurante, Escola..."
               autoComplete="off"
             />
             <datalist id="categorias-sugeridas">
               {categoriasFiltradas.map((cat) => (
-                <option key={cat} value={cat} onClick={() => selecionarCategoria(cat)} />
+                <option key={cat} value={cat} />
               ))}
               {categorias.map((cat) => (
                 <option key={`existente-${cat}`} value={cat} />
