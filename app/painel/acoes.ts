@@ -223,7 +223,7 @@ export async function excluirCategoria(
 export type ValoresLocal = Record<
   'nome' | 'tipo' | 'bairro' | 'categoria' | 'descricao' | 'endereco' | 'telefone' | 'whatsapp'
   | 'coordenadas' | 'horario' | 'site' | 'instagram' | 'imagem' | 'status' | 'emDestaque'
-  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo', string>;
+  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo' | 'abre' | 'fecha' | 'dias' | 'aberto_24h', string>;
 export interface EstadoLocal { erro?: string; ok?: boolean; valores?: ValoresLocal; }
 
 export async function salvarLocal(
@@ -247,6 +247,8 @@ export async function salvarLocal(
     emDestaque: form.get('em_destaque') === 'on' ? 'true' : 'false',
     posicaoDestaque: campo('ordem_destaque'), rotuloDestaque: campo('rotulo_destaque'),
     plano: campo('plano'), ativo: form.get('ativo') === 'on' ? 'true' : 'false',
+    abre: campo('abre'), fecha: campo('fecha'), dias: campo('dias'),
+    aberto_24h: form.get('aberto_24h') === 'on' ? 'true' : 'false',
   };
   const falha = (erro: string) => ({ erro, valores });
   if (!buscarCidade(cidade) || !pode(cidade)) return falha('Sem permissão para esta cidade.');
@@ -298,21 +300,44 @@ export async function salvarLocal(
     return falha('Use URLs HTTPS válidas; Instagram deve ser o link do perfil.');
   }
 
-  const dados = {
+  // Colunas básicas que existem na migração 003 (sempre disponíveis)
+  const dadosBasicos = {
     cidade, bairro: valores.bairro, nome: valores.nome, tipo, categoria: valores.categoria,
     descricao: valores.descricao, endereco: valores.endereco, telefone: valores.telefone || null,
-    whatsapp: whatsapp || null, lat, lon, horario_texto: valores.horario || null,
-    site, instagram, imagem, status,
+    whatsapp: whatsapp || null, lat, lon, status,
     ativo: valores.ativo !== 'false',
+  };
+
+  // Colunas avançadas que podem não existir se as migrações 006-011 não foram aplicadas
+  const dadosAvancados = {
+    abre: valores.abre ? valores.abre : undefined,
+    fecha: valores.fecha ? valores.fecha : undefined,
+    dias: valores.dias ? valores.dias.split(',').map((d) => Number(d.trim())).filter((d) => !isNaN(d)) : [0,1,2,3,4,5,6],
+    aberto_24h: valores.aberto_24h === 'true',
+    horario_texto: valores.horario || null,
+    site, instagram, imagem: imagem || null,
     plano: valores.plano || 'basico',
-    foto: imagem,
+    foto: imagem || null,
     em_destaque: valores.emDestaque === 'true',
     ordem_destaque: ordemDestaque,
     rotulo_destaque: valores.emDestaque === 'true' && valores.rotuloDestaque ? valores.rotuloDestaque : null,
   };
-  const { data, error } = id === null
-    ? await supabase.from('locais').insert(dados).select('id')
-    : await supabase.from('locais').update(dados).eq('id', id).eq('cidade', cidade).select('id');
+
+  // Tenta primeiro com todas as colunas (incluindo avançadas)
+  let { data, error } = id === null
+    ? await supabase.from('locais').insert({ ...dadosBasicos, ...dadosAvancados }).select('id')
+    : await supabase.from('locais').update({ ...dadosBasicos, ...dadosAvancados }).eq('id', id).eq('cidade', cidade).select('id');
+
+  // Se der erro de coluna não encontrada, tenta de novo com apenas colunas básicas
+  if (error && error.message?.includes("column") && error.message?.includes("does not exist")) {
+    console.warn('Colunas avançadas não encontradas, tentando com colunas básicas apenas:', error.message);
+    const resultado = id === null
+      ? await supabase.from('locais').insert(dadosBasicos).select('id')
+      : await supabase.from('locais').update(dadosBasicos).eq('id', id).eq('cidade', cidade).select('id');
+    data = resultado.data;
+    error = resultado.error;
+  }
+
   if (error || !data?.length) {
     console.error('Não foi possível salvar o local:', error?.message ?? 'nenhuma linha gravada');
     return falha(`Erro ao salvar no banco: ${error?.message ?? 'verifique os campos e tente novamente.'}`);
