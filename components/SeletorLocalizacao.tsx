@@ -47,6 +47,10 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
         layers: [{ id: 'ruas', type: 'raster', source: 'ruas' }],
       },
       dragRotate: false,
+      dragPan: false,
+      scrollZoom: false,
+      boxZoom: false,
+      keyboard: false,
     });
     mapa.addControl(new NavigationControl({ showCompass: false }));
     mapaRef.current = mapa;

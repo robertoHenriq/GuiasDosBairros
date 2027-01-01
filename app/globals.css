@@ -25,6 +25,45 @@ main { --principal: var(--cor-cidade, #1d4e9e); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 * { box-sizing: border-box; }
+
+/* ===== Prevenir tela seguindo o mouse / arrasto indesejado ===== */
+html, body {
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+img, svg, button, input, select, textarea, label, summary, a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Permitir seleção apenas em campos de texto e áreas de digitação */
+input, textarea, [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Elementos do mapa não devem arrastar a página */
+.mapa-ponto, .mapa-caixa, .maplibregl-canvas, .maplibregl-canvas-container {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+/* Botões e interativos: cursor normal, sem arrasto */
+button, .botao-principal, .botao-secundario {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
+
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.6 var(--corpo); -webkit-font-smoothing: antialiased; }
 main { max-width: 1240px; margin: auto; padding: 0 clamp(16px, 4vw, 40px) 64px; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 750; text-wrap: balance; }
