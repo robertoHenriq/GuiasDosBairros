@@ -41,9 +41,9 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
   // Quando não há busca ativa, mostra apenas 5 empresas.
   // Quando o usuário pesquisa, mostra todos os resultados.
   const buscaAtiva = palavras.length > 0;
-  const LIMIT_SEM_BUSCA = 5;
-  const destaquesParaMostrar = buscaAtiva ? destaques : destaques.slice(0, LIMIT_SEM_BUSCA);
-  const normaisParaMostrar = buscaAtiva ? normais : normais.slice(0, Math.max(0, LIMIT_SEM_BUSCA - destaquesParaMostrar.length));
+  const LIMITE_SEM_BUSCA = 5;
+  const destaquesParaMostrar = buscaAtiva ? destaques : destaques.slice(0, LIMITE_SEM_BUSCA);
+  const normaisParaMostrar = buscaAtiva ? normais : normais.slice(0, Math.max(0, LIMITE_SEM_BUSCA - destaquesParaMostrar.length));
 
   function cartao(local: LocalComercial) {
     const zonaId = zonaDe(local);
@@ -101,9 +101,11 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
           <div className="grade-listagem">{normaisParaMostrar.map(cartao)}</div>
         </>
       )}
-      {!buscaAtiva && filtrados.length > LIMIT_SEM_BUSCA && (
-        <div className="estado-vazio" style={{ textAlign: 'center', marginTop: 16px }}>
-          <p>Mostrando os {LIMIT_SEM_BUSCA} primeiros resultados. <strong>Digite algo na busca acima para ver todos.</strong></p>
+      {!buscaAtiva && filtrados.length > LIMITE_SEM_BUSCA && (
+        <div className="estado-vazio">
+          <p style={{ textAlign: 'center', marginTop: 16px }}>
+            Mostrando os {LIMITE_SEM_BUSCA} primeiros resultados. <strong>Digite algo na busca acima para ver todos.</strong>
+          </p>
         </div>
       )}
       {!buscaAtiva && filtrados.length === 0 && (
