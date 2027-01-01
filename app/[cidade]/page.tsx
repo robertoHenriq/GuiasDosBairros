@@ -106,7 +106,7 @@ export default async function PaginaCidade({ params }: Props) {
               </article>
             ))}
           </div>
-          <p style={{ textAlign: 'center', marginTop: 12px }}>
+          <p style={{ textAlign: 'center', marginTop: 12 }}>
             <a href={`/${cidade.slug}/locais`} style={{ color: 'var(--principal)', fontWeight: '700' }}>
               Ver todos os comércios →
             </a>

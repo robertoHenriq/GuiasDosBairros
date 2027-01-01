@@ -103,7 +103,7 @@ export default function ListaLocais({ locais }: { locais: LocalComercial[] }) {
       )}
       {!buscaAtiva && filtrados.length > LIMITE_SEM_BUSCA && (
         <div className="estado-vazio">
-          <p style={{ textAlign: 'center', marginTop: 16px }}>
+          <p style={{ textAlign: 'center', marginTop: 16 }}>
             Mostrando os {LIMITE_SEM_BUSCA} primeiros resultados. <strong>Digite algo na busca acima para ver todos.</strong>
           </p>
         </div>
