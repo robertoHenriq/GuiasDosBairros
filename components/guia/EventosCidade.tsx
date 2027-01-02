@@ -20,15 +20,6 @@ export default function EventosCidade() {
     return a.inicio.localeCompare(b.inicio);
   });
 
-  useEffect(() => {
-    if (!marcadorSelecionado?.startsWith('evento-')) return;
-    const card = document.getElementById(`cartao-${encodeURIComponent(marcadorSelecionado)}`);
-    if (!card) return;
-    const limites = card.getBoundingClientRect();
-    if (limites.top < 0 || limites.bottom > window.innerHeight) {
-      card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-    }
-  }, [marcadorSelecionado, ordenados]);
 
   return (
     <>

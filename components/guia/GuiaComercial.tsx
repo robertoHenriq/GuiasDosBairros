@@ -45,19 +45,12 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
   const normais = ordem === 'destaques' ? ordenadas.filter((e) => !e.isFeatured) : ordenadas;
   const destaquesVisiveis = destaques.slice(0, limite);
   const normaisVisiveis = normais.slice(0, Math.max(0, limite - destaquesVisiveis.length));
+  // só garante que o cartão correspondente exista na lista (sem rolar a página):
+  // passar o mouse sobre um marcador no mapa não deve empurrar a janela.
   useEffect(() => {
     if (!marcadorSelecionado?.startsWith('empresa-')) return;
     const indice = achadas.findIndex((empresa) => `empresa-${empresa.id}` === marcadorSelecionado);
     if (indice >= limite) setLimite(indice + 1);
-    const id = `cartao-${encodeURIComponent(marcadorSelecionado)}`;
-    requestAnimationFrame(() => {
-      const cartao = document.getElementById(id);
-      if (!cartao) return;
-      const caixa = cartao.getBoundingClientRect();
-      if (caixa.top < 0 || caixa.bottom > window.innerHeight) {
-        cartao.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-      }
-    });
   }, [marcadorSelecionado, achadas, limite]);
 
   const contagem = new Map<string, number>();
