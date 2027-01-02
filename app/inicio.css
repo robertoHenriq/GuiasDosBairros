@@ -11,7 +11,7 @@
   overflow: hidden;
   color: #fff;
 }
-.cena-amanhecer { position: absolute; inset: 0; }
+.cena-amanhecer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .cena-amanhecer svg { display: block; width: 100%; height: 100%; }
 .cena-amanhecer .camada-nuvens { transform: translateY(calc(var(--avanco, 0) * -30px)); }
 .cena-amanhecer .camada-aves { transform: translateX(calc(var(--avanco, 0) * 60px)); }
@@ -41,7 +41,7 @@
 .botao-vamos-conferir svg { transition: transform .18s ease; }
 .botao-vamos-conferir:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -8px #00000077; }
 .botao-vamos-conferir:hover svg { transform: translateX(4px); }
-.herói-onda { position: absolute; z-index: 1; right: 0; bottom: -1px; left: 0; width: 100%; height: 56px; }
+.herói-onda { position: absolute; z-index: 0; pointer-events: none; right: 0; bottom: -1px; left: 0; width: 100%; height: 56px; }
 
 .revelar { opacity: 0; transform: translateY(18px); transition: opacity .55s ease var(--atraso, 0ms), transform .55s ease var(--atraso, 0ms); }
 .revelar.visivel { opacity: 1; transform: none; }
