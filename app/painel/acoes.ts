@@ -253,7 +253,7 @@ export async function salvarLocal(
     posicaoDestaque: campo('ordem_destaque'), rotuloDestaque: campo('rotulo_destaque'),
     plano: campo('plano'), ativo: form.get('ativo') === 'on' ? 'true' : 'false',
     abre: campo('abre'), fecha: campo('fecha'), dias: campo('dias'),
-    aberto_24h: form.get('aberto_24h') === 'on' ? 'true' : 'false',
+    aberto_24h: form.get('aberto_24h') === 'on' ? true : false,
   };
   const falha = (erro: string) => ({ erro, valores });
   if (!buscarCidade(cidade) || !pode(cidade)) return falha('Sem permissão para esta cidade.');
@@ -319,7 +319,7 @@ export async function salvarLocal(
     abre: valores.abre,
     fecha: valores.fecha,
     dias: diasArray,
-    aberto_24h: valores.aberto_24h === 'true',
+    aberto_24h: valores.aberto_24h === true,
     horario_texto: valores.horario || null,
     site, instagram, imagem: imagem || null,
     plano: valores.plano || 'basico',
