@@ -56,7 +56,7 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], even
   comGoogle?: boolean; eventos?: EventoLocal[];
   children: React.ReactNode;
 }) {
-  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] }>();
+  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] } | null>(null);
   const [selecionados, setSelecionados] = useState<ReadonlySet<string>>(new Set());
   const [zonaSelecionada, selecionarZona] = useState<ZoneId | null>(null);
   const [localizacao, setLocalizacao] = useState<CoordenadasUsuario | null>(null);

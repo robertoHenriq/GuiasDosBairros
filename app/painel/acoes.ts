@@ -223,7 +223,12 @@ export async function excluirCategoria(
 export type ValoresLocal = Record<
   'nome' | 'tipo' | 'bairro' | 'categoria' | 'descricao' | 'endereco' | 'telefone' | 'whatsapp'
   | 'coordenadas' | 'horario' | 'site' | 'instagram' | 'imagem' | 'status' | 'emDestaque'
-  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo' | 'abre' | 'fecha' | 'dias' | 'aberto_24h', string>;
+  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo', string> & {
+    abre?: string | undefined,
+    fecha?: string | undefined,
+    dias?: string | undefined,
+    aberto_24h?: boolean | undefined,
+  };
 export interface EstadoLocal { erro?: string; ok?: boolean; valores?: ValoresLocal; }
 
 export async function salvarLocal(
@@ -266,8 +271,8 @@ export async function salvarLocal(
   if (!coordenadas) return falha('Coordenadas inválidas. Exemplo: -7.11510, -34.82310.');
   const [lat, lon] = [Number(coordenadas[1]), Number(coordenadas[2])];
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return falha('Coordenadas fora dos limites geográficos.');
-  if (valores.horario.length > 500) return falha('O horário pode ter até 500 caracteres.');
-  if (valores.rotuloDestaque.length > 40) return falha('O selo do destaque pode ter até 40 caracteres.');
+  if (valores.horario?.length > 500) return falha('O horário pode ter até 500 caracteres.');
+  if (valores.rotuloDestaque?.length > 40) return falha('O selo do destaque pode ter até 40 caracteres.');
   const ordemDestaque = valores.emDestaque === 'true' && valores.posicaoDestaque
     ? Number(valores.posicaoDestaque) : null;
   if (ordemDestaque !== null && (!Number.isInteger(ordemDestaque) || ordemDestaque < 1 || ordemDestaque > 999)) {
@@ -309,10 +314,11 @@ export async function salvarLocal(
   };
 
   // Colunas avançadas que podem não existir se as migrações 006-011 não foram aplicadas
+  const diasArray = valores.dias ? valores.dias.split(',').map((d: string) => Number(d.trim())).filter((d: number) => !isNaN(d)) : [0,1,2,3,4,5,6];
   const dadosAvancados = {
-    abre: valores.abre ? valores.abre : undefined,
-    fecha: valores.fecha ? valores.fecha : undefined,
-    dias: valores.dias ? valores.dias.split(',').map((d) => Number(d.trim())).filter((d) => !isNaN(d)) : [0,1,2,3,4,5,6],
+    abre: valores.abre,
+    fecha: valores.fecha,
+    dias: diasArray,
     aberto_24h: valores.aberto_24h === 'true',
     horario_texto: valores.horario || null,
     site, instagram, imagem: imagem || null,

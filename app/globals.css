@@ -446,14 +446,12 @@ button, input, select, textarea, a, label, summary {
   .grade-empresas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
   .grade-empresas > .mapa-caixa { height: 80vh; min-height: 600px; }
   .grade-empresas > main, .grade-empresas > section, .grade-empresas > div:last-child { min-height: 80vh; }
-}
-}
-@media (min-width: 1000px) {
-  .topo { grid-template-columns: auto 1fr minmax(240px, 340px); gap: 32px; }
-  .navegacao-publica { justify-content: center; gap: 28px; }
-}
 @media (min-width: 800px) and (max-width: 999px) {
   .topo { grid-template-columns: auto 1fr; }
   .navegacao-publica { justify-content: flex-end; gap: 24px; }
   .topo .busca { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .topo { grid-template-columns: auto 1fr minmax(240px, 340px); gap: 32px; }
+  .navegacao-publica { justify-content: center; gap: 28px; }
 }
