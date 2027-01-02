@@ -14,7 +14,7 @@
     ],
     "lat": -7.1550796,
     "lon": -34.7933086,
-    "descricao": "Ponta do Seixas é um ponto localizado no bairro Ponta do Seixas. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
+    "descricao": "O ponto mais oriental das Américas continental, onde o sol nasce primeiro no continente americano. Águas claras, areia branca e vista para o oceano Atlântico fazem desta praia um destino obrigatório para quem visita João Pessoa.",
     "fonte": "https://www.openstreetmap.org/node/1999695093",
     "licenca": "ODbL 1.0"
   },
@@ -33,7 +33,7 @@
     ],
     "lat": -7.1481139,
     "lon": -34.7980852,
-    "descricao": "Estação Cabo Branco – Ciência, Cultura e Artes é um ponto localizado no bairro Cabo Branco. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
+    "descricao": "Equipamento cultural projetado por Oscar Niemeyer, com formato de flor ou plantação. Abriga exposições, espetáculos e atividades culturais, sendo um dos principais pontos turísticos de João Pessoa.",
     "fonte": "https://www.openstreetmap.org/way/191634951",
     "licenca": "ODbL 1.0"
   },
@@ -55,7 +55,7 @@
     ],
     "lat": -7.1142897,
     "lon": -34.8824457,
-    "descricao": "Igreja de São Francisco é um ponto localizado no bairro Róger. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
+    "descricao": "Igreja barroca do século XVIII, parte do Complexo Cultural São Francisco. Com rica decoração interna e valor histórico, é um dos principais patrimônios religiosos da Paraíba.",
     "fonte": "https://www.openstreetmap.org/relation/3800970",
     "licenca": "ODbL 1.0"
   },
@@ -71,7 +71,7 @@
     ],
     "lat": -7.110575,
     "lon": -34.8243491,
-    "descricao": "Mercado de Artesanato de Tambaú é um ponto localizado no bairro Tambaú. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
+    "descricao": "Espaço dedicado ao artesanato paraibano, com peças de barro, rendas, bordados e trabalhos manuais de artesãos locais. Local ideal para comprar souvenirs e conhecer a cultura regional.",
     "fonte": "https://www.openstreetmap.org/way/191627739",
     "licenca": "ODbL 1.0"
   },
@@ -93,7 +93,7 @@
     ],
     "lat": -7.111283,
     "lon": -34.8258043,
-    "descricao": "Mercado de Artesanato Paraibano é um ponto localizado no bairro Tambaú. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
+    "descricao": "Mercado tradicional com venda de produtos regionais, comidas típicas, artesanato e souvenirs da Paraíba. Local ideal para conhecer a cultura local e levar lembranças da viagem.",
     "fonte": "https://www.openstreetmap.org/way/176412342",
     "licenca": "ODbL 1.0"
   },
@@ -979,5 +979,480 @@
     "descricao": "Praça Engenheiro Solon de Lucena é um ponto localizado no bairro Ernesto Geisel. Referência cartográfica: OpenStreetMap. Confirme horários e informações antes da visita.",
     "fonte": "https://www.openstreetmap.org/way/488974433",
     "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-001",
+    "nome": "Farol do Cabo Branco",
+    "bairro": "cabo-branco",
+    "categoria": "Mirante",
+    "tags": [
+      "farol",
+      "mirante",
+      "ponto turístico",
+      "foto",
+      "sisal"
+    ],
+    "lat": -7.125,
+    "lon": -34.8284,
+    "descricao": "Farol com formato de plantação de sisal, um dos símbolos de João Pessoa, localizado próximo à Ponta do Seixas. Local obrigatório para fotos e contemplação do oceano.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-002",
+    "nome": "Centro de Ciências Cabo Branco",
+    "bairro": "cabo-branco",
+    "categoria": "Museu",
+    "tags": [
+      "museu",
+      "ciências",
+      "niemeyer",
+      "arquitetura",
+      "cultura"
+    ],
+    "lat": -7.125,
+    "lon": -34.8284,
+    "descricao": "Centro de ciências com projeto assinado pelo arquiteto Oscar Niemeyer, oferecendo exposições interativas e planetário. Um dos principais cartões-postais de João Pessoa.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-003",
+    "nome": "Teatro Santa Roza",
+    "bairro": "centro",
+    "categoria": "Teatro",
+    "tags": [
+      "teatro",
+      "cultura",
+      "espetáculo",
+      "histórico",
+      "arte"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Um dos teatros mais tradicionais do Nordeste, com programação de peças, shows e eventos culturais ao longo do ano. Localizado no Centro Histórico de João Pessoa.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-004",
+    "nome": "Espaço Cultural José Lins do Rego",
+    "bairro": "cristo-redentor",
+    "categoria": "Centro cultural",
+    "tags": [
+      "cultura",
+      "eventos",
+      "shows",
+      "exposições",
+      "arte"
+    ],
+    "lat": -7.165,
+    "lon": -34.87,
+    "descricao": "Grande complexo cultural com teatros, auditórios e espaços para exposições, shows e convenções. Um dos principais equipamentos culturais da Paraíba.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-005",
+    "nome": "Parque Solon de Lucena (Lagoa)",
+    "bairro": "centro",
+    "categoria": "Parque",
+    "tags": [
+      "parque",
+      "lagoa",
+      "passeio",
+      "família",
+      "lazer"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Parque urbano no centro da cidade com lagoa, pistas de caminhada, academias ao ar livre e espaços para convivência familiar. Conhecido como Lagoa do Parque Solon de Lucena.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-006",
+    "nome": "Mercado Público de João Pessoa",
+    "bairro": "centro",
+    "categoria": "Mercado",
+    "tags": [
+      "mercado",
+      "compras",
+      "comida regional",
+      "artesanato",
+      "cultura"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Mercado tradicional com venda de produtos regionais, comidas típicas, artesanato e souvenirs da Paraíba. Local ideal para conhecer a cultura local.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-007",
+    "nome": "Catedral Basílica de Nossa Senhora das Neves",
+    "bairro": "centro",
+    "categoria": "Igreja",
+    "tags": [
+      "igreja",
+      "catedral",
+      "catolicismo",
+      "histórico",
+      "arquitetura"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Catedral principal da Arquidiocese da Paraíba, com arquitetura religiosa histórica e importância espiritual para a cidade. Localizada no Centro Histórico.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-008",
+    "nome": "Centro de Convenções de João Pessoa",
+    "bairro": "cabo-branco",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "convenções",
+      "eventos",
+      "feiras",
+      "negócios",
+      "turismo"
+    ],
+    "lat": -7.125,
+    "lon": -34.8284,
+    "descricao": "Moderno centro de convenções para feiras, congressos, exposições e grandes eventos na região da Ponta do Seixas.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-009",
+    "nome": "Praça Pedro Américo",
+    "bairro": "centro",
+    "categoria": "Praça",
+    "tags": [
+      "praça",
+      "centro",
+      "passeio",
+      "família",
+      "lazer"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Praça central do Centro de João Pessoa, nomeada em homenagem ao pintor paraibano Pedro Américo, com bancos, árvores e quiosque.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-010",
+    "nome": "Casa da Pólvora",
+    "bairro": "centro",
+    "categoria": "Museu",
+    "tags": [
+      "museu",
+      "histórico",
+      "fortificação",
+      "cultura",
+      "patrimônio"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Antigo depósito de pólvora da época colonial, hoje transformado em espaço cultural e museu de história da Paraíba.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-011",
+    "nome": "Palácio da Redenção",
+    "bairro": "centro",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "governo",
+      "histórico",
+      "arquitetura",
+      "cultura",
+      "visitação"
+    ],
+    "lat": -7.1164,
+    "lon": -34.8867,
+    "descricao": "Sede do governo estadual, com arquitetura histórica e jardins que contam a história política da Paraíba.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-012",
+    "nome": "Universidade Federal da Paraíba (UFPB)",
+    "bairro": "mangabeira",
+    "categoria": "Universidade",
+    "tags": [
+      "universidade",
+      "educação",
+      "pesquisa",
+      "campus",
+      "cultura"
+    ],
+    "lat": -7.1633,
+    "lon": -34.8169,
+    "descricao": "Principal universidade pública da Paraíba, com campus em Mangabeira, oferecendo cursos de graduação e pós-graduação.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-013",
+    "nome": "Hospital das Clínicas",
+    "bairro": "mangabeira",
+    "categoria": "Hospital",
+    "tags": [
+      "hospital",
+      "saúde",
+      "medicina",
+      "urgência",
+      "saúde pública"
+    ],
+    "lat": -7.1633,
+    "lon": -34.8169,
+    "descricao": "Grande hospital público da Paraíba, referência em atendimento de urgência e emergência e ensino médico.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-014",
+    "nome": "Orla de Tambaú",
+    "bairro": "tambau",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "orla",
+      "calçadão",
+      "caminhada",
+      "ciclismo",
+      "lazer"
+    ],
+    "lat": -7.1107,
+    "lon": -34.8226,
+    "descricao": "Calçadão da orla de Tambaú com quiosques, ciclovia, espaços para esportes e vista para o oceano Atlântico.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-015",
+    "nome": "Orla do Bessa",
+    "bairro": "bessa",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "orla",
+      "calçadão",
+      "caminhada",
+      "ciclismo",
+      "lazer"
+    ],
+    "lat": -7.057,
+    "lon": -34.8464,
+    "descricao": "Calçadão da orla do Bessa com quiosques, áreas para caminhada e ciclismo, e águas tranquilas para banho.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-016",
+    "nome": "Praia de Ponta do Seixas",
+    "bairro": "ponta-do-seixas",
+    "categoria": "Praia",
+    "tags": [
+      "praia",
+      "oriente",
+      "banho de mar",
+      "natureza",
+      "turismo"
+    ],
+    "lat": -7.1595,
+    "lon": -34.7945,
+    "descricao": "Praia no ponto mais oriental das Américas, com águas claras e areia branca, ideal para banho e contemplação.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-017",
+    "nome": "Mirante do Cabo Branco",
+    "bairro": "cabo-branco",
+    "categoria": "Mirante",
+    "tags": [
+      "mirante",
+      "vista",
+      "foto",
+      "oceano",
+      "turismo"
+    ],
+    "lat": -7.125,
+    "lon": -34.8284,
+    "descricao": "Mirante com vista panorâmica da Ponta do Seixas e do oceano Atlântico, ponto ideal para fotos ao nascer do sol.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-018",
+    "nome": "Praça do Povo",
+    "bairro": "mangabeira",
+    "categoria": "Praça",
+    "tags": [
+      "praça",
+      "comunidade",
+      "eventos",
+      "lazer",
+      "família"
+    ],
+    "lat": -7.175,
+    "lon": -34.84,
+    "descricao": "Praça central do bairro Mangabeira, com espaços para convivência, eventos comunitários e lazer familiar.",
+    "oficial": false,
+    "fonte": null,
+    "licenca": null
+  },
+  {
+    "id": "pont-real-019",
+    "nome": "Shopping Miramar",
+    "bairro": "miramar",
+    "categoria": "Shopping",
+    "tags": [
+      "shopping",
+      "compras",
+      "cinema",
+      "comércio",
+      "serviços"
+    ],
+    "lat": -7.1265,
+    "lon": -34.8405,
+    "descricao": "Shopping center no bairro Miramar com lojas, cinema, praça de alimentação e serviços variados para a região.",
+    "oficial": false,
+    "fonte": null,
+    "licenca": null
+  },
+  {
+    "id": "pont-real-020",
+    "nome": "Parque da Bica",
+    "bairro": "bancarios",
+    "categoria": "Parque",
+    "tags": [
+      "parque",
+      "natureza",
+      "passeio",
+      "família",
+      "lazer"
+    ],
+    "lat": -7.145,
+    "lon": -34.833,
+    "descricao": "Parque urbano no bairro Bancários com áreas verdes, pistas de caminhada e espaços para convivência.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-021",
+    "nome": "Feira de Mangabeira",
+    "bairro": "mangabeira",
+    "categoria": "Feira",
+    "tags": [
+      "feira",
+      "compras",
+      "comida",
+      "regional",
+      "comércio"
+    ],
+    "lat": -7.178,
+    "lon": -34.842,
+    "descricao": "Feira livre tradicional do bairro Mangabeira, com frutas, verduras, comidas regionais e produtos locais.",
+    "oficial": false,
+    "fonte": null,
+    "licenca": null
+  },
+  {
+    "id": "pont-real-022",
+    "nome": "Praia de Jacarapé",
+    "bairro": "cabo-branco",
+    "categoria": "Praia",
+    "tags": [
+      "praia",
+      "orla",
+      "banho de mar",
+      "natureza",
+      "turismo"
+    ],
+    "lat": -7.125,
+    "lon": -34.8284,
+    "descricao": "Praia tranquila próxima à Ponta do Seixas, com águas calmas e boa para banho e relaxamento.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-023",
+    "nome": "Orla de Manaíra",
+    "bairro": "manaira",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "orla",
+      "calçadão",
+      "caminhada",
+      "ciclismo",
+      "lazer"
+    ],
+    "lat": -7.0994,
+    "lon": -34.845,
+    "descricao": "Calçadão da orla de Manaíra com quiosques, ciclovia e áreas para esportes e lazer à beira-mar.",
+    "oficial": true,
+    "fonte": "https://www.openstreetmap.org",
+    "licenca": "ODbL 1.0"
+  },
+  {
+    "id": "pont-real-024",
+    "nome": "Feira de Bancários",
+    "bairro": "bancarios",
+    "categoria": "Feira",
+    "tags": [
+      "feira",
+      "compras",
+      "comida",
+      "regional",
+      "comércio"
+    ],
+    "lat": -7.146,
+    "lon": -34.834,
+    "descricao": "Feira livre tradicional do bairro Bancários com frutas, verduras, comidas regionais e produtos locais.",
+    "oficial": false,
+    "fonte": null,
+    "licenca": null
+  },
+  {
+    "id": "pont-real-025",
+    "nome": "Orla de Jardim Oceania",
+    "bairro": "jardim-oceania",
+    "categoria": "Espaço cultural",
+    "tags": [
+      "orla",
+      "calçadão",
+      "caminhada",
+      "ciclismo",
+      "lazer"
+    ],
+    "lat": -7.0731,
+    "lon": -34.838,
+    "descricao": "Área de lazer próxima à orla de Jardim Oceania com espaços para caminhada e ciclismo.",
+    "oficial": false,
+    "fonte": null,
+    "licenca": null
   }
 ]

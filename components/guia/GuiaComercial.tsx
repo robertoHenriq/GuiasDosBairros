@@ -100,7 +100,25 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
       <p className="guia-total" role="status">
         {carregando ? 'Procurando empresas…' : achadas.length === 1 ? '1 empresa' : `${achadas.length} empresas`}
       </p>
-      {destaquesVisiveis.length > 0 && (
+      {carregando && (
+        <section className="guia-destaques" aria-label="Empresas em destaque">
+          <header>
+            <span className="secao-etiqueta">Setor de destaque</span>
+            <h3>Carregando empresas…</h3>
+          </header>
+          <ul className="guia-grade guia-grade-destaques">
+            {[1, 2, 3].map((n) => (
+              <li key={`esqueleto-${n}`} className="cartao-empresa" aria-hidden="true">
+                <div className="empresa-foto esqueleto" />
+                <div className="empresa-corpo">
+                  <div className="esqueleto linha titulo" /><div className="esqueleto linha" /><div className="esqueleto linha" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {!carregando && destaquesVisiveis.length > 0 && (
         <section className="guia-destaques" aria-label="Empresas em destaque">
           <header>
             <span className="secao-etiqueta">Setor de destaque</span>
@@ -114,26 +132,19 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
           </ul>
         </section>
       )}
-      {normaisVisiveis.length > 0 || carregando ? (
+      {!carregando && normaisVisiveis.length > 0 && (
         <>
-          {destaques.length > 0 && <h3 className="guia-outros-titulo">Outros estabelecimentos</h3>}
-          <ul className="guia-grade" aria-busy={carregando}>
-          {normaisVisiveis.map((e) => (
-            <CartaoEmpresa key={e.id} empresa={e}
-              bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
-          ))}
-          {carregando && [1, 2, 3].map((n) => (
-            <li key={`esqueleto-${n}`} className="cartao-empresa" aria-hidden="true">
-              <div className="empresa-foto esqueleto" />
-              <div className="empresa-corpo">
-                <div className="esqueleto linha titulo" /><div className="esqueleto linha" /><div className="esqueleto linha" />
-              </div>
-            </li>
-          ))}
+          {destaquesVisiveis.length > 0 && <h3 className="guia-outros-titulo">Outros estabelecimentos</h3>}
+          <ul className="guia-grade" aria-busy={false}>
+            {normaisVisiveis.map((e) => (
+              <CartaoEmpresa key={e.id} empresa={e}
+                bairroNome={areas.get(e.bairro)?.properties.nome ?? e.bairro} />
+            ))}
           </ul>
         </>
-      ) : (
-        achadas.length === 0 && !carregando && <div className="estado-vazio">
+      )}
+      {!carregando && achadas.length === 0 && (
+        <div className="estado-vazio">
           {soLugares ? (<>
             <strong>O filtro está só em lugares</strong>
             <p><button type="button" onClick={limpar}>Mostrar as empresas</button></p>
@@ -143,7 +154,7 @@ export default function GuiaComercial({ bairro }: { bairro?: string }) {
           </>)}
         </div>
       )}
-      {destaquesVisiveis.length + normaisVisiveis.length < achadas.length && (
+      {!carregando && destaquesVisiveis.length + normaisVisiveis.length < achadas.length && (
         <button type="button" className="guia-mais" onClick={() => setLimite(limite + POR_VEZ)}>Ver mais empresas</button>
       )}
       {achadas.some((e) => e.fonte === 'osm') && (

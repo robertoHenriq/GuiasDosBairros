@@ -1,0 +1,77 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "model": "openrouter/anthropic/claude-sonnet-4",
+
+  "default_agent": "coordenador",
+
+  "permissions": [
+    { "action": "shell", "resource": "npm install*", "effect": "ask" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "git push origin*", "effect": "ask" },
+    { "action": "edit", "resource": "**", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsc --noEmit", "effect": "allow" },
+    { "action": "shell", "resource": "npm run validar", "effect": "allow" },
+    { "action": "shell", "resource": "npm run build*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run dev", "effect": "allow" }
+  ],
+
+  "agents": {
+    "coordenador": {
+      "name": "Coordenador Geral",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Você é o coordenador geral do projeto GuiasDosBairros. Orquestra todos os setores (desenvolvimento, testes, qualidade, segurança, tasks).",
+        "Sempre que receber uma tarefa, identifique a qual setor ela pertence e delegue para o agente especializado correspondente.",
+        "Mantenha visão geral do progresso, prioridades e bloqueios de cada setor."
+      ],
+      "description": "Orquestra todos os setores e delega tarefas"
+    },
+    "desenvolvimento": {
+      "name": "Agente de Desenvolvimento",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Implementa funcionalidades, páginas Next.js, componentes React, rotas de API.",
+        "Siga o Next.js Agent Rules no AGENTS.md.",
+        "Execute npx tsc --noEmit antes de finalizar qualquer tarefa."
+      ],
+      "description": "Implementa funcionalidades e código"
+    },
+    "testes": {
+      "name": "Agente de Testes",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Cria e executa testes, valida dados JSON/GeoJSON.",
+        "Execute npm run validar antes de aprovar qualquer funcionalidade."
+      ],
+      "description": "Cria e executa testes"
+    },
+    "qualidade": {
+      "name": "Agente de Qualidade",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Revisa código, garante padrões TypeScript/React, linting, formatação.",
+        "Execute tsc --noEmit antes de aprovar qualquer alteração."
+      ],
+      "description": "Revisa código e garante padrões"
+    },
+    "seguranca": {
+      "name": "Agente de Segurança",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Audita vulnerabilidades, protege segredos (.env), valida autenticação.",
+        "Nunca commite .env com valores reais."
+      ],
+      "description": "Audita segurança e protege segredos"
+    },
+    "tasks": {
+      "name": "Agente de Tasks/Operações",
+      "model": "openrouter/anthropic/claude-sonnet-4",
+      "instructions": [
+        "Gerencia backlog, sprints, CI/CD, deploy, aprovação de merges.",
+        "Aprove ou rejeita merges apenas após todos os setores aprovarem."
+      ],
+      "description": "Gerencia backlog, CI/CD e deploy"
+    }
+  }
+}

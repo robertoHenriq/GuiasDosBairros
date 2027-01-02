@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import type { EstadoPonto, ValoresPonto } from '@/app/painel/acoes';
 import SeletorLocalizacao from './SeletorLocalizacao';
 
@@ -17,6 +17,11 @@ export default function FormPonto({ acao, botao, inicial, categorias }: Props) {
   const [coordenadas, setCoordenadas] = useState(v?.coordenadas ?? '');
   const [mostrarMapa, setMostrarMapa] = useState(false);
   const [emDestaque, setEmDestaque] = useState(v?.emDestaque === 'true');
+
+  // Sincroniza coordenadas quando o ponto de edição muda
+  useEffect(() => {
+    setCoordenadas(v?.coordenadas ?? '');
+  }, [v?.coordenadas]);
 
   return (
     // a key recria os campos com o que voltou do servidor

@@ -35,8 +35,10 @@ export default function CartaoEmpresa({ empresa: e, bairroNome }: {
   return (
     <li id={`cartao-${encodeURIComponent(mapId)}`}
       className={`cartao-empresa${e.isFeatured ? ' destaque' : ''}${selecionado ? ' selecionado' : ''}`}
-      onMouseEnter={() => selecionarMarcador(mapId)}
-      onFocusCapture={() => selecionarMarcador(mapId)}
+      onClick={() => {
+        selecionarMarcador(mapId);
+        verNoMapa(mapId);
+      }}
       style={zona ? { '--zona-cor': zona.cor, '--zona-texto': zona.corTexto } as CSSProperties : undefined}>
       <div className="empresa-foto">
         <FotoEmpresa empresa={e} />

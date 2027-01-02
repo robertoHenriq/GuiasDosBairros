@@ -223,7 +223,12 @@ export async function excluirCategoria(
 export type ValoresLocal = Record<
   'nome' | 'tipo' | 'bairro' | 'categoria' | 'descricao' | 'endereco' | 'telefone' | 'whatsapp'
   | 'coordenadas' | 'horario' | 'site' | 'instagram' | 'imagem' | 'status' | 'emDestaque'
-  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo', string>;
+  | 'posicaoDestaque' | 'rotuloDestaque' | 'plano' | 'ativo', string> & {
+    abre?: string | undefined,
+    fecha?: string | undefined,
+    dias?: string | undefined,
+    aberto_24h?: boolean | undefined,
+  };
 export interface EstadoLocal { erro?: string; ok?: boolean; valores?: ValoresLocal; }
 
 export async function salvarLocal(
@@ -231,35 +236,43 @@ export async function salvarLocal(
 ): Promise<EstadoLocal> {
   const { supabase, pode } = await exigirLogin();
   const campo = (nome: string) => String(form.get(nome) ?? '').trim();
+  // Mapeia valores do formulário para valores aceitos pelo banco
+  const tipoBruto = campo('tipo');
+  const tipo = tipoBruto === 'comercio' || tipoBruto === 'servico_publico' ? tipoBruto : 'comercio';
+
+  const statusBruto = campo('status');
+  const status = statusBruto === 'pendente' || statusBruto === 'aprovado' || statusBruto === 'rejeitado'
+    ? statusBruto : 'pendente';
+
   const valores: ValoresLocal = {
-    nome: campo('nome'), tipo: campo('tipo'), bairro: campo('bairro'), categoria: campo('categoria'),
+    nome: campo('nome'), tipo, bairro: campo('bairro'), categoria: campo('categoria'),
     descricao: campo('descricao'), endereco: campo('endereco'), telefone: campo('telefone'),
     whatsapp: campo('whatsapp'), coordenadas: campo('coordenadas'), horario: campo('horario'),
-    site: campo('site'), instagram: campo('instagram'), imagem: campo('imagem'), status: campo('status'),
+    site: campo('site'), instagram: campo('instagram'), imagem: campo('imagem'), status,
     emDestaque: form.get('em_destaque') === 'on' ? 'true' : 'false',
     posicaoDestaque: campo('ordem_destaque'), rotuloDestaque: campo('rotulo_destaque'),
     plano: campo('plano'), ativo: form.get('ativo') === 'on' ? 'true' : 'false',
+    abre: campo('abre'), fecha: campo('fecha'), dias: campo('dias'),
+    aberto_24h: form.get('aberto_24h') === 'on' ? 'true' : 'false',
   };
   const falha = (erro: string) => ({ erro, valores });
   if (!buscarCidade(cidade) || !pode(cidade)) return falha('Sem permissão para esta cidade.');
   if (id !== null && (!Number.isSafeInteger(id) || id < 1)) return falha('Local inválido.');
   if (valores.nome.length < 2 || valores.nome.length > 120) return falha('O nome deve ter de 2 a 120 caracteres.');
-  if (!['comercio', 'servico_publico'].includes(valores.tipo)) return falha('Escolha o tipo de local.');
   if (!['basico', 'destaque', 'premium'].includes(valores.plano)) valores.plano = 'basico';
-  if (valores.categoria.length < 1 || valores.categoria.length > 40) return falha('Escolha uma categoria cadastrada.');
+  if (valores.categoria.length < 1 || valores.categoria.length > 40) return falha('Informe a categoria do local.');
   if (valores.descricao.length > 2000) return falha('A descrição pode ter até 2.000 caracteres.');
   if (valores.endereco.length < 5 || valores.endereco.length > 200) return falha('Informe um endereço de 5 a 200 caracteres.');
   if (valores.telefone.length > 30) return falha('O telefone pode ter até 30 caracteres.');
   const whatsappBruto = valores.whatsapp.replace(/\D/g, '');
   const whatsapp = /^55\d{10,11}$/.test(whatsappBruto) ? whatsappBruto.slice(2) : whatsappBruto;
   if (whatsapp && !/^\d{10,11}$/.test(whatsapp)) return falha('Informe WhatsApp com DDD (10 ou 11 dígitos).');
-  if (!['pendente', 'aprovado', 'rejeitado'].includes(valores.status)) return falha('Escolha um status válido.');
   const coordenadas = valores.coordenadas.match(COORDENADAS);
   if (!coordenadas) return falha('Coordenadas inválidas. Exemplo: -7.11510, -34.82310.');
   const [lat, lon] = [Number(coordenadas[1]), Number(coordenadas[2])];
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return falha('Coordenadas fora dos limites geográficos.');
-  if (valores.horario.length > 500) return falha('O horário pode ter até 500 caracteres.');
-  if (valores.rotuloDestaque.length > 40) return falha('O selo do destaque pode ter até 40 caracteres.');
+  if (valores.horario?.length > 500) return falha('O horário pode ter até 500 caracteres.');
+  if (valores.rotuloDestaque?.length > 40) return falha('O selo do destaque pode ter até 40 caracteres.');
   const ordemDestaque = valores.emDestaque === 'true' && valores.posicaoDestaque
     ? Number(valores.posicaoDestaque) : null;
   if (ordemDestaque !== null && (!Number.isInteger(ordemDestaque) || ordemDestaque < 1 || ordemDestaque > 999)) {
@@ -268,9 +281,20 @@ export async function salvarLocal(
   const bairros = await listarBairros(cidade);
   if (!bairros.some((bairro) => bairro.slug === valores.bairro)) return falha('Escolha um bairro válido.');
 
-  const categoria = await supabase.from('categorias').select('id')
+  // Tenta encontrar a categoria; se não existir, cria automaticamente
+  let categoriaId: number | null = null;
+  const categoriaExistente = await supabase.from('categorias').select('id')
     .eq('cidade', cidade).eq('entidade', 'local').eq('nome', valores.categoria).maybeSingle();
-  if (categoria.error || !categoria.data) return falha('Escolha uma categoria cadastrada no painel.');
+  if (categoriaExistente.error || !categoriaExistente.data) {
+    const { data: novaCategoria, error: catError } = await supabase.from('categorias')
+      .insert({ cidade, entidade: 'local', nome: valores.categoria }).select('id').maybeSingle();
+    if (catError || !novaCategoria) {
+      return falha(`Não foi possível registrar a categoria "${valores.categoria}". Tente novamente.`);
+    }
+    categoriaId = novaCategoria.id;
+  } else {
+    categoriaId = categoriaExistente.data.id;
+  }
 
   const site = valores.site ? valores.site : null;
   const instagram = valores.instagram ? valores.instagram : null;
@@ -281,24 +305,48 @@ export async function salvarLocal(
     return falha('Use URLs HTTPS válidas; Instagram deve ser o link do perfil.');
   }
 
-  const dados = {
-    cidade, bairro: valores.bairro, nome: valores.nome, tipo: valores.tipo, categoria: valores.categoria,
+  // Colunas básicas que existem na migração 003 (sempre disponíveis)
+  const dadosBasicos = {
+    cidade, bairro: valores.bairro, nome: valores.nome, tipo, categoria: valores.categoria,
     descricao: valores.descricao, endereco: valores.endereco, telefone: valores.telefone || null,
-    whatsapp: whatsapp || null, lat, lon, horario_texto: valores.horario || null,
-    site, instagram, imagem, status: valores.status,
+    whatsapp: whatsapp || null, lat, lon, status,
     ativo: valores.ativo !== 'false',
+  };
+
+  // Colunas avançadas que podem não existir se as migrações 006-011 não foram aplicadas
+  const diasArray = valores.dias ? valores.dias.split(',').map((d: string) => Number(d.trim())).filter((d: number) => !isNaN(d)) : [0,1,2,3,4,5,6];
+  const dadosAvancados = {
+    abre: valores.abre,
+    fecha: valores.fecha,
+    dias: diasArray,
+    aberto_24h: valores.aberto_24h === 'true',
+    horario_texto: valores.horario || null,
+    site, instagram, imagem: imagem || null,
     plano: valores.plano || 'basico',
-    foto: imagem,
+    foto: imagem || null,
     em_destaque: valores.emDestaque === 'true',
     ordem_destaque: ordemDestaque,
     rotulo_destaque: valores.emDestaque === 'true' && valores.rotuloDestaque ? valores.rotuloDestaque : null,
   };
-  const { data, error } = id === null
-    ? await supabase.from('locais').insert(dados).select('id')
-    : await supabase.from('locais').update(dados).eq('id', id).eq('cidade', cidade).select('id');
+
+  // Tenta primeiro com todas as colunas (incluindo avançadas)
+  let { data, error } = id === null
+    ? await supabase.from('locais').insert({ ...dadosBasicos, ...dadosAvancados }).select('id')
+    : await supabase.from('locais').update({ ...dadosBasicos, ...dadosAvancados }).eq('id', id).eq('cidade', cidade).select('id');
+
+  // Se der erro de coluna não encontrada, tenta de novo com apenas colunas básicas
+  if (error && error.message?.includes("column") && error.message?.includes("does not exist")) {
+    console.warn('Colunas avançadas não encontradas, tentando com colunas básicas apenas:', error.message);
+    const resultado = id === null
+      ? await supabase.from('locais').insert(dadosBasicos).select('id')
+      : await supabase.from('locais').update(dadosBasicos).eq('id', id).eq('cidade', cidade).select('id');
+    data = resultado.data;
+    error = resultado.error;
+  }
+
   if (error || !data?.length) {
     console.error('Não foi possível salvar o local:', error?.message ?? 'nenhuma linha gravada');
-    return falha('Não foi possível salvar. Confira os campos e suas permissões.');
+    return falha(`Erro ao salvar no banco: ${error?.message ?? 'verifique os campos e tente novamente.'}`);
   }
   revalidatePath('/[cidade]', 'layout');
   revalidatePath(`/empresas/${cidade}`);

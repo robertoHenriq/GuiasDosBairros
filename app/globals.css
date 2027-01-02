@@ -25,6 +25,45 @@ main { --principal: var(--cor-cidade, #1d4e9e); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 * { box-sizing: border-box; }
+
+/* ===== Prevenir tela seguindo o mouse / arrasto indesejado ===== */
+html, body {
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+img, svg, button, input, select, textarea, label, summary, a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* Permitir seleção apenas em campos de texto e áreas de digitação */
+input, textarea, [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Elementos do mapa não devem arrastar a página */
+.mapa-ponto, .mapa-caixa, .maplibregl-canvas, .maplibregl-canvas-container {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+/* Botões e interativos: cursor normal, sem arrasto */
+button, .botao-principal, .botao-secundario {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
+
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.6 var(--corpo); -webkit-font-smoothing: antialiased; }
 main { max-width: 1240px; margin: auto; padding: 0 clamp(16px, 4vw, 40px) 64px; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 750; text-wrap: balance; }
@@ -303,6 +342,94 @@ summary { cursor: pointer; padding: 4px 0; }
 .filtro-recentes label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
 .filtro-recentes .campo-busca { flex: 1 1 220px; }
 
+/* ===== Progresso do cadastro ===== */
+.progresso-cadastro {
+  margin: 12px 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  padding: 12px 16px;
+}
+.progresso-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.progresso-titulo span:first-child {
+  font-weight: 700;
+  color: var(--texto);
+}
+.progresso-numero {
+  font: 700 14px var(--titulo);
+  color: var(--principal);
+}
+.progresso-barra {
+  height: 8px;
+  background: var(--mar);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progresso-preenchido {
+  height: 100%;
+  background: var(--principal);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.progresso-faltando {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--texto);
+}
+.progresso-faltando span:first-child {
+  color: #bd4141;
+  font-weight: 700;
+}
+
+/* ===== Campo obrigatório ===== */
+.obrigatorio {
+  color: #bd4141;
+  font-weight: 800;
+}
+.label-com-obrigatorio {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+/* ===== Categoria com sugestão ===== */
+.campo-categoria-com-sugestao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dica-categoria {
+  font-size: 11px;
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* ===== Prevenir tela seguindo o mouse ===== */
+* {
+  touch-action: manipulation;
+}
+button, input, select, textarea, a, label, summary {
+  cursor: inherit;
+}
+.mapa-ponto, .mapa-caixa {
+  touch-action: none;
+}
+
+/* ===== Formulário painel ===== */
+.form-painel {
+  position: static;
+}
+.form-painel * {
+  position: static;
+}
+
 /* telas largas: fica no fim para vencer as regras base */
 @media (min-width: 800px) {
   .grade { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 36px; }
@@ -316,13 +443,15 @@ summary { cursor: pointer; padding: 4px 0; }
   .atalhos-painel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .campos-painel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .campo-largo { grid-column: 1 / -1; }
-}
-@media (min-width: 1000px) {
-  .topo { grid-template-columns: auto 1fr minmax(240px, 340px); gap: 32px; }
-  .navegacao-publica { justify-content: center; gap: 28px; }
-}
+  .grade-empresas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .grade-empresas > .mapa-caixa { height: 80vh; min-height: 600px; }
+  .grade-empresas > main, .grade-empresas > section, .grade-empresas > div:last-child { min-height: 80vh; }
 @media (min-width: 800px) and (max-width: 999px) {
   .topo { grid-template-columns: auto 1fr; }
   .navegacao-publica { justify-content: flex-end; gap: 24px; }
   .topo .busca { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .topo { grid-template-columns: auto 1fr minmax(240px, 340px); gap: 32px; }
+  .navegacao-publica { justify-content: center; gap: 28px; }
 }

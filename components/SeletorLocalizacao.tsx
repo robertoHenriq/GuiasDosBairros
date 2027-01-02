@@ -33,7 +33,7 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
     const mapa = new MapaGL({
       container: caixa.current!,
       center: inicial ?? [-34.87, -7.12],
-      zoom: inicial ? 15 : 11,
+      zoom: inicial ? 17 : 12,
       style: {
         version: 8,
         sources: {
@@ -47,6 +47,10 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
         layers: [{ id: 'ruas', type: 'raster', source: 'ruas' }],
       },
       dragRotate: false,
+      dragPan: false,
+      scrollZoom: false,
+      boxZoom: false,
+      keyboard: false,
     });
     mapa.addControl(new NavigationControl({ showCompass: false }));
     mapaRef.current = mapa;
@@ -95,7 +99,13 @@ export default function SeletorLocalizacao({ valor, aoAlterar }: Props) {
       });
       marcadorRef.current = marcador;
     } else {
+      // Atualizar posição do marcador existente e fazer zoom suave
       marcadorRef.current.setLngLat(coordenadas);
+      // Só fazer zoom se o marcador não estiver visível na viewport atual
+      const bounds = mapa.getBounds();
+      if (!bounds.contains(coordenadas)) {
+        mapa.flyTo({ center: coordenadas, zoom: Math.max(mapa.getZoom(), 17) });
+      }
     }
   }, [valor]);
 

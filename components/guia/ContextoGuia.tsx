@@ -56,7 +56,7 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], even
   comGoogle?: boolean; eventos?: EventoLocal[];
   children: React.ReactNode;
 }) {
-  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] }>();
+  const [externas, setExternas] = useState<{ osm: NormalizedCompany[]; google: NormalizedCompany[] } | null>(null);
   const [selecionados, setSelecionados] = useState<ReadonlySet<string>>(new Set());
   const [zonaSelecionada, selecionarZona] = useState<ZoneId | null>(null);
   const [localizacao, setLocalizacao] = useState<CoordenadasUsuario | null>(null);
@@ -68,7 +68,14 @@ export default function ProvedorGuia({ cidade, geo, parceiros, pontos = [], even
 
   useEffect(() => {
     let vivo = true;
-    void buscarEmpresasExternas(cidade, geo, comGoogle).then((r) => { if (vivo) setExternas(r); });
+    void buscarEmpresasExternas(cidade, geo, comGoogle)
+      .then((r) => { if (vivo) setExternas(r); })
+      .catch((erro) => {
+        if (vivo) {
+          console.error('Não foi possível carregar empresas externas:', erro);
+          setExternas({ osm: [], google: [] });
+        }
+      });
     return () => { vivo = false; };
   }, [cidade, geo, comGoogle]);
 

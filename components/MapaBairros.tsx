@@ -60,7 +60,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   selecionadoRef.current = selecionado;
   const {
     pontos, empresas, eventos, localizacao, marcadorSelecionado, marcadorParaCentralizar,
-    selecionarMarcador, limparCentralizacao, selecionados, zonaSelecionada,
+    selecionarMarcador, verNoMapa, limparCentralizacao, selecionados, zonaSelecionada,
   } = useGuia();
   const balaoRef = useRef<Popup | null>(null);
   const marcadorDoBalaoRef = useRef<string | null>(null);
@@ -300,6 +300,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
         const marca = e.features?.[0]?.properties as Marca | undefined;
         if (!marca) return;
         selecionarMarcador(marca.mapId);
+        verNoMapa(marca.mapId);
         balaoRef.current?.remove();
         marcadorDoBalaoRef.current = marca.mapId;
         balaoRef.current = new Popup({ offset: 14 })
@@ -421,7 +422,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     if (localizacao && !localizacaoAnteriorRef.current) {
       mapa.flyTo({
         center: [localizacao.lon, localizacao.lat],
-        zoom: Math.max(mapa.getZoom(), 13),
+        zoom: Math.max(mapa.getZoom(), 16),
       });
     }
     localizacaoAnteriorRef.current = Boolean(localizacao);
@@ -492,17 +493,16 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
 
   useEffect(() => {
     if (!mapa || !marcadorParaCentralizar) return;
+    
     const marca = marcasRef.current.find((item) => item.mapId === marcadorParaCentralizar);
-    if (marca) {
-      mapa.flyTo({
-        center: [marca.lon, marca.lat],
-        zoom: Math.max(mapa.getZoom(), 16),
-        duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700,
-      });
-      caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+
     }
+    
+    // Se o marcador está visível, faz zoom para ele
+    mapa.flyTo({ center: [marca.lon, marca.lat], zoom: Math.max(mapa.getZoom(), 17) });
+    caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     limparCentralizacao();
-  }, [mapa, marcadorParaCentralizar, limparCentralizacao]);
+  }, [mapa, marcadorParaCentralizar, limparCentralizacao, focarCidade, nivelRef.current]);
 
   function mostrarBrasil() {
     const atual = mapaRef.current;
