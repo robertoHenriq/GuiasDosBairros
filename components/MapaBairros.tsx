@@ -62,8 +62,6 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     pontos, empresas, eventos, localizacao, marcadorSelecionado, marcadorParaCentralizar,
     selecionarMarcador, verNoMapa, limparCentralizacao, selecionados, zonaSelecionada,
   } = useGuia();
-  const filtrandoRef = useRef(false);
-  filtrandoRef.current = selecionados.size > 0 || zonaSelecionada !== null;
   const balaoRef = useRef<Popup | null>(null);
   const marcadorDoBalaoRef = useRef<string | null>(null);
   const nomeEstado = estados.features.find((f) => f.properties.id === cidadeUf)?.properties.nome ?? cidadeUf;
@@ -313,6 +311,12 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
             () => router.push(`/${cidade}/eventos`),
           ))
           .addTo(m);
+        // aproxima bem ao selecionar um lugar, estabelecimento ou evento no mapa
+        m.flyTo({
+          center: [marca.lon, marca.lat],
+          zoom: Math.max(m.getZoom(), 16),
+          duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700,
+        });
       });
       mapaRef.current = m;
       setMapa(m);
@@ -357,21 +361,11 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
       return;
     }
 
-    if (nivelRef.current === 'bairros' && filtrandoRef.current) {
-      void focarCidade();
-      return;
-    }
-
+    // voltou para a página da cidade (ex.: clicou em "Bairros" no menu): mantém o zoom na cidade,
+    // sem expandir até o Brasil e perder o filtro/mapa interativo. Só "mostrarBrasil()" e
+    // "mostrarEstado()" (botões da navegação) saem do nível "bairros" de verdade.
     if (nivelRef.current === 'bairros') {
-      nivelRef.current = 'brasil';
-      (mapa.getSource('administrativo') as GeoJSONSource).setData(estados);
-      visibilidade('areas', false);
-      visibilidade('bordas', false);
-      visibilidade('admin-fill', true);
-      visibilidade('admin-line', true);
-      mapa.setPaintProperty('admin-fill', 'fill-color', cor('--terra'));
-      mapa.fitBounds(limites(estados.features), { padding: 24, duration: 0 });
-      setNavegacao({ nivel: 'brasil', uf: '', estado: '', cidade: '' });
+      void focarCidade();
     }
   }, [mapa, selecionado, geo, estados, focarCidade, cidadeNome, cidadeUf, nomeEstado]);
 
@@ -405,6 +399,15 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     mapa.setPaintProperty('bordas', 'line-width', zona && bairrosZona.length
       ? ['case', membros, 2, 1.2]
       : 1.2);
+
+    // aproxima do setor escolhido, para dar um zoom melhor (só quando não há um bairro aberto)
+    if (zona && bairrosZona.length && !bairroAberto) {
+      const alvo = geo.features.filter((feature) => bairrosZona.includes(feature.properties.slug));
+      mapa.fitBounds(limites(alvo), {
+        padding: 48,
+        duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700,
+      });
+    }
   }, [mapa, navegacao.nivel, zonaSelecionada, geo, selecionado]);
 
   useEffect(() => {
@@ -432,13 +435,24 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
   useEffect(() => {
     if (!mapa) return;
     const marcas: Marca[] = [];
-    if (navegacao.nivel === 'bairros') {
+    if (navegacao.nivel === 'bairros' && selecionado === 'eventos') {
+      // na página de eventos, o mapa mostra só a geolocalização dos eventos, nada mais
+      for (const evento of eventos) {
+        const grupo = grupoDe(evento.categoria);
+        if (evento.lat == null || evento.lon == null
+          || (selecionados.size > 0 && !selecionados.has(grupo))
+          || (zonaSelecionada && zonaDoBairro(evento.bairro) !== zonaSelecionada)) continue;
+        marcas.push({
+          id: String(evento.id), mapId: `evento-${evento.id}`, bairro: evento.bairro, nome: evento.nome,
+          categoria: evento.categoria, grupo, lat: evento.lat, lon: evento.lon, inicio: evento.inicio, tipo: 'evento',
+        });
+      }
+    } else if (navegacao.nivel === 'bairros') {
       const temFiltro = selecionados.size > 0 || zonaSelecionada !== null;
-      const todaCidade = !selecionado || selecionado === 'locais' || selecionado === 'eventos';
+      const todaCidade = !selecionado || selecionado === 'locais';
       const cabe = (item: { bairro: string; grupo: string; zona?: string }) => {
         const zona = 'zona' in item ? item.zona : zonaDoBairro(item.bairro);
-        const bairroCompativel = !selecionado || item.bairro === selecionado
-          || selecionado === 'locais' || selecionado === 'eventos';
+        const bairroCompativel = !selecionado || item.bairro === selecionado || selecionado === 'locais';
         return (!selecionados.size || selecionados.has(item.grupo))
           && (!zonaSelecionada || zona === zonaSelecionada)
           && bairroCompativel
@@ -453,17 +467,6 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
             lat: e.lat, lon: e.lon, categoria: e.categoria, grupo: e.grupo, tipo: 'empresa',
             destaque: e.isFeatured });
         }
-      }
-      for (const evento of eventos) {
-        const grupo = grupoDe(evento.categoria);
-        const bairroCompativel = todaCidade || evento.bairro === selecionado;
-        if (evento.lat == null || evento.lon == null || !bairroCompativel
-          || (selecionados.size > 0 && !selecionados.has(grupo))
-          || (zonaSelecionada && zonaDoBairro(evento.bairro) !== zonaSelecionada)) continue;
-        marcas.push({
-          id: String(evento.id), mapId: `evento-${evento.id}`, bairro: evento.bairro, nome: evento.nome,
-          categoria: evento.categoria, grupo, lat: evento.lat, lon: evento.lon, inicio: evento.inicio, tipo: 'evento',
-        });
       }
     }
     if (marcadorDoBalaoRef.current && !marcas.some((marca) => marca.mapId === marcadorDoBalaoRef.current)) {
@@ -492,17 +495,7 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
     if (!mapa || !marcadorParaCentralizar) return;
     
     const marca = marcasRef.current.find((item) => item.mapId === marcadorParaCentralizar);
-    
-    // Se o marcador não está carregado no mapa, precisamos garantir que ele seja adicionado
-    // Isso acontece quando o mapa está em outro nível de zoom ou o filtro está ativo
-    if (!marca) {
-      // Se não estamos no nível de bairros, vamos para lá primeiro
-      if (nivelRef.current !== 'bairros') {
-        void focarCidade();
-      }
-      // O marcador será adicionado no próximo ciclo quando os filtros forem reaplicados
-      // O limparCentralizacao será chamado no próximo effect cycle
-      return;
+
     }
     
     // Se o marcador está visível, faz zoom para ele
