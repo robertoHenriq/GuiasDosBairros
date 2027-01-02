@@ -227,7 +227,7 @@ export type ValoresLocal = Record<
     abre?: string | undefined,
     fecha?: string | undefined,
     dias?: string | undefined,
-    aberto_24h?: boolean | undefined,
+    aberto_24h?: string | undefined,
   };
 export interface EstadoLocal { erro?: string; ok?: boolean; valores?: ValoresLocal; }
 
