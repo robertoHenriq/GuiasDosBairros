@@ -493,16 +493,17 @@ export default function MapaBairros({ geo, estados, cidade, cidadeNome, cidadeCo
 
   useEffect(() => {
     if (!mapa || !marcadorParaCentralizar) return;
-    
     const marca = marcasRef.current.find((item) => item.mapId === marcadorParaCentralizar);
-
+    if (marca) {
+      mapa.flyTo({
+        center: [marca.lon, marca.lat],
+        zoom: Math.max(mapa.getZoom(), 16),
+        duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700,
+      });
+      caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     }
-    
-    // Se o marcador está visível, faz zoom para ele
-    mapa.flyTo({ center: [marca.lon, marca.lat], zoom: Math.max(mapa.getZoom(), 17) });
-    caixa.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     limparCentralizacao();
-  }, [mapa, marcadorParaCentralizar, limparCentralizacao, focarCidade, nivelRef.current]);
+  }, [mapa, marcadorParaCentralizar, limparCentralizacao]);
 
   function mostrarBrasil() {
     const atual = mapaRef.current;
